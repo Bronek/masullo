@@ -144,11 +144,10 @@ consequence (A) of Proposition 3.1 of OpenAI, *The Quasi-Riemann Hypothesis* (5 
 mean square over the prime ideals of the Eisenstein integers, gives that bound for every
 `β > 11/12` (`Masullo/QRH/StageB.lean`, with the ideal Möbius function in
 `Masullo/QRH/IdealMoebius.lean`), hence the trace identity at every width `a > 5/12`
-(`hasTrace_of_meanSquareA`). Estimate (A) is derived in turn from the seven fields of
+(`hasTrace_of_meanSquareA`). Estimate (A) is derived in turn from the six fields of
 `PrintedInputs` (`meanSquareA_of_printedInputs` and `hasTrace_of_printedInputs` in
 `Masullo/QRH/MeanSquare/Assembly.lean`):
 
-- `largeSieve`: the quadratic large sieve of Goldmakher and Louvel (2013), Theorem 1.1;
 - `theta`: Patterson's cubic theta series (1977), Theorem 8.1;
 - `cubicReciprocity`: cubic reciprocity with its supplementary laws, Dunn and Radziwiłł (2024),
   (1.4)–(1.5);
@@ -157,10 +156,13 @@ mean square over the prime ideals of the Eisenstein integers, gives that bound f
 - `besselMellin`: the Mellin transform of the modified Bessel function, DLMF 10.43.19;
 - `gammaVertical`: the uniform vertical asymptotic of the gamma function, DLMF 5.11.9.
 
-The result is conditional on these inputs, and none of them is proved here. The Goldmakher–Louvel
-input is stated only for the Eisenstein family with `c = (72)`: their Theorem 1.1 prints a
-constant uniform across all families of their Definition 1 at fixed `k`, `c` and `ε`, and that
-form fails (see the docstring of `PrintedInputs`). Sources and contributions are in
+The result is conditional on these inputs, and none of them is proved here. The quadratic large
+sieve of Goldmakher and Louvel (2013), Theorem 1.1, is proved here for the Eisenstein family with
+`c = (72)`, from `quadraticGauss` alone (`eisensteinGoldmakherLouvel_of_deloupTuraev` in
+`Masullo/QRH/MeanSquare/SieveFinal.lean`). The proof follows theirs with Lemma 7.2 corrected, and
+its constant depends on the family; the uniform constant printed in their Theorem 1.1 fails for
+general families of their Definition 1 (see the docstring of `EisensteinGoldmakherLouvel`).
+Sources and contributions are in
 [CREDITS.md](CREDITS.md#mean-square-above-512).
 
 ## What is missing

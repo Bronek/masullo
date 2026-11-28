@@ -8,6 +8,7 @@ import Masullo.QRH.MeanSquare.PrimeRows
 import Masullo.QRH.MeanSquare.Reciprocity
 import Masullo.QRH.MeanSquare.Reflection
 import Masullo.QRH.MeanSquare.Sieve
+import Masullo.QRH.MeanSquare.SieveFinal
 import Masullo.QRH.MeanSquare.Theta
 import Masullo.QRH.MeanSquare.TransferProof
 
@@ -16,15 +17,10 @@ import Masullo.QRH.MeanSquare.TransferProof
 namespace Masullo.QRH.MeanSquare
 
 /-- The classical statements used in the reduction. Each field's defining
-proposition gives its source and its normalization. The Goldmakher–Louvel input fixes the
-Eisenstein family. The family-uniform implied constant printed in Theorem 1.1 fails for
-general Definition 1 families. In arXiv v2, §4, duality costs `|G|`. The steps of the
-printed proof checked here also use the conductor bound and support, the nonprincipality of
-products at distinct indices, and multiplicativity in the index. `EisensteinGoldmakherLouvel`
-names those steps, the fixed `|G|` and the theorems proving these properties for the
-Eisenstein characters, and the step of Lemma 7.2 that relies on a fact not proved here. -/
+proposition gives its source and its normalization. The quadratic large sieve for the
+Eisenstein family (`EisensteinGoldmakherLouvel`) is not an input: it is proved from
+`DeloupTuraevTheorem1` by `eisensteinGoldmakherLouvel_of_deloupTuraev`. -/
 structure PrintedInputs : Prop where
-  largeSieve : EisensteinGoldmakherLouvel
   theta : PattersonTheorem81
   cubicReciprocity : DunnRadziwillReciprocity
   cubicGaussCube : DunnRadziwillGaussCube
@@ -34,7 +30,8 @@ structure PrintedInputs : Prop where
 
 /-- Estimate (A) from the printed inputs alone. -/
 theorem meanSquareA_of_printedInputs (h : PrintedInputs) : Masullo.QRH.MeanSquareA := by
-  have h7 := quadraticSieve_of_goldmakherLouvel h.largeSieve h.quadraticGauss
+  have h7 := quadraticSieve_of_goldmakherLouvel
+    (eisensteinGoldmakherLouvel_of_deloupTuraev h.quadraticGauss) h.quadraticGauss
   have h5 := completedEstimate_of_reflection h.theta h.cubicReciprocity h.quadraticGauss
     h.besselMellin h.gammaVertical h7
   have hg := pairedGaussIdentities h.cubicReciprocity h.cubicGaussCube h.quadraticGauss

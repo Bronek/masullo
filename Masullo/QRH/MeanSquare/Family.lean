@@ -135,11 +135,11 @@ properties of the family beyond Definition 1, all of which hold here:
 * products at distinct indices are nonprincipal
   (`eisensteinQuadraticCharacter_product_nonprincipal`);
 * the characters are multiplicative in the index (`eisensteinQuadraticCharacter_mul`).
-The proof of Lemma 7.2 relies on a further fact not proved here. It writes the value of the
-primitive character `χ_{b₁}χ_{b₂}` modulo `b₁b₂` at `ea₁` as `χ_{b₁}(ea₁) χ_{b₂}(ea₁)`,
-where `ea₁` may contain the prime above three. For this family that factorization fails
-there: for `b₁ = (1 + 6ω)` and `b₂ = (1 - 6ω)` each factor vanishes at that prime and the
-primitive product does not.
+The printed proof of Lemma 7.2 writes the value of the primitive character `χ_{b₁}χ_{b₂}`
+modulo `b₁b₂` at `ea₁` as `χ_{b₁}(ea₁) χ_{b₂}(ea₁)`, where `ea₁` may contain the prime above
+three. For this family that factorization fails there: for `b₁ = (1 + 6ω)` and
+`b₂ = (1 - 6ω)` each factor vanishes at that prime and the primitive product does not.
+`eisensteinGoldmakherLouvel_of_deloupTuraev` proves the statement with a corrected Lemma 7.2.
 The premise records that the family satisfies Definition 1, the hypothesis of Theorem 1.1;
 `eisensteinQuadraticHeckeFamily` proves it from `DeloupTuraevTheorem1`.
 <https://arxiv.org/pdf/1112.1642v2#page=2> -/
