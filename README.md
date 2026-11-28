@@ -160,8 +160,9 @@ The result is conditional on these inputs, and none of them is proved here. The 
 sieve of Goldmakher and Louvel (2013), Theorem 1.1, is proved here for the Eisenstein family with
 `c = (72)`, from `quadraticGauss` alone (`eisensteinGoldmakherLouvel_of_deloupTuraev` in
 `Masullo/QRH/MeanSquare/SieveFinal.lean`). The proof follows theirs with Lemma 7.2 corrected, and
-its constant depends on the family; the uniform constant printed in their Theorem 1.1 fails for
-general families of their Definition 1 (see the docstring of `EisensteinGoldmakherLouvel`).
+its constant depends on the family. The uniform constant printed in their Theorem 1.1 fails for
+general families of their Definition 1: over `ℚ` with modulus `(4)` there are such families whose
+sieve matrices have rank one up to any given cutoff.
 Sources and contributions are in
 [CREDITS.md](CREDITS.md#mean-square-above-512).
 

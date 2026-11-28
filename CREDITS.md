@@ -136,17 +136,19 @@ subagent generalised the proof (`trace_eq_efFunctional_of_sparselyRecurrent`).
 
 `Masullo/QRH/` follows the reduction in OpenAI, *The Quasi-Riemann Hypothesis* (5 October 2026),
 from the mean-square estimate (A) of its Proposition 3.1 to the trace identity at every width above
-5/12; only that part of the preprint was used. `hasTrace_of_printedInputs` in
-`Masullo/QRH/MeanSquare/Assembly.lean` derives (A) from printed results that enter as named
-hypotheses with their exact sources: Patterson's theta coefficients (Theorem 8.1, 1977), cubic
-reciprocity and the cube of the cubic Gauss sum (Dunn–Radziwiłł), the quadratic Gauss sum of
-Deloup–Turaev (Theorem 1), and the Bessel Mellin transform and vertical gamma bounds of the DLMF.
+5/12; only that part of the preprint was used. `meanSquareA_of_printedInputs` in
+`Masullo/QRH/MeanSquare/Assembly.lean` derives (A), and `hasTrace_of_printedInputs` the trace
+identity, from printed results that enter as named hypotheses with their exact sources:
+Patterson's theta coefficients (Theorem 8.1, 1977), cubic reciprocity and the cube of the cubic
+Gauss sum (Dunn–Radziwiłł), the quadratic Gauss sum of Deloup–Turaev (Theorem 1), and
+the Bessel Mellin transform and vertical gamma bounds of the DLMF.
 The quadratic large sieve of Goldmakher–Louvel (Theorem 1.1) is proved for the Eisenstein family
-of conductor 72 in `Masullo/QRH/MeanSquare/Sieve*.lean`, following their argument and Heath-Brown's
-(Acta Arith. 72, 1995) with Lemma 7.2 corrected; the correction was found by OpenAI Codex and
-reviewed by Claude Fable. The printed uniform-constant form of their bound is false, so only the
-per-family case is stated. The transforms follow Gao–Zhao's coordinates.
+of modulus (72), whose characters have conductor b or bλ, in `Masullo/QRH/MeanSquare/Sieve*.lean`,
+following their argument and Heath-Brown's (Acta Arith. 72, 1995) with Lemma 7.2 corrected. OpenAI
+Codex found the correction on paper and Claude Fable reviewed it; Claude Opus and Sonnet subagents
+wrote the Lean proof, and Codex reviewed its design and statements. The printed uniform-constant
+form of their bound is false, so only the per-family case is stated. The transforms follow
+Gao–Zhao's coordinates.
 OpenAI Codex proved the reflection step and the Goldmakher–Louvel specialisation; Claude Opus
-subagents proved the first Poisson pass, the majorant, the transfer estimate and the
-Eisenstein large sieve. Each was reviewed
-by the other model, and Claude Fable audited the assembled chain.
+subagents proved the first Poisson pass, the majorant and the transfer estimate. Each was
+reviewed by the other model, and Claude Fable audited the assembled chain.
