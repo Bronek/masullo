@@ -75,7 +75,8 @@ open Classical in
 /-- `P < 1`: only the diagonal pair `b = c = g` occurs. -/
 theorem norm_localSum_le_of_lt_one {W : 𝓢(ℝ, ℂ)} (_hW : IsSieveWeight W) :
     ∃ C ≥ (0 : ℝ), ∀ M N K : ℝ, 1 ≤ M → ∀ (g : Ideal 𝓔) (u : QuadraticFamilyClass)
-      (z : Ideal 𝓔 → ℂ), N / absNorm g < 1 → ‖localSum W M N K g u z‖ ≤ C * M * localNormSq N g u z := by
+      (z : Ideal 𝓔 → ℂ), N / absNorm g < 1 →
+        ‖localSum W M N K g u z‖ ≤ C * M * localNormSq N g u z := by
   obtain ⟨K₀, hK₀⟩ := exists_card_idealsLe_le
   have hK0 : 0 ≤ K₀ := by
     have := hK₀ 1 le_rfl; rw [mul_one] at this; exact (Nat.cast_nonneg _).trans this
@@ -88,7 +89,8 @@ theorem norm_localSum_le_of_lt_one {W : 𝓢(ℝ, ℂ)} (_hW : IsSieveWeight W) 
     obtain ⟨⟨hb, hc⟩, hsup, -, -⟩ := hp
     exact Prod.ext (eq_of_dvd_of_lt hb (dvd_iff_le.mpr (hsup ▸ le_sup_left)) hP)
       (eq_of_dvd_of_lt hc (dvd_iff_le.mpr (hsup ▸ le_sup_right)) hP)
-  have hrows : ∀ a b c : Ideal 𝓔, ‖W (absNorm a / M) * (familyEntry a b * familyEntry a c)‖ ≤ B := by
+  have hrows : ∀ a b c : Ideal 𝓔,
+      ‖W (absNorm a / M) * (familyEntry a b * familyEntry a c)‖ ≤ B := by
     intro a b c
     rw [norm_mul, norm_mul]
     have h1 := SchwartzMap.norm_le_seminorm ℝ W (absNorm a / M)
@@ -137,7 +139,6 @@ theorem norm_localSum_le_of_lt_one {W : 𝓢(ℝ, ℂ)} (_hW : IsSieveWeight W) 
         have hM0 : 0 ≤ M := by linarith
         exact mul_le_mul_of_nonneg_right hc1 (mul_nonneg hZ0 (by positivity))
     _ = _ := by ring
-
 
 open Classical in
 /-- Substituting `a = d a'`: the sum over the multiples of `d` is the sum at scale `X / N d`,
@@ -308,7 +309,8 @@ private lemma exists_norm_rowSum_le {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) 
   have hcard : ((F.powerset.card : ℕ) : ℝ) ≤ D * (absNorm g : ℝ) ^ η * c6 := by
     rw [Finset.card_powerset, Nat.cast_pow, Nat.cast_ofNat]
     have hcm : Multiset.card (normalizedFactors r) =
-        Multiset.card (normalizedFactors g) + Multiset.card (normalizedFactors (span {(6 : 𝓔)})) := by
+        Multiset.card (normalizedFactors g) +
+          Multiset.card (normalizedFactors (span {(6 : 𝓔)})) := by
       rw [hrdef, normalizedFactors_mul hga.1 h6, Multiset.card_add]
     calc (2 : ℝ) ^ F.card ≤ 2 ^ Multiset.card (normalizedFactors r) :=
           pow_le_pow_right₀ (by norm_num) (Multiset.toFinset_card_le _)
@@ -322,13 +324,14 @@ private lemma exists_norm_rowSum_le {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) 
     _ ≤ (D * (absNorm g : ℝ) ^ η * c6) * (A * (√3 * Y)) := by gcongr
     _ = _ := by ring
 
-
 open Classical in
 /-- `K < 1` with `P ≥ 1`: the complete row sum, by (5) for the reduced pair character. -/
-theorem norm_localSum_le_of_K_lt_one {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) {η : ℝ} (hη : 0 < η) :
+theorem norm_localSum_le_of_K_lt_one {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) {η : ℝ}
+    (hη : 0 < η) :
     ∃ C ≥ (0 : ℝ), ∀ M N K : ℝ, 1 ≤ M → 1 ≤ N → K < 1 →
       ∀ (g : Ideal 𝓔) (u : QuadraticFamilyClass) (z : Ideal 𝓔 → ℂ), 1 ≤ N / absNorm g →
-        ‖localSum W M N K g u z‖ ≤ C * (2 * M * N) ^ η * localNormSq N g u z * (N / absNorm g) ^ 2 := by
+        ‖localSum W M N K g u z‖ ≤
+          C * (2 * M * N) ^ η * localNormSq N g u z * (N / absNorm g) ^ 2 := by
   obtain ⟨C₁, hC₁0, hC₁⟩ := exists_norm_rowSum_le hW hη
   obtain ⟨K₀, hK₀⟩ := exists_card_idealsLe_le
   have hK0 : 0 ≤ K₀ := by
