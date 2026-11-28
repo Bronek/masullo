@@ -155,7 +155,7 @@ lemma sieveIdeals_subset_idealsLe {c : Ideal 𝓔} {X : ℝ} : sieveIdeals c X �
   simp only [sieveIdeals, Finset.mem_filter] at ha
   simpa only [idealsLe] using ha.1
 
-private lemma norm_quadraticIdealCharacter_le {n : Ideal 𝓔} (hn : AwayFromSix n) (a : Ideal 𝓔) :
+lemma norm_quadraticIdealCharacter_le {n : Ideal 𝓔} (hn : AwayFromSix n) (a : Ideal 𝓔) :
     ‖quadraticIdealCharacter hn a‖ ≤ 1 := by
   by_cases h : a ≠ 0 ∧ IsCoprime a (quadraticConductor n)
   · have hsq : ‖quadraticIdealCharacter hn a‖ ^ 2 = 1 := by
