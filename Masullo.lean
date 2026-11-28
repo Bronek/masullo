@@ -58,6 +58,7 @@ import Masullo.QRH.MeanSquare.SieveLocalReduce
 import Masullo.QRH.MeanSquare.SieveErrorDirect
 import Masullo.QRH.MeanSquare.SieveSquareDecomp
 import Masullo.QRH.MeanSquare.SieveErrorBound
+import Masullo.QRH.MeanSquare.SieveDualExpansion
 import Masullo.QRH.MeanSquare.SieveExpansion
 import Masullo.QRH.MeanSquare.SieveDirectExpansion
 import Masullo.QRH.MeanSquare.FirstPoisson

@@ -1,0 +1,399 @@
+import Masullo.QRH.MeanSquare.SieveExpansion
+import Masullo.QRH.MeanSquare.SieveCoprimeSum
+import Masullo.QRH.MeanSquare.SieveSquareDecomp
+
+/-!
+# The dual expansion of the complete row sum
+
+`gl-note/repair/lemma72-corrected.md`, §3. Möbius over `e ∣ s g` and the exact Poisson formula (5)
+for `Ψ = χ_{bc}` turn the complete row sum into a sum over `j = a₁ a₂ v²`. Cutting at
+`N a₂ ≤ K` and applying (9) with (4) at scale `V = √(N(bc) / (X N(a₁ a₂)))` gives the dual terms
+of the blocks, up to `O(R⁻¹)` (`dualExpansion`).
+-/
+
+noncomputable section
+
+open NumberField Ideal Finset
+open scoped ComplexConjugate SchwartzMap
+
+namespace Masullo.QRH.MeanSquare
+
+local notation "𝓔" => 𝓞 (CyclotomicField 3 ℚ)
+
+lemma absNorm_sixRad : absNorm sixRad = 12 := by
+  have h2 : absNorm (span {(2 : 𝓔)}) = 4 := by
+    rw [Ideal.absNorm_span_singleton]
+    have h3 : Module.finrank ℤ 𝓔 = 2 := by
+      rw [RingOfIntegers.rank, IsCyclotomicExtension.Rat.finrank 3,
+        Nat.totient_prime Nat.prime_three]
+    have : (2 : 𝓔) = algebraMap ℤ 𝓔 2 := by simp
+    rw [this, Algebra.norm_algebraMap, h3]
+    norm_num
+  rw [sixRad, map_mul, h2, absNorm_lambdaIdeal]
+
+
+section pair
+
+variable {N : ℝ} {g b c : Ideal 𝓔}
+
+lemma SupportedPair.norm_prod_bounds (h : SupportedPair N g b c) (hP : 1 ≤ N / absNorm g) :
+    (N / absNorm g) ^ 2 < (absNorm (b * c) : ℝ) ∧
+      (absNorm (b * c) : ℝ) ≤ 4 * (N / absNorm g) ^ 2 := by
+  have hP0 : 0 ≤ N / absNorm g := by linarith
+  obtain ⟨hb1, hb2, -⟩ := (mem_sieveShell hP0).mp h.memLeft
+  obtain ⟨hc1, hc2, -⟩ := (mem_sieveShell hP0).mp h.memRight
+  rw [map_mul, Nat.cast_mul]
+  constructor
+  · calc (N / absNorm g) ^ 2 = N / absNorm g * (N / absNorm g) := sq _
+      _ < _ := mul_lt_mul'' hb1 hc1 hP0 hP0
+  · calc (absNorm b : ℝ) * absNorm c ≤ 2 * (N / absNorm g) * (2 * (N / absNorm g)) :=
+        mul_le_mul hb2 hc2 (Nat.cast_nonneg _) (by positivity)
+      _ = _ := by ring
+
+lemma SupportedPair.ne_top (h : SupportedPair N g b c) (hP : 1 ≤ N / absNorm g) :
+    b * c ≠ ⊤ := by
+  intro htop
+  have h1 := (h.norm_prod_bounds hP).1
+  rw [htop, Ideal.absNorm_top, Nat.cast_one] at h1
+  nlinarith
+
+lemma SupportedPair.one_le_norm_prod (h : SupportedPair N g b c) (hP : 1 ≤ N / absNorm g) :
+    1 ≤ (absNorm (b * c) : ℝ) := by
+  have := (h.norm_prod_bounds hP).1
+  nlinarith
+
+/-- The hypotheses of the exact Poisson formula (5) for the pair character. -/
+lemma pair_poisson_hyps (quad : DeloupTuraevTheorem1) {b c : Ideal 𝓔} (h : IsReducedPair b c)
+    (hbc : b * c ≠ ⊤) :
+    IsRayCharacter (b * c) (eisensteinQuadraticCharacter (b * c)) ∧
+    RayPrimeTests (b * c) (eisensteinQuadraticCharacter (b * c)) ∧
+    ∀ a, IsCoprime a (b * c) → eisensteinQuadraticCharacter (b * c) a ^ 2 = 1 := by
+  have hc := quadraticConductor_pair quad h
+  refine ⟨?_, ?_, ?_⟩
+  · have := quadraticIdealCharacter_isRay h.starred.1
+    rw [hc] at this
+    rwa [eisensteinQuadraticCharacter_of_good h.starred.1]
+  · have := quadraticIdealCharacter_prime_tests h.starred
+    rw [hc] at this
+    rw [eisensteinQuadraticCharacter_of_good h.starred.1]
+    exact this
+  · intro a ha
+    have ha0 : a ≠ ⊥ := by
+      rintro rfl
+      rw [isCoprime_iff_sup_eq, bot_sup_eq] at ha
+      exact hbc ha
+    exact pairCharacter_sq quad h ha0 ha
+
+end pair
+
+
+section mobius
+
+/-- The nonzero ideals. -/
+local notation "NZ" => {v : Ideal 𝓔 // v ≠ ⊥}
+
+open Classical in
+/-- The multiples of `e` among the terms of `Σ_a Ψ(a) W(N a / X)`. -/
+lemma tsum_ite_dvd_char (Ψ : Ideal 𝓔 →*₀ ℂ) (W : 𝓢(ℝ, ℂ)) {e : Ideal 𝓔} (he : e ≠ ⊥) (X : ℝ) :
+    ∑' v : NZ, (if e ∣ v.1 then Ψ v.1 * W (absNorm v.1 / X) else 0) =
+      Ψ e * ∑' w : NZ, Ψ w.1 * W (absNorm w.1 / (X / absNorm e)) := by
+  have hNe : (0 : ℝ) < absNorm e := lt_of_lt_of_le one_pos (one_le_absNorm he)
+  let g : NZ → NZ := fun w => ⟨e * w.1, mul_ne_zero he w.2⟩
+  have hg : Function.Injective g := fun x y h => by
+    apply Subtype.ext
+    exact mul_left_cancel₀ he (congrArg Subtype.val h)
+  rw [← hg.tsum_eq (f := fun v : NZ => if e ∣ v.1 then Ψ v.1 * W (absNorm v.1 / X) else 0),
+    ← tsum_mul_left]
+  · refine tsum_congr fun w => ?_
+    have : e ∣ (g w).1 := dvd_mul_right _ _
+    simp only [this, ↓reduceIte, g, map_mul, Nat.cast_mul]
+    have h2 : (absNorm e * absNorm w.1 : ℝ) / X = absNorm w.1 / (X / absNorm e) := by
+      field_simp
+    rw [h2]
+    ring
+  · intro v hv
+    have hdv : e ∣ v.1 := by
+      by_contra h
+      exact hv (by simp [h])
+    obtain ⟨w, hw⟩ := hdv
+    have hw0 : w ≠ ⊥ := by
+      rintro rfl
+      exact v.2 (by rw [hw, mul_bot])
+    exact ⟨⟨w, hw0⟩, Subtype.ext hw.symm⟩
+
+open Classical in
+/-- Möbius over `e ∣ s g`: the complete row sum as a sum over `e` of rescaled full sums. -/
+theorem completeRowSum_eq {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) {M : ℝ} (hM : 0 < M)
+    {g : Ideal 𝓔} (hg : Starred g) (b c : Ideal 𝓔) :
+    completeRowSum W M g b c = ∑ e ∈ idealDivisors (sixRad * g), mu e *
+      (eisensteinQuadraticCharacter (b * c) e * ∑' a : NZ,
+        eisensteinQuadraticCharacter (b * c) a.1 * W (absNorm a.1 / (M / absNorm e))) := by
+  set Ψ := eisensteinQuadraticCharacter (b * c) with hΨ
+  have hsg : Squarefree (sixRad * g) := squarefree_mul_iff.mpr
+    ⟨(isCoprime_sixRad hg.1).symm.isRelPrime, sixRad_squarefree, hg.2⟩
+  have hsg0 : sixRad * g ≠ ⊥ := hsg.ne_zero
+  have hΨ1 : ∀ a, ‖Ψ a‖ ≤ 1 := fun a => norm_familyEntry_le a (b * c)
+  set F : Ideal 𝓔 → ℂ := fun a => if IsCoprime a (sixRad * g) then
+    Ψ a * W (absNorm a / M) else 0 with hF
+  have hsgtop : sixRad * g ≠ ⊤ := by
+    intro h
+    have := congrArg absNorm h
+    rw [map_mul, absNorm_sixRad, Ideal.absNorm_top] at this
+    have h1 : 1 ≤ absNorm g := Nat.pos_of_ne_zero (by rw [Ne, absNorm_eq_zero_iff]; exact hg.1.1)
+    omega
+  have hF0 : F ⊥ = 0 := by
+    simp only [hF]
+    rw [ite_eq_right_iff]
+    intro h
+    rw [isCoprime_iff_sup_eq, bot_sup_eq] at h
+    exact absurd h hsgtop
+  have hfin : ∀ a ∈ idealsLe (3 * M), F a ≠ 0 → a ≠ ⊥ := fun a _ h ha => h (ha ▸ hF0)
+  -- step 1: the finite sum is a sum over nonzero ideals
+  have h1 : completeRowSum W M g b c = ∑' v : NZ, F v.1 := by
+    have e1 : completeRowSum W M g b c = ∑ a ∈ idealsLe (3 * M), F a := by
+      unfold completeRowSum
+      rw [hF, Finset.sum_filter]
+      refine Finset.sum_congr rfl fun a _ => ?_
+      by_cases h : IsCoprime a (sixRad * g)
+      · simp only [h, ↓reduceIte]; ring
+      · simp only [h, ↓reduceIte]
+    rw [e1, ← Finset.sum_filter_of_ne hfin, ← Finset.sum_subtype_eq_sum_filter,
+      tsum_eq_sum (s := (idealsLe (3 * M)).subtype (· ≠ ⊥))]
+    intro v hv
+    simp only [hF]
+    rw [ite_eq_right_iff]
+    intro hcop
+    have hn : ¬ (absNorm v.1 : ℝ) ≤ 3 * M := fun h =>
+      hv (Finset.mem_subtype.mpr ((mem_idealsLe (by linarith)).mpr h))
+    have : W (absNorm v.1 / M) = 0 := by
+      by_contra hne
+      have := (hW.2.2.2 _ hne).2
+      rw [div_lt_iff₀ hM] at this
+      linarith
+    rw [this, mul_zero]
+  -- step 2: Möbius
+  have hpt : ∀ v : NZ, F v.1 = ∑ e ∈ idealDivisors (sixRad * g),
+      mu e * if e ∣ v.1 then Ψ v.1 * W (absNorm v.1 / M) else 0 := by
+    intro v
+    have := sum_mu_dvd_dvd hsg (T := idealDivisors (sixRad * g))
+      (fun r hr => (mem_idealDivisors hsg0).mpr hr) (b := v.1)
+    calc F v.1 = (if IsCoprime v.1 (sixRad * g) then (1 : ℂ) else 0) *
+          (Ψ v.1 * W (absNorm v.1 / M)) := by
+          simp only [hF]; split_ifs <;> simp
+      _ = _ := by
+          rw [← this, Finset.sum_mul]
+          refine Finset.sum_congr rfl fun r hr => ?_
+          have hrm := (mem_idealDivisors hsg0).mp hr
+          by_cases h : r ∣ v.1 <;> simp [h, hrm]
+  have hsum : ∀ e : Ideal 𝓔, Summable fun v : NZ =>
+      mu e * if e ∣ v.1 then Ψ v.1 * W (absNorm v.1 / M) else 0 := fun e => by
+    refine Summable.of_norm_bounded ((summable_norm_comp_absNorm W hM).mul_left ‖mu e‖)
+      fun v => ?_
+    rw [norm_mul]
+    gcongr
+    split_ifs
+    · rw [norm_mul]
+      exact mul_le_of_le_one_left (norm_nonneg _) (hΨ1 _)
+    · simp
+  rw [h1]
+  simp_rw [hpt]
+  rw [Summable.tsum_finsetSum fun e _ => hsum e]
+  refine Finset.sum_congr rfl fun e he => ?_
+  rw [tsum_mul_left, tsum_ite_dvd_char Ψ W (ne_bot_of_mem_idealDivisors hsg0 he) M]
+
+end mobius
+
+
+section triples
+
+/-- The nonzero ideals. -/
+local notation "NZ" => {v : Ideal 𝓔 // v ≠ ⊥}
+
+open Classical in
+/-- A sum over square triples with `a₂ ∈ A` is the iterated sum over `a₁ ∣ s`, `a₂ ∈ A`,
+`v ≠ ⊥`. -/
+lemma tsum_squareTriple_head (A : Finset (Ideal 𝓔)) (hA : ∀ a ∈ A, Starred a)
+    (H : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 → ℂ)
+    (hH : Summable fun t : {t : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 // SquareTriple t} => H t.1) :
+    ∑' t : {t : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 // SquareTriple t},
+        (if t.1.2.1 ∈ A then H t.1 else 0) =
+      ∑ a₁ ∈ idealDivisors sixRad, ∑ a₂ ∈ A, ∑' v : NZ, H (a₁, a₂, v.1) := by
+  set Φ : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 → ℂ :=
+    fun t => if SquareTriple t ∧ t.2.1 ∈ A then H t else 0 with hΦ
+  have hsupp : Function.support Φ ⊆ {t | SquareTriple t} := by
+    intro t ht
+    by_contra h
+    exact ht (by simp only [hΦ]; rw [ite_eq_right_iff]; intro h'; exact absurd h'.1 h)
+  have h1 : ∑' t : {t : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 // SquareTriple t},
+        (if t.1.2.1 ∈ A then H t.1 else 0) = ∑' t, Φ t := by
+    rw [← tsum_subtype_eq_of_support_subset hsupp]
+    refine tsum_congr fun t => ?_
+    simp only [hΦ, t.2, true_and]
+  have hsum : Summable Φ := by
+    have h2 : Summable fun t : {t : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 // SquareTriple t} => Φ t.1 := by
+      refine Summable.of_norm_bounded hH.norm fun t => ?_
+      simp only [hΦ, t.2, true_and]
+      split_ifs <;> simp
+    have hz : ∀ t ∉ Set.range (Subtype.val : {t : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 //
+        SquareTriple t} → _), Φ t = 0 := by
+      intro t ht
+      by_contra h
+      exact ht ⟨⟨t, hsupp (Function.mem_support.mpr h)⟩, rfl⟩
+    exact (Subtype.val_injective.summable_iff hz).mp h2
+  rw [h1, hsum.tsum_prod' fun a => hsum.prod_factor a]
+  have hzero1 : ∀ a₁ ∉ idealDivisors sixRad, ∑' p : Ideal 𝓔 × Ideal 𝓔, Φ (a₁, p) = 0 := by
+    intro a₁ ha₁
+    have : ∀ p : Ideal 𝓔 × Ideal 𝓔, Φ (a₁, p) = 0 := fun p => by
+      simp only [hΦ]
+      rw [ite_eq_right_iff]
+      intro h
+      exact absurd ((mem_idealDivisors sixRad_ne_bot).mpr h.1.1) ha₁
+    simp [this]
+  rw [tsum_eq_sum (s := idealDivisors sixRad) hzero1]
+  refine Finset.sum_congr rfl fun a₁ ha₁ => ?_
+  have ha₁s : a₁ ∣ sixRad := (mem_idealDivisors sixRad_ne_bot).mp ha₁
+  have hsum1 : Summable fun p : Ideal 𝓔 × Ideal 𝓔 => Φ (a₁, p) := hsum.prod_factor a₁
+  rw [hsum1.tsum_prod' fun a => hsum1.prod_factor a]
+  have hzero2 : ∀ a₂ ∉ A, ∑' v : Ideal 𝓔, Φ (a₁, a₂, v) = 0 := by
+    intro a₂ ha₂
+    have : ∀ v : Ideal 𝓔, Φ (a₁, a₂, v) = 0 := fun v => by
+      simp only [hΦ]
+      rw [ite_eq_right_iff]
+      intro h
+      exact absurd h.2 ha₂
+    simp [this]
+  rw [tsum_eq_sum (s := A) hzero2]
+  refine Finset.sum_congr rfl fun a₂ ha₂ => ?_
+  have hsupp2 : Function.support (fun v : Ideal 𝓔 => Φ (a₁, a₂, v)) ⊆ {v | v ≠ ⊥} := by
+    intro v hv
+    by_contra h
+    simp only [Set.mem_ofPred_eq, not_not] at h
+    exact hv (by simp only [hΦ]; rw [ite_eq_right_iff]; intro h'; exact absurd h h'.1.2.2)
+  rw [← tsum_subtype_eq_of_support_subset hsupp2]
+  refine tsum_congr fun v => ?_
+  have hc : SquareTriple (a₁, a₂, v.1) ∧ a₂ ∈ A := ⟨⟨ha₁s, hA a₂ ha₂, v.2⟩, ha₂⟩
+  simp only [hΦ, hc, and_self, ↓reduceIte]
+
+end triples
+
+
+section poisson
+
+/-- The nonzero ideals. -/
+local notation "NZ" => {v : Ideal 𝓔 // v ≠ ⊥}
+
+lemma summable_norm_sqTransform (W : 𝓢(ℝ, ℂ)) {u : ℝ} (hu : 0 < u) :
+    Summable fun j : NZ => ‖sqTransform W (u * absNorm j.1)‖ := by
+  obtain ⟨C, hC0, hC⟩ := exists_sum_norm_sqTransform_le W 0
+  refine summable_of_sum_le (fun _ => norm_nonneg _) (c := C / (u * 1) ^ (0 + 1) / u) fun S => ?_
+  have := hC u hu 1 le_rfl S (fun v _ => one_le_absNorm v.2)
+  rw [le_div_iff₀ hu, mul_comm]
+  exact this
+
+lemma sqrt_mul_sq_eq {x : ℝ} (hx : 0 < x) {n : ℝ} (hn : 0 ≤ n) :
+    √(x * n ^ 2) = n / √(x⁻¹) := by
+  rw [Real.sqrt_mul hx.le, Real.sqrt_sq hn, Real.sqrt_inv]
+  have : 0 < √x := Real.sqrt_pos.mpr hx
+  field_simp
+
+open Classical in
+/-- One term of the Poisson sum at `j = a₁ a₂ v²`. -/
+lemma pair_term_eq (quad : DeloupTuraevTheorem1) (W : 𝓢(ℝ, ℂ)) {b c : Ideal 𝓔}
+    (h : IsReducedPair b c) {X : ℝ} (hX : 0 < X) {a₁ a₂ v : Ideal 𝓔} (ha : a₁ * a₂ ≠ ⊥)
+    (hv : v ≠ ⊥) :
+    eisensteinQuadraticCharacter (b * c) (a₁ * a₂ * v ^ 2) *
+        sqTransform W (X * absNorm (a₁ * a₂ * v ^ 2) / absNorm (b * c)) =
+      eisensteinQuadraticCharacter (b * c) (a₁ * a₂) *
+        (if IsCoprime v (b * c) then dualWeight W (absNorm v /
+          √((absNorm (b * c) : ℝ) / (X * absNorm (a₁ * a₂)))) else 0) := by
+  have hF : (0 : ℝ) < absNorm (b * c) := lt_of_lt_of_le one_pos (one_le_absNorm h.starred.1.1)
+  have hNa : (0 : ℝ) < absNorm (a₁ * a₂) := lt_of_lt_of_le one_pos (one_le_absNorm ha)
+  rw [map_mul, map_pow, pairCharacter_sq_eq_ite quad h hv, mul_assoc]
+  split_ifs with hcop
+  · rw [one_mul, dualWeight_apply, sqTransform]
+    congr 2
+    have e : X * (absNorm (a₁ * a₂ * v ^ 2) : ℝ) / absNorm (b * c) =
+        (X * absNorm (a₁ * a₂) / absNorm (b * c)) * (absNorm v : ℝ) ^ 2 := by
+      rw [map_mul, map_pow]; push_cast; ring
+    rw [e, sqrt_mul_sq_eq (by positivity) (Nat.cast_nonneg _), inv_div]
+  · simp
+
+
+open Classical in
+/-- (5) for `Ψ = χ_{bc}`, split at `a₂ ∈ A`: the head is the dual sum, the tail is kept. -/
+theorem tsum_poisson_dual (quad : DeloupTuraevTheorem1) (W : 𝓢(ℝ, ℂ)) {b c : Ideal 𝓔}
+    (h : IsReducedPair b c) (hbc : b * c ≠ ⊤) {X : ℝ} (hX : 0 < X) (A : Finset (Ideal 𝓔))
+    (hA : ∀ a ∈ A, Starred a) :
+    ∑' a : NZ, eisensteinQuadraticCharacter (b * c) a.1 * W (absNorm a.1 / X) =
+      ((X / √(absNorm (b * c) : ℝ) : ℝ) : ℂ) *
+        (∑ a₁ ∈ idealDivisors sixRad, ∑ a₂ ∈ A, eisensteinQuadraticCharacter (b * c) (a₁ * a₂) *
+            coprimeSum (dualWeight W) (b * c)
+              (√((absNorm (b * c) : ℝ) / (X * absNorm (a₁ * a₂)))) +
+          ∑' j : NZ, if (squareDecompEquiv j).1.2.1 ∈ A then 0 else
+            eisensteinQuadraticCharacter (b * c) j.1 *
+              sqTransform W (X * absNorm j.1 / absNorm (b * c))) := by
+  set Ψ := eisensteinQuadraticCharacter (b * c) with hΨ
+  obtain ⟨hray, htests, hsq⟩ := pair_poisson_hyps quad h hbc
+  have hF : (0 : ℝ) < absNorm (b * c) := lt_of_lt_of_le one_pos (one_le_absNorm h.starred.1.1)
+  have hΨ1 : ∀ a, ‖Ψ a‖ ≤ 1 := fun a => norm_familyEntry_le a (b * c)
+  have hP := hasSum_ray_poisson W hray htests hbc hsq hX
+  set G : NZ → ℂ := fun j => Ψ j.1 * sqTransform W (X * absNorm j.1 / absNorm (b * c)) with hG
+  have hGs : Summable G := by
+    have := summable_norm_sqTransform W (div_pos hX hF)
+    refine Summable.of_norm_bounded this fun j => ?_
+    rw [hG]
+    simp only [norm_mul, mul_div_right_comm X]
+    exact mul_le_of_le_one_left (norm_nonneg _) (hΨ1 _)
+  set hd : NZ → Prop := fun j => (squareDecompEquiv j).1.2.1 ∈ A with hhd
+  have hsplit : ∑' j, G j = ∑' j, (if hd j then G j else 0) +
+      ∑' j, (if hd j then 0 else G j) := by
+    have h1 : Summable fun j => if hd j then G j else 0 :=
+      Summable.of_norm_bounded hGs.norm fun j => by split_ifs <;> simp
+    have h2 : Summable fun j => if hd j then 0 else G j :=
+      Summable.of_norm_bounded hGs.norm fun j => by split_ifs <;> simp
+    rw [← h1.tsum_add h2]
+    refine tsum_congr fun j => ?_
+    split_ifs <;> simp
+  have hpos : (((absNorm (b * c) : ℕ) : ℂ)) = (√(absNorm (b * c) : ℝ) : ℂ) *
+      (√(absNorm (b * c) : ℝ) : ℂ) := by
+    exact_mod_cast (Real.mul_self_sqrt (Nat.cast_nonneg _)).symm
+  have hsqrt : (√(absNorm (b * c) : ℝ) : ℝ) ≠ 0 := (Real.sqrt_pos.mpr hF).ne'
+  have hlead : (X : ℂ) / (absNorm (b * c) : ℂ) * (√(absNorm (b * c) : ℝ) : ℂ) =
+      ((X / √(absNorm (b * c) : ℝ) : ℝ) : ℂ) := by
+    have : (√(absNorm (b * c) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hsqrt
+    rw [hpos]
+    push_cast
+    field_simp
+  have hT : ∑' a : NZ, Ψ a.1 * W (absNorm a.1 / X) =
+      ((X / √(absNorm (b * c) : ℝ) : ℝ) : ℂ) * ∑' j, G j := by
+    rw [hP.tsum_eq, rayGauss_pair quad h hbc, ← hlead]
+  set H : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 → ℂ := fun t => Ψ (t.1 * t.2.1 * t.2.2 ^ 2) *
+    sqTransform W (X * absNorm (t.1 * t.2.1 * t.2.2 ^ 2) / absNorm (b * c)) with hH
+  have hHG : ∀ t : {t : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 // SquareTriple t},
+      H t.1 = G (squareDecompEquiv.symm t) := fun t => by
+    simp only [hH, hG, squareDecompEquiv_symm_apply]
+  have hHs : Summable fun t : {t : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 // SquareTriple t} => H t.1 := by
+    have := (squareDecompEquiv.symm.summable_iff (f := G)).mpr hGs
+    exact this.congr fun t => (hHG t).symm
+  have hhead : ∑' j, (if hd j then G j else 0) =
+      ∑ a₁ ∈ idealDivisors sixRad, ∑ a₂ ∈ A, Ψ (a₁ * a₂) *
+        coprimeSum (dualWeight W) (b * c)
+          (√((absNorm (b * c) : ℝ) / (X * absNorm (a₁ * a₂)))) := by
+    rw [← squareDecompEquiv.symm.tsum_eq]
+    have e1 : ∀ t : {t : Ideal 𝓔 × Ideal 𝓔 × Ideal 𝓔 // SquareTriple t},
+        (if hd (squareDecompEquiv.symm t) then G (squareDecompEquiv.symm t) else 0) =
+          if t.1.2.1 ∈ A then H t.1 else 0 := fun t => by
+      simp only [hhd, Equiv.apply_symm_apply, hHG]
+    simp_rw [e1]
+    rw [tsum_squareTriple_head A hA H hHs]
+    refine Finset.sum_congr rfl fun a₁ ha₁ => Finset.sum_congr rfl fun a₂ ha₂ => ?_
+    have ha : a₁ * a₂ ≠ ⊥ := mul_ne_zero (ne_bot_of_mem_idealDivisors sixRad_ne_bot ha₁)
+      (hA a₂ ha₂).1.1
+    rw [coprimeSum, ← tsum_mul_left]
+    refine tsum_congr fun v => ?_
+    exact pair_term_eq quad W h hX ha v.2
+  rw [hT, hsplit, hhead]
+
+end poisson
+
+end Masullo.QRH.MeanSquare
