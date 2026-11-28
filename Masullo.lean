@@ -40,6 +40,8 @@ import Masullo.QRH.MeanSquare.SieveRowEnlargement
 import Masullo.QRH.MeanSquare.SieveCharacters
 import Masullo.QRH.MeanSquare.SieveQuadraticPoisson
 import Masullo.QRH.MeanSquare.SieveInitial
+import Masullo.QRH.MeanSquare.SieveWeight
+import Masullo.QRH.MeanSquare.SieveSlice
 import Masullo.QRH.MeanSquare.FirstPoisson
 import Masullo.QRH.MeanSquare.Divisors
 import Masullo.QRH.MeanSquare.KernelSeparation
