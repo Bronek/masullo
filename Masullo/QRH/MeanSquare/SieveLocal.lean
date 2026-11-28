@@ -177,12 +177,4 @@ theorem localGcdEstimate_of_pieces (quad : DeloupTuraevTheorem1) {α : ℝ} (hα
       (C₃ + C₄ + 2 * C₅ * Ct) * R ^ ρ * Z * Bk := by ring
   linarith
 
-/-- (16) for a sieve weight from the three remaining inputs; `SieveEdgeCases` settles the two
-edge cases. -/
-theorem localGcdEstimate_of_main (quad : DeloupTuraevTheorem1) {α : ℝ} (hα : 1 ≤ α)
-    (hE : ShellExponent α) {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) (hsub : ExplicitFormula W)
-    (herr : ErrorBound α W) (hmain : MainBound W) : LocalGcdEstimate α W :=
-  localGcdEstimate_of_pieces quad hα hE hsub herr hmain (norm_localSum_le_of_lt_one hW)
-    fun _ hη => norm_localSum_le_of_K_lt_one hW hη
-
 end Masullo.QRH.MeanSquare

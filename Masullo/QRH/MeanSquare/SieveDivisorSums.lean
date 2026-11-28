@@ -169,16 +169,16 @@ theorem exists_sum_dvd_le {η : ℝ} (hη : 0 < η) : ∃ C ≥ (0 : ℝ), ∀ X
 
 /-! ### Reduced coefficients -/
 
-private lemma away_of_dvd {a n : Ideal 𝓔} (hn : AwayFromSix n) (h : a ∣ n) : AwayFromSix a :=
+lemma away_of_dvd {a n : Ideal 𝓔} (hn : AwayFromSix n) (h : a ∣ n) : AwayFromSix a :=
   ⟨ne_zero_of_dvd_ne_zero hn.1 h, hn.2.of_isCoprime_of_dvd_left h⟩
 
-private lemma starred_of_dvd {a n : Ideal 𝓔} (hn : Starred n) (h : a ∣ n) : Starred a :=
+lemma starred_of_dvd {a n : Ideal 𝓔} (hn : Starred n) (h : a ∣ n) : Starred a :=
   ⟨away_of_dvd hn.1 h, hn.2.squarefree_of_dvd h⟩
 
 private lemma pos_absNorm {a : Ideal 𝓔} (h : a ≠ ⊥) : 0 < absNorm a :=
   Nat.pos_of_ne_zero (by rw [Ne, absNorm_eq_zero_iff]; exact h)
 
-private lemma starred_of_mem_sieveShell {N : ℝ} {b : Ideal 𝓔} (hb : b ∈ sieveShell N) :
+lemma starred_of_mem_sieveShell {N : ℝ} {b : Ideal 𝓔} (hb : b ∈ sieveShell N) :
     0 < N ∧ Starred b ∧ N < (absNorm b : ℝ) ∧ (absNorm b : ℝ) ≤ 2 * N := by
   classical
   simp only [sieveShell, Finset.mem_filter] at hb
@@ -298,7 +298,7 @@ end reduced
 
 /-! ### Rows -/
 
-private lemma mem_sieveIdeals' {c : Ideal 𝓔} {X : ℝ} {a : Ideal 𝓔} :
+lemma mem_sieveIdeals' {c : Ideal 𝓔} {X : ℝ} {a : Ideal 𝓔} :
     a ∈ sieveIdeals c X ↔ (absNorm a : ℝ) ≤ X ∧ Squarefree a ∧ IsCoprime a c := by
   by_cases hX : 0 ≤ X
   · exact mem_sieveIdeals hX
