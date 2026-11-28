@@ -567,4 +567,240 @@ theorem completeRowSum_sub_blocks (quad : DeloupTuraevTheorem1) {W : 𝓢(ℝ, �
 
 end blocks
 
+section tail
+
+/-- The nonzero ideals. -/
+local notation "NZ" => {v : Ideal 𝓔 // v ≠ ⊥}
+
+open Classical in
+/-- A pointwise-dominated sum of norms over ideals of norm at least `T` decays like `(uT)^{-n-1}`. -/
+lemma exists_tsum_norm_tail_le (f : 𝓢(ℝ, ℂ)) (n : ℕ) :
+    ∃ C ≥ (0 : ℝ), ∀ u : ℝ, 0 < u → ∀ T : ℝ, 1 ≤ T → ∀ G : NZ → ℂ,
+      (∀ j, ‖G j‖ ≤ if T ≤ (absNorm j.1 : ℝ) then ‖sqTransform f (u * absNorm j.1)‖ else 0) →
+      ‖∑' j, G j‖ ≤ C / (u * T) ^ (n + 1) / u := by
+  obtain ⟨C, hC0, hC⟩ := exists_sum_norm_sqTransform_le f n
+  refine ⟨C, hC0, fun u hu T hT G hG => ?_⟩
+  have hbound : ∀ S : Finset NZ, ∑ j ∈ S, ‖G j‖ ≤ C / (u * T) ^ (n + 1) / u := fun S => by
+    rw [le_div_iff₀ hu, mul_comm]
+    have h := hC u hu T hT (S.filter fun j => T ≤ (absNorm j.1 : ℝ))
+      fun v hv => (Finset.mem_filter.mp hv).2
+    refine le_trans ?_ h
+    gcongr
+    rw [Finset.sum_filter]
+    refine Finset.sum_le_sum fun j _ => ?_
+    exact hG j
+  have hsn : Summable fun j => ‖G j‖ := summable_of_sum_le (fun _ => norm_nonneg _) hbound
+  exact (norm_tsum_le_tsum_norm hsn).trans (hsn.tsum_le_of_sum_le hbound)
+
+lemma isCoprime_seventyTwo_of_starred {a : Ideal 𝓔} (ha : Starred a) :
+    IsCoprime a (span {(72 : 𝓔)}) := by
+  have := ha.1.2.pow_right (n := 3)
+  refine this.of_isCoprime_of_dvd_right ?_
+  rw [Ideal.span_singleton_pow]
+  exact span_singleton_dvd_span_singleton_iff_dvd.mpr ⟨3, by norm_num⟩
+
+/-- A column outside the head has `N j > K`. -/
+lemma le_absNorm_of_not_mem_head (K : ℝ) (j : NZ)
+    (h : (squareDecompEquiv j).1.2.1 ∉ sieveIdeals (span {72}) K) : K ≤ absNorm j.1 := by
+  set t := squareDecompEquiv j with ht
+  have hj : (j : Ideal 𝓔) = t.1.1 * t.1.2.1 * t.1.2.2 ^ 2 := by
+    have := squareDecompEquiv_symm_apply t
+    rw [ht, Equiv.symm_apply_apply] at this
+    exact this
+  have hst : SquareTriple t.1 := t.2
+  have hK : K < absNorm t.1.2.1 := by
+    by_contra hle
+    exact h (mem_sieveIdeals'.mpr ⟨not_lt.mp hle, hst.2.1.2,
+      isCoprime_seventyTwo_of_starred hst.2.1⟩)
+  have h1 : (1 : ℝ) ≤ absNorm t.1.1 := one_le_absNorm hst.ne_bot_fst
+  have h2 : (1 : ℝ) ≤ absNorm t.1.2.2 := one_le_absNorm hst.2.2
+  have h3 : (1 : ℝ) ≤ absNorm t.1.2.1 := one_le_absNorm hst.2.1.1.1
+  have e : (absNorm j.1 : ℝ) = absNorm t.1.1 * absNorm t.1.2.1 * (absNorm t.1.2.2) ^ 2 := by
+    rw [hj]; simp only [map_mul, map_pow, Nat.cast_mul, Nat.cast_pow]
+  rw [e]
+  have h4 : (1 : ℝ) ≤ absNorm t.1.1 * (absNorm t.1.2.2) ^ 2 := by nlinarith
+  nlinarith
+
+open Classical in
+lemma exists_norm_dualTail_le (W : 𝓢(ℝ, ℂ)) (n : ℕ) :
+    ∃ C ≥ (0 : ℝ), ∀ (M K : ℝ) (b c e : Ideal 𝓔), 1 ≤ K → 0 < M → b * c ≠ ⊥ → e ≠ ⊥ →
+      ‖dualTail W M K b c e‖ ≤ C / (M / absNorm e / absNorm (b * c) * K) ^ (n + 1) /
+        (M / absNorm e / absNorm (b * c)) := by
+  obtain ⟨C, hC0, hC⟩ := exists_tsum_norm_tail_le W n
+  refine ⟨C, hC0, fun M K b c e hK hM hbc he => ?_⟩
+  have hF : (0 : ℝ) < absNorm (b * c) := lt_of_lt_of_le one_pos (one_le_absNorm hbc)
+  have hNe : (0 : ℝ) < absNorm e := lt_of_lt_of_le one_pos (one_le_absNorm he)
+  have hu : 0 < M / absNorm e / absNorm (b * c) := by positivity
+  refine hC _ hu K hK _ fun j => ?_
+  by_cases hd : (squareDecompEquiv j).1.2.1 ∈ sieveIdeals (span {72}) K
+  · simp only [hd, ↓reduceIte, norm_zero]
+    split_ifs <;> simp
+  · simp only [hd, ↓reduceIte, le_absNorm_of_not_mem_head K j hd]
+    rw [norm_mul]
+    have h1 : ‖eisensteinQuadraticCharacter (b * c) j.1‖ ≤ 1 := norm_familyEntry_le _ _
+    have : M / (absNorm e : ℝ) * absNorm j.1 / absNorm (b * c) =
+        M / absNorm e / absNorm (b * c) * absNorm j.1 := by ring
+    rw [this]
+    exact mul_le_of_le_one_left (norm_nonneg _) h1
+
+/-- The arithmetic of the tail: one outer term is at most `C N² / (M N)⁴`. -/
+lemma tail_arith {Ct ν M N K Ne F : ℝ} (hCt : 0 ≤ Ct) {n : ℕ} (hν : 0 < ν) (hM : 1 ≤ M)
+    (hN : 1 ≤ N) (hn : 4 ≤ ν * (n + 1)) (hlow : N ^ 2 / M * (M * N) ^ ν ≤ K)
+    (hNe : 0 < Ne) (hF : 0 < F) (hNF : Ne * F ≤ 48 * N ^ 2) :
+    M * (Ct / (M / Ne / F * K) ^ (n + 1) / (M / Ne / F)) ≤
+      Ct * 48 ^ (n + 2) * N ^ 2 / (M * N) ^ 4 := by
+  have hM0 : 0 < M := by linarith
+  have hN0 : 0 < N := by linarith
+  have hx : 1 ≤ M * N := by nlinarith
+  have hx0 : 0 < M * N := by linarith
+  set u := M / Ne / F with hu
+  have hu0 : 0 < u := by positivity
+  have hQ : 1 ≤ (M * N) ^ ν := Real.one_le_rpow hx hν.le
+  have huK : (M * N) ^ ν / 48 ≤ u * K := by
+    have h1 : N ^ 2 * (M * N) ^ ν ≤ K * M := by
+      have := mul_le_mul_of_nonneg_right hlow hM0.le
+      have e : N ^ 2 / M * (M * N) ^ ν * M = N ^ 2 * (M * N) ^ ν := by field_simp
+      linarith
+    rw [hu, div_div, div_mul_eq_mul_div, div_le_div_iff₀ (by norm_num) (by positivity)]
+    nlinarith [mul_pos hNe hF]
+  have hq : 0 < (M * N) ^ ν / 48 := by positivity
+  have hpow : ((M * N) ^ ν / 48) ^ (n + 1) ≤ (u * K) ^ (n + 1) := pow_le_pow_left₀ hq.le huK _
+  have hx4 : (M * N) ^ 4 ≤ ((M * N) ^ ν) ^ (n + 1) := by
+    calc (M * N) ^ 4 = (M * N) ^ ((4 : ℕ) : ℝ) := (Real.rpow_natCast _ _).symm
+      _ ≤ (M * N) ^ (ν * ((n + 1 : ℕ) : ℝ)) := by
+          apply Real.rpow_le_rpow_of_exponent_le hx
+          push_cast; linarith
+      _ = ((M * N) ^ ν) ^ (n + 1) := by rw [Real.rpow_mul hx0.le, Real.rpow_natCast]
+  have h48 : (0 : ℝ) < 48 ^ (n + 1) := by positivity
+  have hlow2 : (M * N) ^ 4 / 48 ^ (n + 1) ≤ (u * K) ^ (n + 1) := by
+    refine le_trans ?_ hpow
+    rw [div_pow, div_le_div_iff_of_pos_right h48]
+    exact hx4
+  have hlow3 : 0 < (M * N) ^ 4 / 48 ^ (n + 1) := by positivity
+  have hinv : 1 / u ≤ 48 * N ^ 2 / M := by
+    have e : 1 / u = Ne * F / M := by rw [hu]; field_simp
+    rw [e, div_le_div_iff_of_pos_right hM0]
+    exact hNF
+  calc M * (Ct / (u * K) ^ (n + 1) / u)
+      = M * (Ct / (u * K) ^ (n + 1)) * (1 / u) := by ring
+    _ ≤ M * (Ct / ((M * N) ^ 4 / 48 ^ (n + 1))) * (48 * N ^ 2 / M) := by
+        gcongr
+    _ = Ct * 48 ^ (n + 2) * N ^ 2 / (M * N) ^ 4 := by
+        field_simp
+        ring
+
+lemma card_idealDivisors_le_of {K₀ : ℝ}
+    (hK₀ : ∀ x : ℝ, 1 ≤ x → ((idealsLe x).card : ℝ) ≤ K₀ * x) {n : Ideal 𝓔} (hn : n ≠ ⊥) :
+    ((idealDivisors n).card : ℝ) ≤ K₀ * absNorm n := by
+  classical
+  refine le_trans ?_ (hK₀ _ (one_le_absNorm hn))
+  exact_mod_cast Finset.card_le_card (Finset.filter_subset _ _)
+
+lemma absNorm_le_real_of_dvd {e m : Ideal 𝓔} (hm : m ≠ ⊥) (h : e ∣ m) :
+    (absNorm e : ℝ) ≤ absNorm m := by
+  exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero (by rw [Ne, absNorm_eq_zero_iff]; exact hm))
+    (map_dvd absNorm h)
+
+/-- Norm facts on a supported pair. -/
+lemma SupportedPair.norm_facts {N : ℝ} {g b c : Ideal 𝓔} (h : SupportedPair N g b c)
+    (hP : 1 ≤ N / absNorm g) :
+    1 ≤ (absNorm g : ℝ) ∧ (absNorm g : ℝ) ≤ N ∧ N / absNorm g ≤ N ∧
+      (absNorm g : ℝ) * (absNorm (b * c)) ≤ 4 * N ^ 2 / absNorm g := by
+  have hg1 : (1 : ℝ) ≤ absNorm g := one_le_absNorm h.starred.1.1
+  have hg0 : (0 : ℝ) < absNorm g := by linarith
+  have hgN : (absNorm g : ℝ) ≤ N := by
+    rw [le_div_iff₀ hg0] at hP; nlinarith
+  have hPN : N / absNorm g ≤ N := div_le_self (by linarith) hg1
+  refine ⟨hg1, hgN, hPN, ?_⟩
+  have := (h.norm_prod_bounds hP).2
+  rw [le_div_iff₀ hg0]
+  calc (absNorm g : ℝ) * absNorm (b * c) * absNorm g
+      ≤ absNorm g * (4 * (N / absNorm g) ^ 2) * absNorm g := by gcongr
+    _ = 4 * N ^ 2 := by field_simp
+
+theorem exists_norm_tailSum_le (W : 𝓢(ℝ, ℂ)) {ν : ℝ} (hν : 0 < ν) :
+    ∃ C ≥ (0 : ℝ), ∀ M N K : ℝ, InWindow ν M N K → ∀ g b c : Ideal 𝓔, 1 ≤ N / absNorm g →
+      SupportedPair N g b c →
+      ‖∑ e ∈ idealDivisors (sixRad * g), mu e * (eisensteinQuadraticCharacter (b * c) e *
+        ((((M / absNorm e / √(absNorm (b * c) : ℝ) : ℝ)) : ℂ) * dualTail W M K b c e))‖ ≤
+        C / (2 * M * N) := by
+  obtain ⟨K₀, hK₀⟩ := exists_card_idealsLe_le
+  set n : ℕ := ⌈4 / ν⌉₊ with hn
+  have hn4 : 4 ≤ ν * (n + 1) := by
+    have h1 : 4 / ν ≤ n := Nat.le_ceil _
+    rw [div_le_iff₀ hν] at h1
+    nlinarith
+  obtain ⟨Ct, hCt0, hCt⟩ := exists_norm_dualTail_le W n
+  set k₀ := max K₀ 0 with hk₀
+  have hk₀0 : 0 ≤ k₀ := le_max_right _ _
+  have hK₀' : ∀ x : ℝ, 1 ≤ x → ((idealsLe x).card : ℝ) ≤ k₀ * x := fun x hx =>
+    (hK₀ x hx).trans (by gcongr; exact le_max_left _ _)
+  refine ⟨2 * (12 * k₀ * Ct * 48 ^ (n + 2)), by positivity, fun M N K hwin g b c hP hsup => ?_⟩
+  obtain ⟨hM, hN, hK, hlow, hup⟩ := hwin
+  have hM0 : 0 < M := by linarith
+  have hN0 : 0 < N := by linarith
+  have hx : 1 ≤ M * N := by nlinarith
+  obtain ⟨hg1, hgN, hPN, hgF⟩ := hsup.norm_facts hP
+  have hbc := hsup.ne_top hP
+  have hbc0 : b * c ≠ ⊥ := mul_ne_zero hsup.pair.left.1.1 hsup.pair.right.1.1
+  have hF1 := hsup.one_le_norm_prod hP
+  have hsg : Squarefree (sixRad * g) := squarefree_mul_iff.mpr
+    ⟨(isCoprime_sixRad hsup.starred.1).symm.isRelPrime, sixRad_squarefree, hsup.starred.2⟩
+  have hsg0 : sixRad * g ≠ ⊥ := hsg.ne_zero
+  have hper : ∀ e ∈ idealDivisors (sixRad * g),
+      ‖mu e * (eisensteinQuadraticCharacter (b * c) e *
+        ((((M / absNorm e / √(absNorm (b * c) : ℝ) : ℝ)) : ℂ) * dualTail W M K b c e))‖ ≤
+        Ct * 48 ^ (n + 2) * N ^ 2 / (M * N) ^ 4 := by
+    intro e he
+    have he0 := ne_bot_of_mem_idealDivisors hsg0 he
+    have hNe1 : (1 : ℝ) ≤ absNorm e := one_le_absNorm he0
+    have hNe : (absNorm e : ℝ) ≤ 12 * absNorm g := by
+      have := absNorm_le_real_of_dvd hsg0 ((mem_idealDivisors hsg0).mp he)
+      rw [map_mul, absNorm_sixRad] at this
+      push_cast at this
+      exact this
+    have hNF : (absNorm e : ℝ) * absNorm (b * c) ≤ 48 * N ^ 2 := by
+      calc (absNorm e : ℝ) * absNorm (b * c) ≤ 12 * absNorm g * absNorm (b * c) := by gcongr
+        _ = 12 * (absNorm g * absNorm (b * c)) := by ring
+        _ ≤ 12 * (4 * N ^ 2 / absNorm g) := by gcongr
+        _ ≤ 12 * (4 * N ^ 2 / 1) := by gcongr
+        _ = 48 * N ^ 2 := by ring
+    have hsq : (1 : ℝ) ≤ √(absNorm (b * c) : ℝ) := by
+      rw [show (1 : ℝ) = √1 by simp]; exact Real.sqrt_le_sqrt hF1
+    have hcoef : M / (absNorm e : ℝ) / √(absNorm (b * c) : ℝ) ≤ M := by
+      calc M / (absNorm e : ℝ) / √(absNorm (b * c) : ℝ) ≤ M / 1 / 1 := by gcongr
+        _ = M := by simp
+    have hcoef0 : 0 ≤ M / (absNorm e : ℝ) / √(absNorm (b * c) : ℝ) := by positivity
+    have hΨ : ‖eisensteinQuadraticCharacter (b * c) e‖ ≤ 1 := norm_familyEntry_le _ _
+    have hmu := norm_mu_le e
+    have htail := hCt M K b c e hK hM0 hbc0 he0
+    have harith := tail_arith hCt0 hν hM hN hn4 hlow
+      (lt_of_lt_of_le one_pos hNe1) (lt_of_lt_of_le one_pos hF1) hNF
+    rw [norm_mul, norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg hcoef0]
+    calc ‖mu e‖ * (‖eisensteinQuadraticCharacter (b * c) e‖ *
+          (M / (absNorm e : ℝ) / √(absNorm (b * c) : ℝ) * ‖dualTail W M K b c e‖))
+        ≤ 1 * (1 * (M * (Ct / (M / absNorm e / absNorm (b * c) * K) ^ (n + 1) /
+            (M / absNorm e / absNorm (b * c))))) := by gcongr
+      _ ≤ _ := by rw [one_mul, one_mul]; exact harith
+  have hcard : ((idealDivisors (sixRad * g)).card : ℝ) ≤ 12 * k₀ * N := by
+    refine (card_idealDivisors_le_of hK₀' hsg0).trans ?_
+    rw [map_mul, absNorm_sixRad]
+    push_cast
+    calc k₀ * (12 * (absNorm g : ℝ)) ≤ k₀ * (12 * N) := by gcongr
+      _ = 12 * k₀ * N := by ring
+  refine (norm_sum_le _ _).trans ((Finset.sum_le_sum hper).trans ?_)
+  rw [Finset.sum_const, nsmul_eq_mul]
+  calc ((idealDivisors (sixRad * g)).card : ℝ) * (Ct * 48 ^ (n + 2) * N ^ 2 / (M * N) ^ 4)
+      ≤ (12 * k₀ * N) * (Ct * 48 ^ (n + 2) * N ^ 2 / (M * N) ^ 4) := by gcongr
+    _ = 12 * k₀ * Ct * 48 ^ (n + 2) * (N ^ 3 / (M * N) ^ 4) := by ring
+    _ ≤ 12 * k₀ * Ct * 48 ^ (n + 2) * (1 / (M * N)) := by
+        have h3 : N ^ 3 ≤ (M * N) ^ 3 := pow_le_pow_left₀ hN0.le (by nlinarith) _
+        have h4 : N ^ 3 / (M * N) ^ 4 ≤ 1 / (M * N) := by
+          rw [div_le_div_iff₀ (by positivity) (by positivity)]
+          nlinarith [pow_pos (mul_pos hM0 hN0) 3]
+        exact mul_le_mul_of_nonneg_left h4 (by positivity)
+    _ = 2 * (12 * k₀ * Ct * 48 ^ (n + 2)) / (2 * M * N) := by field_simp
+
+end tail
+
 end Masullo.QRH.MeanSquare
