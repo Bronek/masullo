@@ -170,7 +170,15 @@ result this is equivalent to excluding the zeros at distance at least `a`, so it
 rearranging what is here. The operator theory used accepts any exponents in the strip and therefore
 cannot supply it; an arithmetic input is needed. Above width 5/12 that input is reduced to the
 printed results listed above. No zero-free half-plane `re s > θ` with `θ < 1` is proved
-unconditionally, and this route does not reach the trace identity at widths `0 < a ≤ 5/12`.
+unconditionally here, and this route does not reach the trace identity at widths `0 < a ≤ 5/12`.
+
+Elsewhere, OpenAI's Lean formalisation of their Quasi-Riemann Hypothesis proves without hypotheses
+that `ζ(s) ≠ 0` for `re s > 7/8` (`OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re` in
+`lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean` of
+[openai/math](https://github.com/openai/math), revision `adc7f12`; Apache-2.0; not built here).
+With `θ = 7/8` in `trace_eq_efFunctional_of_ne_zero` (`Masullo/Window.lean`) it would give the
+trace identity at every width `a > 3/8`. It is not imported: this library aims at a compact CC0
+route, and that formalisation is about 490,000 lines.
 
 ## Status
 
