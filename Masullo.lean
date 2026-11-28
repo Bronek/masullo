@@ -36,6 +36,7 @@ import Masullo.BaezDuarteControls
 import Masullo.QRH.StageB
 import Masullo.QRH.MeanSquare.Assembly
 import Masullo.QRH.MeanSquare.SieveIteration
+import Masullo.QRH.MeanSquare.SieveCharacters
 import Masullo.QRH.MeanSquare.FirstPoisson
 import Masullo.QRH.MeanSquare.Divisors
 import Masullo.QRH.MeanSquare.KernelSeparation
