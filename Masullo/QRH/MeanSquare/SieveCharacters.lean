@@ -98,4 +98,19 @@ theorem quadraticIdealCharacter_mul_common {j b c : Ideal 𝓔} (hj : AwayFromSi
   | linear_combination (u * w * σ ^ 2) * ht + (u * w) * hσ
   | linear_combination (u * w * σ ^ 2) * ht
 
+/-- The element character behind `quadraticIdealCharacter` has period `quadraticConductor n`,
+as needed for Poisson summation in residue classes modulo the conductor. -/
+theorem correctedQuadratic_congr {n : Ideal 𝓔} (hn : AwayFromSix n) {x y : 𝓔}
+    (h : x - y ∈ quadraticConductor n) : correctedQuadratic hn x = correctedQuadratic hn y := by
+  classical
+  rw [correctedQuadratic_eq, correctedQuadratic_eq]
+  unfold quadraticConductor at h
+  split_ifs at h with hs
+  · rw [quadraticResidue_congr hn h, quadraticResidue_apply hn (-1)]
+    simp only [hs, ite_true]
+  · have hn' : x - y ∈ n := (Ideal.mul_le_inf.trans inf_le_left) h
+    have hl : x - y ∈ lambdaIdeal := (Ideal.mul_le_inf.trans inf_le_right) h
+    rw [quadraticResidue_congr hn hn', quadraticResidue_apply hn (-1),
+      lambdaSign_congr (Ideal.mem_span_singleton.mp hl)]
+
 end Masullo.QRH.MeanSquare
