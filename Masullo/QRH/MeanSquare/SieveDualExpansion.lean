@@ -396,4 +396,175 @@ theorem tsum_poisson_dual (quad : DeloupTuraevTheorem1) (W : 𝓢(ℝ, ℂ)) {b 
 
 end poisson
 
+section blocks
+
+open Classical in
+/-- The dual terms of a block combine to the cutoff expansion at each `(e, a₁, a₂)`. -/
+lemma BlockData.dual_combo_eq (D : BlockData) (b c : Ideal 𝓔) :
+    D.mainDual b c - D.errOne b c - D.errTwo b c + D.errThree b c =
+      ∑ e ∈ idealDivisors (sixRad * D.g), ∑ a₁ ∈ idealDivisors sixRad, ∑ a₂ ∈ D.rows,
+        D.dualCoeff b c e a₁ a₂ * cutExpansion (dualWeight D.W) (b * c)
+          (D.dualV b c e a₁ a₂) (D.dualV₀ e / (5 * D.S)) (2 * D.dualV₀ e * D.S) D.L := by
+  simp only [BlockData.mainDual, BlockData.errOne, BlockData.errTwo, BlockData.errThree,
+    BlockData.dualSum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun a₁ _ =>
+    Finset.sum_congr rfl fun a₂ _ => ?_
+  rw [cutExpansion]
+  simp only [Finset.sum_filter, ite_true]
+  rw [← mul_sub, ← mul_sub, ← mul_add]
+  congr 1
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun d _ => ?_
+  split_ifs <;> ring
+
+
+/-- The `(e, a₁, a₂)` term of the dual expansion of block `i`. -/
+def dualTermAt (W : 𝓢(ℝ, ℂ)) (M N K δ : ℝ) (g b c : Ideal 𝓔) (i : ℕ) (e a₁ a₂ : Ideal 𝓔) : ℂ :=
+  (block W M N K δ g i).dualCoeff b c e a₁ a₂ *
+    cutExpansion (dualWeight W) (b * c) ((block W M N K δ g i).dualV b c e a₁ a₂)
+      ((block W M N K δ g i).dualV₀ e / (5 * (block W M N K δ g i).S))
+      (2 * (block W M N K δ g i).dualV₀ e * (block W M N K δ g i).S) (block W M N K δ g i).L
+
+/-- The block index of a row `a₂`: `i` with `2^i < N a₂ ≤ 2^(i+1)` (and `i = 0` for `N a₂ = 1`). -/
+def rowIndex (a : Ideal 𝓔) : ℕ := Nat.size (absNorm a - 1) - 1
+
+/-- The `(e, a₁, a₂)` term of the dual expansion of the block containing `a₂`. -/
+def dualTerm (W : 𝓢(ℝ, ℂ)) (M N K δ : ℝ) (g b c e a₁ a₂ : Ideal 𝓔) : ℂ :=
+  dualTermAt W M N K δ g b c (rowIndex a₂) e a₁ a₂
+
+/-- Summed over the blocks, the dual terms are the sum of `dualTerm` over all rows. -/
+lemma sum_blocks_dual_combo (W : 𝓢(ℝ, ℂ)) (M N K δ : ℝ) (g : Ideal 𝓔) (hK : 1 ≤ K)
+    (b c : Ideal 𝓔) :
+    ∑ i ∈ range (Nat.size ⌊K⌋₊), ((block W M N K δ g i).mainDual b c -
+        (block W M N K δ g i).errOne b c - (block W M N K δ g i).errTwo b c +
+        (block W M N K δ g i).errThree b c) =
+      ∑ e ∈ idealDivisors (sixRad * g), ∑ a₁ ∈ idealDivisors sixRad,
+        ∑ a₂ ∈ sieveIdeals (span {72}) K, dualTerm W M N K δ g b c e a₁ a₂ := by
+  have e : ∀ i ∈ range (Nat.size ⌊K⌋₊), ((block W M N K δ g i).mainDual b c -
+        (block W M N K δ g i).errOne b c - (block W M N K δ g i).errTwo b c +
+        (block W M N K δ g i).errThree b c) =
+      ∑ e ∈ idealDivisors (sixRad * g), ∑ a₁ ∈ idealDivisors sixRad,
+        ∑ a₂ ∈ (block W M N K δ g i).rows, dualTermAt W M N K δ g b c i e a₁ a₂ :=
+    fun i _ => BlockData.dual_combo_eq (block W M N K δ g i) b c
+  refine (Finset.sum_congr rfl e).trans ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun a₁ _ => ?_
+  rw [← sum_range_rows W M N K δ g hK (fun a₂ => dualTerm W M N K δ g b c e a₁ a₂)]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun a₂ ha₂ => ?_
+  have hi : rowIndex a₂ = i := (Finset.mem_filter.mp ha₂).2
+  simp only [dualTerm, hi]
+
+open Classical in
+/-- The part of the Poisson sum with `N a₂ > K`, at scale `X = M / N e`. -/
+def dualTail (W : 𝓢(ℝ, ℂ)) (M K : ℝ) (b c e : Ideal 𝓔) : ℂ :=
+  ∑' j : {j : Ideal 𝓔 // j ≠ ⊥}, if (squareDecompEquiv j).1.2.1 ∈ sieveIdeals (span {72}) K
+    then 0 else eisensteinQuadraticCharacter (b * c) j.1 *
+      sqTransform W (M / absNorm e * absNorm j.1 / absNorm (b * c))
+
+lemma dualV_eq (D : BlockData) {b c e : Ideal 𝓔} (a₁ a₂ : Ideal 𝓔) (hM : 0 < D.M)
+    (he : e ≠ ⊥) (ha : a₁ * a₂ ≠ ⊥) :
+    D.dualV b c e a₁ a₂ =
+      √((absNorm (b * c) : ℝ) / (D.M / absNorm e * absNorm (a₁ * a₂))) := by
+  have h1 : (0 : ℝ) < absNorm e := lt_of_lt_of_le one_pos (one_le_absNorm he)
+  have h2 : (0 : ℝ) < absNorm (a₁ * a₂) := lt_of_lt_of_le one_pos (one_le_absNorm ha)
+  unfold BlockData.dualV
+  congr 1
+  simp only [map_mul, Nat.cast_mul]
+  field_simp
+
+lemma dualCoeff_eq (D : BlockData) {b c e : Ideal 𝓔} (a₁ a₂ : Ideal 𝓔)
+    (he : e ≠ ⊥) (hbc : b * c ≠ ⊥) :
+    D.dualCoeff b c e a₁ a₂ = mu e * (eisensteinQuadraticCharacter (b * c) e *
+      ((((D.M / absNorm e / √(absNorm (b * c) : ℝ) : ℝ)) : ℂ) *
+        eisensteinQuadraticCharacter (b * c) (a₁ * a₂))) := by
+  have h1 : (0 : ℝ) < absNorm e := lt_of_lt_of_le one_pos (one_le_absNorm he)
+  have h2 : (0 : ℝ) < absNorm (b * c) := lt_of_lt_of_le one_pos (one_le_absNorm hbc)
+  have h3 : (0 : ℝ) < √(absNorm (b * c) : ℝ) := Real.sqrt_pos.mpr h2
+  unfold BlockData.dualCoeff
+  have h4 : (√(absNorm (b * c) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast h3.ne'
+  have h5 : (absNorm e : ℂ) ≠ 0 := by exact_mod_cast h1.ne'
+  have h6 : ((absNorm b * absNorm c : ℕ) : ℝ) = absNorm (b * c) := by
+    rw [map_mul]
+  rw [h6]
+  push_cast
+  field_simp
+
+open Classical in
+/-- The complete row sum minus the block expansion: the `a₂ ≤ K` remainders and the tail. -/
+theorem completeRowSum_sub_blocks (quad : DeloupTuraevTheorem1) {W : 𝓢(ℝ, ℂ)}
+    (hW : IsSieveWeight W) {M N K δ : ℝ} (hM : 0 < M) (hK : 1 ≤ K) {g b c : Ideal 𝓔}
+    (hg : Starred g) (h : IsReducedPair b c) (hbc : b * c ≠ ⊤) :
+    completeRowSum W M g b c - ∑ i ∈ range (Nat.size ⌊K⌋₊),
+        ((block W M N K δ g i).mainDual b c - (block W M N K δ g i).errOne b c -
+          (block W M N K δ g i).errTwo b c + (block W M N K δ g i).errThree b c) =
+      ∑ e ∈ idealDivisors (sixRad * g), ∑ a₁ ∈ idealDivisors sixRad,
+        ∑ a₂ ∈ sieveIdeals (span {72}) K,
+          (block W M N K δ g (rowIndex a₂)).dualCoeff b c e a₁ a₂ *
+            (coprimeSum (dualWeight W) (b * c)
+              ((block W M N K δ g (rowIndex a₂)).dualV b c e a₁ a₂) -
+            cutExpansion (dualWeight W) (b * c)
+              ((block W M N K δ g (rowIndex a₂)).dualV b c e a₁ a₂)
+              ((block W M N K δ g (rowIndex a₂)).dualV₀ e /
+                (5 * (block W M N K δ g (rowIndex a₂)).S))
+              (2 * (block W M N K δ g (rowIndex a₂)).dualV₀ e *
+                (block W M N K δ g (rowIndex a₂)).S)
+              (block W M N K δ g (rowIndex a₂)).L) +
+      ∑ e ∈ idealDivisors (sixRad * g), mu e * (eisensteinQuadraticCharacter (b * c) e *
+        ((((M / absNorm e / √(absNorm (b * c) : ℝ) : ℝ)) : ℂ) * dualTail W M K b c e)) := by
+  have hsg : Squarefree (sixRad * g) := squarefree_mul_iff.mpr
+    ⟨(isCoprime_sixRad hg.1).symm.isRelPrime, sixRad_squarefree, hg.2⟩
+  have hsg0 : sixRad * g ≠ ⊥ := hsg.ne_zero
+  have hbc0 : b * c ≠ ⊥ := mul_ne_zero h.left.1.1 h.right.1.1
+  rw [completeRowSum_eq hW hM hg b c, sum_blocks_dual_combo W M N K δ g hK b c,
+    ← Finset.sum_sub_distrib]
+  have hE : ∀ e ∈ idealDivisors (sixRad * g),
+      mu e * (eisensteinQuadraticCharacter (b * c) e * ∑' a : {v : Ideal 𝓔 // v ≠ ⊥},
+        eisensteinQuadraticCharacter (b * c) a.1 * W (absNorm a.1 / (M / absNorm e))) -
+        ∑ a₁ ∈ idealDivisors sixRad, ∑ a₂ ∈ sieveIdeals (span {72}) K,
+          dualTerm W M N K δ g b c e a₁ a₂ =
+      ∑ a₁ ∈ idealDivisors sixRad, ∑ a₂ ∈ sieveIdeals (span {72}) K,
+        (block W M N K δ g (rowIndex a₂)).dualCoeff b c e a₁ a₂ *
+          (coprimeSum (dualWeight W) (b * c)
+            ((block W M N K δ g (rowIndex a₂)).dualV b c e a₁ a₂) -
+          cutExpansion (dualWeight W) (b * c)
+            ((block W M N K δ g (rowIndex a₂)).dualV b c e a₁ a₂)
+            ((block W M N K δ g (rowIndex a₂)).dualV₀ e /
+              (5 * (block W M N K δ g (rowIndex a₂)).S))
+            (2 * (block W M N K δ g (rowIndex a₂)).dualV₀ e *
+              (block W M N K δ g (rowIndex a₂)).S)
+            (block W M N K δ g (rowIndex a₂)).L) +
+      mu e * (eisensteinQuadraticCharacter (b * c) e *
+        ((((M / absNorm e / √(absNorm (b * c) : ℝ) : ℝ)) : ℂ) * dualTail W M K b c e)) := by
+    intro e he
+    have he0 := ne_bot_of_mem_idealDivisors hsg0 he
+    have hX : 0 < M / (absNorm e : ℝ) :=
+      div_pos hM (lt_of_lt_of_le one_pos (one_le_absNorm he0))
+    rw [tsum_poisson_dual quad W h hbc hX (sieveIdeals (span {72}) K)
+      fun a ha => starred_of_mem_sieveIdeals' ha]
+    unfold dualTail
+    simp only [mul_add, Finset.mul_sum]
+    rw [add_sub_right_comm]
+    congr 1
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun a₁ ha₁ => ?_
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun a₂ ha₂ => ?_
+    have ha : a₁ * a₂ ≠ ⊥ := mul_ne_zero (ne_bot_of_mem_idealDivisors sixRad_ne_bot ha₁)
+      (starred_of_mem_sieveIdeals' ha₂).1.1
+    have hV : (block W M N K δ g (rowIndex a₂)).dualV b c e a₁ a₂ =
+        √((absNorm (b * c) : ℝ) / (M / absNorm e * absNorm (a₁ * a₂))) :=
+      dualV_eq (block W M N K δ g (rowIndex a₂)) (b := b) (c := c) a₁ a₂ hM he0 ha
+    have hC : (block W M N K δ g (rowIndex a₂)).dualCoeff b c e a₁ a₂ =
+        mu e * (eisensteinQuadraticCharacter (b * c) e *
+          ((((M / absNorm e / √(absNorm (b * c) : ℝ) : ℝ)) : ℂ) *
+            eisensteinQuadraticCharacter (b * c) (a₁ * a₂))) :=
+      dualCoeff_eq (block W M N K δ g (rowIndex a₂)) (b := b) (c := c) a₁ a₂ he0 hbc0
+    simp only [dualTerm, dualTermAt, hV, hC]
+    ring
+  rw [Finset.sum_congr rfl hE, Finset.sum_add_distrib]
+
+end blocks
+
 end Masullo.QRH.MeanSquare
