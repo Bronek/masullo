@@ -24,7 +24,8 @@ instance : Finite QuadraticFamilyClass := by
 def familyClass (n : Ideal 𝓔) : QuadraticFamilyClass := open Classical in
   if h : IsUnit (Ideal.Quotient.mk (span {(4 : 𝓔)}) (generator n)) then h.unit else 1
 
-private lemma familyClass_val {n : Ideal 𝓔} (hn : AwayFromSix n) :
+/-- On good ideals the class is the residue of the primary generator modulo four. -/
+lemma familyClass_val {n : Ideal 𝓔} (hn : AwayFromSix n) :
     (familyClass n : R₄) = Ideal.Quotient.mk _ (generator n) := by
   have h₂ : IsCoprime n (span {(2 : 𝓔)}) := hn.2.of_isCoprime_of_dvd_right
     (span_singleton_dvd_span_singleton_iff_dvd.mpr ⟨3, by norm_num⟩)

@@ -191,7 +191,8 @@ private lemma ray_omega (quad : DeloupTuraevTheorem1) (r : R₄) :
   congr 1
   ring_nf
 
-private lemma square_mod_four (u : R₄ˣ) :
+/-- Squares of units modulo four lie in `{1, ω, ω²}`. -/
+lemma square_mod_four (u : R₄ˣ) :
     (u : R₄)^2 = 1 ∨ (u : R₄)^2 = Ideal.Quotient.mk _ eisOmega ∨
       (u : R₄)^2 = (Ideal.Quotient.mk _ eisOmega)^2 := by
   let π := Ideal.Quotient.mk (span {(4 : 𝓔)})
@@ -221,7 +222,8 @@ private lemma square_mod_four (u : R₄ˣ) :
   · have hω : (1+eisOmega)^2 = eisOmega := by linear_combination omega_rel
     exact Or.inr (Or.inl (by simpa [d,ha,hb,hω,π] using hsq))
 
-private lemma ray_square (quad : DeloupTuraevTheorem1) (r : R₄) (u : R₄ˣ) :
+/-- The ray value modulo four is unchanged by a square unit factor. -/
+lemma ray_square (quad : DeloupTuraevTheorem1) (r : R₄) (u : R₄ˣ) :
     quadraticRayValue (r * (u : R₄)^2) = quadraticRayValue r := by
   rcases square_mod_four u with h | h | h
   · rw [h, mul_one]

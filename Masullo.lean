@@ -47,6 +47,7 @@ import Masullo.QRH.MeanSquare.SieveGcd
 import Masullo.QRH.MeanSquare.SieveTheoremFourThree
 import Masullo.QRH.MeanSquare.SieveTransposed
 import Masullo.QRH.MeanSquare.SievePoissonExact
+import Masullo.QRH.MeanSquare.SievePairCharacter
 import Masullo.QRH.MeanSquare.FirstPoisson
 import Masullo.QRH.MeanSquare.Divisors
 import Masullo.QRH.MeanSquare.KernelSeparation
