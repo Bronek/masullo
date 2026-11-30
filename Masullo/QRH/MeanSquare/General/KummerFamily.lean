@@ -17,11 +17,13 @@ variable (π : ∀ v : HeightOneSpectrum (𝓞 k), (v.adicCompletion k)ˣ)
 variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 local notation "s₀" => badRadical S
 
-/-- Passage from the continuous idèle class character to its primitive ideal
-character for the supplied totally positive Kummer parameters. J. S. Milne,
-*Class Field Theory*, v4.03, V, Propositions 4.6–4.7, pp. 173–174, the
-minimal conductor on p. 158, and Theorem 5.3(a), p. 179. Both the ideal values
-and the product of local conductor powers in this statement are defined in Lean. -/
+/-- This hypothesis combines three facts from J. S. Milne, *Class Field Theory*, v4.03.
+For a Kummer parameter x, local reciprocity acts on √x by the Hilbert symbol (x, ·)ᵥ
+(III, Remark 4.5, p. 114). The resulting idèle class character induces a ray class
+character (V, Theorem 5.3(a), p. 179, and Propositions 4.6–4.7, pp. 173–174).
+Its primitive conductor has finite part equal to the product of the local conductor
+powers (V, Remarks 3.8 and 3.28, pp. 158 and 165). Total positivity makes the real
+components trivial. -/
 def KummerRayRealisation : Prop :=
   ∀ b : 𝓘, Squarefree b → IsCoprime b s₀ →
     IsPrimitiveRayCharacter (kummerConductor x B.local b) (kummerIdealCharacter x B π b)
