@@ -18,6 +18,18 @@ variable (π : ∀ v : HeightOneSpectrum (𝓞 k), (v.adicCompletion k)ˣ)
 variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 local notation "s₀" => badRadical S
 
+/-- Equation (16) for the Kummer comparison at every input shell exponent
+between 1 and 2. The sums over gcds and profiles are taken before the supremum
+over coefficients. -/
+theorem kummerTheoremFourThree {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
+    (fe : QuadraticHeckeSummation k W H) (summ : SquareWeightSummation k W H J)
+    (ht : KummerTameConductor S x B.local) (ray : KummerRayRealisation x B π S)
+    (recip : KummerReciprocity x B π S) {α : ℝ} (hα : 1 < α) (hα₂ : α ≤ 2)
+    (hE : ShellExponent s₀ (fun a b => goodIdealCharacter x B π b a) α) :
+    TheoremFourThree s₀ (fun a b => goodIdealCharacter x B π b a) α :=
+  fourThree_of_propositionFiveTwo x B π S ht hW hα hα₂ hE
+    (kummerPropositionFiveTwo x B π S hW fe summ ht ray recip hα.le hE)
+
 /-- Inequality (1) for the primitive Kummer comparison, with both cutoffs real.
 The improvement step in the iteration is the proved fixed-gcd estimate (15). -/
 theorem kummerFamilySieve {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}

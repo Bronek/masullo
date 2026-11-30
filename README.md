@@ -279,7 +279,8 @@ the dual kernel suffice to separate its column dependence by finite differences.
   [Expansion of (9)](Masullo/QRH/MeanSquare/General/GcdExpansion.lean) ·
   [Error bounds](Masullo/QRH/MeanSquare/General/ErrorTotal.lean) ·
   [Proposition 5.2](Masullo/QRH/MeanSquare/General/PropositionFiveTwo.lean)
-* Summing (15) over gcds and local classes proves (16). Row enlargement and the
+* `kummerTheoremFourThree` proves (16) by summing (15) over gcds and local classes.
+  Row enlargement and the
   exponent iteration give (1) for the comparison family, to which
   `familySieve_acrossModuli` applies.
   [Gcd sums](Masullo/QRH/MeanSquare/General/GcdBound.lean) ·

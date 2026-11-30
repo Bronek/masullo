@@ -18,7 +18,7 @@ variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 local notation "s₀" => badRadical S
 local notation "β" => fun a b => goodIdealCharacter x B π b a
 
-/-- The fixed-gcd estimate (15) to be proved from the five error estimates.
+/-- The fixed-gcd estimate (15), proved in `kummerPropositionFiveTwo`.
 The energy uses the coefficients of the original shell divided by the gcd. -/
 def PropositionFiveTwo (α : ℝ) (W : ℝ → ℂ) : Prop :=
   ∀ ν ρ : ℝ, 0 < ν → 0 < ρ → ∃ C ≥ (0 : ℝ), ∀ M N K : ℝ, 1 ≤ M → 1 ≤ N →
