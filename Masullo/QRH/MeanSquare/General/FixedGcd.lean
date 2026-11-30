@@ -127,11 +127,11 @@ theorem restricted_le (hH : MultiplicativeEntries s H)
   · unfold cost energy
     ring
 
-private lemma sqrt_div_scale {D : ℝ} (hD : 0 < D) : √D / D = (√D)⁻¹ := by
+lemma sqrt_div_scale {D : ℝ} (hD : 0 < D) : √D / D = (√D)⁻¹ := by
   rw [← Real.sq_sqrt hD.le, Real.sqrt_sq (Real.sqrt_nonneg _)]
   field_simp [Real.sqrt_ne_zero'.mpr hD]
 
-private lemma root_height_le {M x : ℝ} (hM : 0 ≤ M) (hx : 1 ≤ x) (hB : 0 < Q.B)
+lemma root_height_le {M x : ℝ} (hM : 0 ≤ M) (hx : 1 ≤ x) (hB : 0 < Q.B)
     {a : 𝓘} (ha : a ∈ Q.rows) : √(M/(x*absNorm a)) ≤ √(M/Q.B) := by
   apply Real.sqrt_le_sqrt
   apply div_le_div_of_nonneg_left hM hB
