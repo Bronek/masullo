@@ -1,4 +1,5 @@
 import Masullo.QRH.IdealMoebius
+import Masullo.QRH.MeanSquare.General.IdealCount
 
 /-!
 # From the mean square (A) to the trace identity
@@ -55,24 +56,8 @@ lemma idealsLe_mono {x y : ℝ} (h : x ≤ y) : idealsLe x ⊆ idealsLe y := fun
   simp only [idealsLe, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at h𝔞 ⊢
   exact h𝔞.trans (Nat.floor_mono h)
 
-lemma exists_card_idealsLe_le : ∃ K, ∀ x : ℝ, 1 ≤ x → ((idealsLe x).card : ℝ) ≤ K * x := by
-  obtain ⟨L, hL⟩ : ∃ L, Tendsto (fun s : ℝ ↦
-      (Nat.card {I : Ideal 𝓔 // absNorm I ≤ s} : ℝ) / s) atTop (nhds L) :=
-    ⟨_, NumberField.Ideal.tendsto_norm_le_div_atTop (CyclotomicField 3 ℚ)⟩
-  obtain ⟨s₀, hs₀⟩ := eventually_atTop.1 <| hL.eventually (eventually_le_nhds (lt_add_one L))
-  have hcard : ∀ s : ℝ, 0 ≤ s →
-      Nat.card {I : Ideal 𝓔 // (absNorm I : ℝ) ≤ s} = (idealsLe s).card := fun s hs => by
-    rw [← Nat.card_eq_finsetCard]
-    exact Nat.card_congr (Equiv.subtypeEquivRight fun I => (mem_idealsLe hs).symm)
-  set s₁ := max s₀ 1
-  refine ⟨max (L + 1) 0 + (idealsLe s₁).card, fun x hx => ?_⟩
-  rcases le_or_gt s₁ x with h | h
-  · have h1 := hs₀ x (le_trans (le_max_left _ _) h)
-    rw [hcard x (by linarith), div_le_iff₀ (by linarith)] at h1
-    nlinarith [le_max_left (L + 1) 0, (Nat.cast_nonneg _ : (0 : ℝ) ≤ (idealsLe s₁).card)]
-  · have h1 : ((idealsLe x).card : ℝ) ≤ (idealsLe s₁).card :=
-      mod_cast Finset.card_le_card (idealsLe_mono h.le)
-    nlinarith [le_max_right (L + 1) 0, (Nat.cast_nonneg _ : (0 : ℝ) ≤ (idealsLe s₁).card)]
+lemma exists_card_idealsLe_le : ∃ K, ∀ x : ℝ, 1 ≤ x → ((idealsLe x).card : ℝ) ≤ K * x :=
+  MeanSquare.General.exists_card_idealsLe_le (CyclotomicField 3 ℚ)
 
 lemma norm_idealMoebius_le (𝔞 : Ideal 𝓔) : ‖(idealMoebius 𝔞 : ℂ)‖ ≤ 1 := by
   unfold idealMoebius
