@@ -187,6 +187,9 @@ characters of the same exact squarefree conductor have the same restriction to e
 unit group, so their product factors through the finite ideal class group.
 `Comparison.UnramifiedTwistEvaluation` assumes the ideal evaluation rule obtained from the
 idèle description in Chapter V, Propositions 4.6–4.7, pp. 173–174, and the conductor on p. 158.
+In both deductions, equality at almost all primes determines a ray character at a common
+modulus. The approximation argument of Chapter V, Proposition 1.6, p. 150 supplies
+integral representatives of every ray class avoiding an additional finite set of primes.
 Lean proves the finite partition, the treatment of rows at the representatives' conductors,
 and the transfer of the sieve inequality. Its bound allows the constant to depend on those
 representatives. [Milne, ray classes](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=159) ·

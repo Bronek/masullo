@@ -27,7 +27,9 @@ variable (K) in
 Ch. V, Theorem 1.7, pp. 150–151. On each residue-field unit group there is at most
 one nontrivial quadratic character. Exact squarefree conductor specifies this
 restriction at every prime. The product therefore factors through the ordinary
-ideal class group, which is finite. -/
+ideal class group, which is finite. Ray characters are determined by values outside
+any finite set of primes: the approximation argument of Ch. V, Prop. 1.6, p. 150,
+applied with the additional primes gives an ideal in each ray class avoiding them. -/
 def SquarefreeConductorQuotients : Prop :=
   ∃ T : Finset (PrimeGerm K), ∀ (f : I) (χ ψ : Char), Squarefree f →
     IsPrimitiveRayCharacter f χ → IsPrimitiveRayCharacter f ψ →
@@ -36,7 +38,10 @@ def SquarefreeConductorQuotients : Prop :=
 variable (K) in
 /-- J. S. Milne, *Class Field Theory*, v4.03, Ch. V, Propositions 4.6–4.7,
 pp. 173–174, and the conductor description on p. 158. Equality away from
-finitely many primes identifies the idèle characters. At a prime where the last
+finitely many primes identifies the ray characters at a common modulus: by the
+approximation argument of Ch. V, Prop. 1.6, p. 150, each ray class contains an
+integral representative avoiding those primes. The idèle description then identifies
+the corresponding idèle characters. At a prime where the last
 two factors are unramified, the first and second characters have identical inertia.
 If ramified, both ideal values are zero. Otherwise multiplication is evaluation on
 a uniformizer. Multiplicativity gives the formula on integral ideals. -/
