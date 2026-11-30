@@ -57,6 +57,17 @@ private lemma fromPrimeValues_norm (f : 𝓘 → ℂ) (hf : ∀ p, ‖f p‖ ≤
 variable (x : Ideal (𝓞 K) → Kˣ) (B : SquarePairings K)
 variable (π : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ)
 
+/-- The uniformiser extension to all rows is multiplicative in the index. -/
+lemma goodIdealCharacter_index_mul {d b : 𝓘} (hd : d ≠ 0) (hb : b ≠ 0) (a : 𝓘) :
+    goodIdealCharacter x B π (d*b) a = goodIdealCharacter x B π d a * goodIdealCharacter x B π b a := by
+  unfold goodIdealCharacter
+  rw [← fromPrimeValues_mul]
+  apply fromPrimeValues_congr
+  intro p hp
+  have pr := prime_of_normalized_factor _ hp
+  by_cases h₁ : p ∣ d <;> by_cases h₂ : p ∣ b <;>
+    simp [goodPrimeValue, pr, pr.dvd_mul, h₁, h₂, kummerClass_mul x hd hb]
+
 theorem goodIdealCharacter_entries (s : 𝓘) :
     MultiplicativeEntries s (fun a b => goodIdealCharacter x B π b a) where
   norm_le a b := fromPrimeValues_norm _ (fun p => by
@@ -68,13 +79,7 @@ theorem goodIdealCharacter_entries (s : 𝓘) :
   mul a d b _ hs _ := by
     have hd := (squarefree_mul_iff.mp hs).2.1.ne_zero
     have hb := (squarefree_mul_iff.mp hs).2.2.ne_zero
-    unfold goodIdealCharacter
-    rw [← fromPrimeValues_mul]
-    apply fromPrimeValues_congr
-    intro p hp
-    have pr := prime_of_normalized_factor _ hp
-    by_cases h₁ : p ∣ d <;> by_cases h₂ : p ∣ b <;>
-      simp [goodPrimeValue, pr, pr.dvd_mul, h₁, h₂, kummerClass_mul x hd hb]
+    exact goodIdealCharacter_index_mul x B π hd hb a
 
 lemma goodIdealCharacter_prime {p b : 𝓘} (hp : Prime p) :
     (p ∣ b → goodIdealCharacter x B π b p = 0) ∧ (¬p ∣ b → goodIdealCharacter x B π b p ^ 2 = 1) := by
@@ -137,5 +142,20 @@ theorem kummerTranspose (S : Finset 𝓟) (recip : KummerReciprocity x B π S)
   calc _ = ∑ b ∈ cols, ‖∑ a ∈ sieveIdeals s X, (z a * θ a) * H b a‖^2 :=
           sum_congr rfl fun b hb => congrArg (fun q : ℂ => ‖q‖^2) (sum_congr rfl fun a ha => by change z a * H a b = _; rw [he b hb a ha]; ring)
        _ ≤ _ := by simpa only [hw] using bound (fun a => z a * θ a)
+
+/-- Full-cutoff estimate (13), with the large exponent on the row length. -/
+theorem kummerTransposedCutoff (S : Finset 𝓟) (recip : KummerReciprocity x B π S)
+    {α η : ℝ} (hα : 1 ≤ α) (hη : 0 < η) :
+    let s := ∏ v ∈ S, v.asIdeal
+    let H := fun a b => goodIdealCharacter x B π b a
+    ShellExponent s H α → ∃ C ≥ (0 : ℝ), ∀ X Y : ℝ, 1 ≤ X → 1 ≤ Y →
+      SieveBound (sieveIdeals s X) (sieveIdeals s Y) H (C*(X*Y)^η*(Y + X^α)) := by
+  intro s H h
+  obtain ⟨C,hC,hbound⟩ := fullCutoff_of_shellExponent (goodIdealCharacter_entries x B π s).norm_le hα h hη
+  refine ⟨Nat.card ((v : S) → Cl v.val)*C, by positivity, fun X Y hX hY => ?_⟩
+  have hx := zero_le_one.trans hX
+  have hy := zero_le_one.trans hY
+  have ht := kummerTranspose x B π S recip hx hy (by positivity) (hbound Y X hY hX)
+  rwa [mul_comm Y X, ← mul_assoc, ← mul_assoc] at ht
 
 end Masullo.QRH.MeanSquare.General
