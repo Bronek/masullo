@@ -30,7 +30,7 @@ theorem integralHead_eq (s m f : 𝓘) (X K : ℝ) (hX : 0 ≤ X) (Ψ : 𝓘 →
       map_mul,Complex.ofReal_div,Complex.ofReal_mul,Complex.ofReal_inv]
   ring
 
-private theorem directDivisors {s g : 𝓘} (hs : s ≠ 0) :
+theorem directDivisors {s g : 𝓘} (hs : s ≠ 0) :
     (idealDivisors s).filter (IsCoprime · (s*g)) = {1} := by
   ext d
   rw [mem_filter,mem_idealDivisors hs,mem_singleton]
