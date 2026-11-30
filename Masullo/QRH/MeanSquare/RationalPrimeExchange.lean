@@ -11,11 +11,11 @@ namespace Masullo.QRH.MeanSquare.Rational
 /-- The product of the images of the prime divisors of a squarefree index. -/
 def permuted (σ : ℕ → ℕ) (n : ℕ) := ∏ p ∈ n.primeFactors, σ p
 
-private lemma permuted_mul (σ : ℕ → ℕ) {a b : ℕ} (h : a.Coprime b) :
+lemma permuted_mul (σ : ℕ → ℕ) {a b : ℕ} (h : a.Coprime b) :
     permuted σ (a*b) = permuted σ a * permuted σ b := by
   simp only [permuted, h.primeFactors_mul, prod_union h.disjoint_primeFactors]
 
-private lemma product_squarefree {S : Finset ℕ} (h : ∀ p ∈ S, Nat.Prime p) :
+lemma product_squarefree {S : Finset ℕ} (h : ∀ p ∈ S, Nat.Prime p) :
     Squarefree (∏ p ∈ S, p) := by
   apply squarefree_prod_of_pairwise_isCoprime
   · intro p hp q hq hpq
@@ -31,7 +31,7 @@ private lemma factors_permuted {σ : ℕ → ℕ} (hi : Function.Injective σ)
   obtain ⟨p, h, rfl⟩ := mem_image.mp hq
   exact hp _ (Nat.prime_of_mem_primeFactors h)
 
-private lemma permuted_sf {σ : ℕ → ℕ} (hi : Function.Injective σ)
+lemma permuted_sf {σ : ℕ → ℕ} (hi : Function.Injective σ)
     (hp : ∀ p, Nat.Prime p → Nat.Prime (σ p)) (n : ℕ) : Squarefree (permuted σ n) := by
   rw [show permuted σ n = ∏ q ∈ n.primeFactors.image σ, q from (prod_image (f := id) (s := n.primeFactors) hi.injOn).symm]
   apply product_squarefree
@@ -64,6 +64,34 @@ private lemma jacobi_injective {u v : ℕ} (hu : Squarefree u) (hv : Squarefree 
   have he := Subset.antisymm (side huo hv h) (side hvo hu (fun p hp => (h p hp).symm))
   rw [← Nat.prod_primeFactors_of_squarefree hu, he, Nat.prod_primeFactors_of_squarefree hv]
 
+/-- A prime involution preserving the support of P permutes its divisors and has
+symmetric coprimality tests on them. -/
+theorem permuted_divisors {P : ℕ} (hP : Squarefree P) {σ : ℕ → ℕ} (hinv : Function.Involutive σ)
+    (hp : ∀ p, Nat.Prime p → Nat.Prime (σ p))
+    (hS : ∀ p ∈ P.primeFactors, σ p ∈ P.primeFactors) :
+    (∀ s, s ∣ P → permuted σ s ∣ P) ∧
+    (∀ {a b}, a ≠ 0 → b ≠ 0 → ((permuted σ a).Coprime b ↔ (permuted σ b).Coprime a)) := by
+  let F := permuted σ
+  have hdvd (s : ℕ) (hs' : s ∣ P) : F s ∣ P := by
+    change permuted σ s ∣ P
+    rw [← Nat.prod_primeFactors_of_squarefree (permuted_sf hinv.injective hp s),
+      Nat.prod_primeFactors_dvd_iff hP.ne_zero, factors_permuted hinv.injective hp]
+    intro q hq
+    obtain ⟨p, h, rfl⟩ := mem_image.mp hq
+    exact hS p (Nat.primeFactors_mono hs' hP.ne_zero h)
+  have hsym {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) : (F a).Coprime b ↔ (F b).Coprime a := by
+    have oneSide (u v : ℕ) (hv : v ≠ 0) (hu : u ≠ 0) (h : (F u).Coprime v) : (F v).Coprime u := by
+      rw [← Nat.disjoint_primeFactors (permuted_sf hinv.injective hp v).ne_zero hu,
+        factors_permuted hinv.injective hp, disjoint_left]
+      intro q hq hqu
+      obtain ⟨p, hpv, rfl⟩ := mem_image.mp hq
+      have hh := h.disjoint_primeFactors
+      change Disjoint (permuted σ u).primeFactors v.primeFactors at hh
+      rw [factors_permuted hinv.injective hp, disjoint_left] at hh
+      exact hh (mem_image.mpr ⟨σ p, hqu, hinv p⟩) hpv
+    exact ⟨oneSide a b hb ha, oneSide b a ha hb⟩
+  exact ⟨hdvd, hsym⟩
+
 /-- A finite involution of odd primes preserves injectivity and coprime index multiplication.
 Its effect on the odd-row matrix is to permute the prime factors of the numerator. -/
 theorem primeExchangeFamily (kr : PrimitiveKroneckerCharacters) (S : Finset ℕ)
@@ -87,24 +115,7 @@ theorem primeExchangeFamily (kr : PrimitiveKroneckerCharacters) (S : Finset ℕ)
     · exact (hs _ (hS _ h')).1
     · rwa [hfix _ h']
   let F := permuted σ
-  have hdvd (s : ℕ) (hs' : s ∣ P) : F s ∣ P := by
-    change permuted σ s ∣ P
-    rw [← Nat.prod_primeFactors_of_squarefree (permuted_sf hinv.injective hp s),
-      Nat.prod_primeFactors_dvd_iff hP.ne_zero, factors_permuted hinv.injective hp, hpf]
-    intro q hq
-    obtain ⟨p, h, rfl⟩ := mem_image.mp hq
-    exact hS p (hpf ▸ Nat.primeFactors_mono hs' hP.ne_zero h)
-  have hsym {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) : (F a).Coprime b ↔ (F b).Coprime a := by
-    have oneSide (u v : ℕ) (hv : v ≠ 0) (hu : u ≠ 0) (h : (F u).Coprime v) : (F v).Coprime u := by
-      rw [← Nat.disjoint_primeFactors (permuted_sf hinv.injective hp v).ne_zero hu,
-        factors_permuted hinv.injective hp, disjoint_left]
-      intro q hq hqu
-      obtain ⟨p, hpv, rfl⟩ := mem_image.mp hq
-      have hh := h.disjoint_primeFactors
-      change Disjoint (permuted σ u).primeFactors v.primeFactors at hh
-      rw [factors_permuted hinv.injective hp, disjoint_left] at hh
-      exact hh (mem_image.mpr ⟨σ p, hqu, hinv p⟩) hpv
-    exact ⟨oneSide a b hb ha, oneSide b a ha hb⟩
+  have ⟨hdvd, hsym⟩ := permuted_divisors hP hinv hp (fun p h => hpf ▸ hS p (hpf ▸ h))
   obtain ⟨χ, hf, he, _⟩ := finiteModificationFamily kr hP hpo F (by simp [F, permuted])
     hdvd (fun s v h₁ h₂ _ => hsym (ne_zero_of_dvd_ne_zero hP.ne_zero h₁)
       (ne_zero_of_dvd_ne_zero hP.ne_zero h₂))

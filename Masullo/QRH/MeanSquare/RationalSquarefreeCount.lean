@@ -78,6 +78,30 @@ theorem card_odd_squarefree (X : ℕ) :
   linarith [cast_div_le X 2 (by decide), cast_div_le X 9 (by decide),
     show (0 : ℝ) ≤ X/((X : ℝ)+3) by positivity]
 
+/-- Removing the multiples of two primes at least 72 still leaves Y/36 rows. -/
+theorem card_avoiding_two (Y p q : ℕ) (hp : 72 ≤ p) (hq : 72 ≤ q) :
+    (Y : ℝ)/36 ≤ (((Ioc 0 Y).filter (fun n => Odd n ∧ Squarefree n ∧ ¬p ∣ n ∧ ¬q ∣ n)).card : ℝ) := by
+  classical
+  let good := (Ioc 0 Y).filter (fun n => Odd n ∧ Squarefree n)
+  let rows := (Ioc 0 Y).filter (fun n => Odd n ∧ Squarefree n ∧ ¬p ∣ n ∧ ¬q ∣ n)
+  have h : good ⊆ (rows ∪ multiples Y p) ∪ multiples Y q := by
+    intro n hn
+    obtain ⟨hi, ho, hs⟩ := mem_filter.mp hn
+    obtain ⟨hn, hy⟩ := mem_Ioc.mp hi
+    by_cases hq : q ∣ n
+    · exact mem_union_right _ (mem_multiples hn hy hq)
+    by_cases hp : p ∣ n
+    · exact mem_union_left _ (mem_union_right _ (mem_multiples hn hy hp))
+    exact mem_union_left _ (mem_union_left _ (mem_filter.mpr ⟨hi, ho, hs, hp, hq⟩))
+  have he : good.card ≤ rows.card + Y/p + Y/q :=
+    (card_le_card h).trans ((card_union_le ..).trans (Nat.add_le_add
+      ((card_union_le ..).trans (Nat.add_le_add_left (card_multiples Y p) _)) (card_multiples Y q)))
+  have divBound (k) (hk : 72 ≤ k) : ((Y/k : ℕ) : ℝ) ≤ Y/72 :=
+    (cast_div_le Y k (by omega)).trans (by gcongr; exact_mod_cast hk)
+  have he' : (good.card : ℝ) ≤ rows.card + ((Y/p : ℕ) : ℝ) + ((Y/q : ℕ) : ℝ) := by exact_mod_cast he
+  change _ ≤ (rows.card : ℝ)
+  linarith [show (Y : ℝ)/18 ≤ good.card from card_odd_squarefree Y, divBound p hp, divBound q hq]
+
 /-- The same count for the actual ideal indices of Definition 1. -/
 theorem card_rational_sieveIdeals (X : ℕ) :
     (X : ℝ)/18 ≤ (sieveIdeals (ideal 4) X).card := by
