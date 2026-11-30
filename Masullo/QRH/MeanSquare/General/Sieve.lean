@@ -54,6 +54,8 @@ theorem comparisonPrimeParameter_spec {c : 𝓘} (hc : c ≠ 0) :
 /-- Inequality (1) for every Definition 1 family at a nonzero modulus of a number
 field. The cited Kummer conductor, ray character and reciprocity results apply to
 any `S` and `x` satisfying the two conditions in `comparisonPrimeParameter_spec hc`.
+In this application `B` gives the local Hilbert symbols, and `π v` is a uniformiser
+of the completion at each finite place `v`.
 The constant can depend on the family. The two ray class hypotheses occur only
 in transferring the comparison estimate across moduli. -/
 theorem numberFieldFamilySieve {c : 𝓘} (hc : c ≠ 0)
