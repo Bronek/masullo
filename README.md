@@ -206,7 +206,24 @@ Kronecker characters and the same two facts. Both conclusions cover every nonzer
 and all real cutoffs M, N ≥ 1. [Field specialisations](Masullo/QRH/MeanSquare/FamilySieveSpecializations.lean) ·
 [Printed hypotheses](CREDITS.md#quadratic-hecke-families)
 
-## The fixed-gcd estimate over a number field
+## The quadratic large sieve over a number field
+
+For every number field k, nonzero modulus c and Definition 1 family χ,
+`General.numberFieldFamilySieve` proves (1) from the named inputs in CREDITS.
+For every ε > 0 it gives a constant C depending on k, c, ε and the family such that,
+for all real M, N ≥ 1 and all complex coefficients z,
+
+$$
+\sum_{\mathrm N a\le M}^{*}\left|\sum_{\mathrm N b\le N}^{*}z_b\chi_b(a)\right|^2
+\le C(MN)^\varepsilon(M+N)\sum_{\mathrm N b\le N}^{*}|z_b|^2 .
+$$
+
+Both sums run over squarefree integral ideals prime to c. `General.kummerFamilySieve`
+gives the comparison estimate from the two summation formulas with their bounds,
+the tame conductor, ray realisation, Kummer reciprocity and the short-interval
+prime ideal count. The transfer to χ uses the two ray-character facts described above.
+[Headline theorems](Masullo/QRH/MeanSquare/General/Sieve.lean) ·
+[Sources and precise hypotheses](CREDITS.md#fixed-gcd-estimates-over-number-fields)
 
 The theorem `kummerFixedGcdEstimate` proves the bound (12a) of the general report
 for all five Kummer error sums at one gcd and one row block over any number field.
@@ -241,18 +258,33 @@ the dual kernel suffice to separate its column dependence by finite differences.
   [First summation at fixed gcd](Masullo/QRH/MeanSquare/General/KummerSummation.lean) ·
   [Analytic inputs](Masullo/QRH/MeanSquare/General/MellinSummation.lean) ·
   [Truncation](Masullo/QRH/MeanSquare/General/SquareTruncation.lean)
-* Lean proves the main-term cancellation (14), the signed remainder estimate with
-  multiplicity τ(g)² max τ(b), and the final exponent iteration from its base and
-  improvement step. [Main terms](Masullo/QRH/MeanSquare/General/MainBound.lean) ·
+* For any nonzero modulus, Lean constructs the totally positive prime parameters after
+  enlarging S. The construction uses ordinary ideal classes and the finitely many
+  attained real sign patterns. [Prime parameters](Masullo/QRH/MeanSquare/General/PrimeParameters.lean)
+* For each coprime equal-profile pair, `kummerPairExpansion` expands the kernel of (9)
+  into its two integrals and five signed divisor sums, with an explicit bound for all
+  truncation tails. The row blocks use the half-open intervals [2ʲ, 2ʲ⁺¹).
+  The difference of the actual integrals gives the bracket in (14). Lean bounds its
+  signed remainder with multiplicity τ(g)² max τ(b).
+  [Pair expansion](Masullo/QRH/MeanSquare/General/PairExpansion.lean) ·
+  [Row cutoffs](Masullo/QRH/MeanSquare/General/RowBlocks.lean) ·
+  [Integral identity](Masullo/QRH/MeanSquare/General/HeadMain.lean) ·
+  [Signed bound](Masullo/QRH/MeanSquare/General/MainBound.lean)
+* `kummerInitialExponent` proves the initial exponent 2 using (7) and the conductor
+  inputs. `kummerPropositionFiveTwo` proves (15) throughout the window (10).
+  Above the tail threshold, (13) bounds the signed integral remainder and all five
+  errors. At bounded R, the primal sum suffices. The small-column and small-cutoff
+  estimates cover P < 1 and K < 1.
+  [Initial exponent](Masullo/QRH/MeanSquare/General/Initial.lean) ·
+  [Expansion of (9)](Masullo/QRH/MeanSquare/General/GcdExpansion.lean) ·
+  [Error bounds](Masullo/QRH/MeanSquare/General/ErrorTotal.lean) ·
+  [Proposition 5.2](Masullo/QRH/MeanSquare/General/PropositionFiveTwo.lean)
+* Summing (15) over gcds and local classes proves (16). Row enlargement and the
+  exponent iteration give (1) for the comparison family, to which
+  `familySieve_acrossModuli` applies.
+  [Gcd sums](Masullo/QRH/MeanSquare/General/GcdBound.lean) ·
+  [Improvement step](Masullo/QRH/MeanSquare/General/FromProposition.lean) ·
   [Iteration](Masullo/QRH/MeanSquare/General/Iteration.lean)
-
-To deduce (1) for every field and modulus, the construction still needs a choice of
-totally positive prime parameters after enlarging S. The analytic proof still needs the
-initial shell exponent 2 and the identity assembling the original smoothed sum (9) from
-the retained terms and tails, followed by the bounds and sums over blocks, gcds and
-classes in (15)–(16). The transfer above will then give a family-dependent constant.
-Controlling that constant by the number of reciprocity sign rows is a further part of §3.
-[Sources and hypotheses](CREDITS.md#fixed-gcd-estimates-over-number-fields)
 
 ## What is missing
 

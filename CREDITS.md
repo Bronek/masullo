@@ -198,8 +198,9 @@ representatives. [Milne, ray classes](https://www.jmilne.org/math/CourseNotes/CF
 
 ## Fixed-gcd estimates over number fields
 
-OpenAI Codex formalised parts of §§2, 4 and 5 of the supplied general report and its
-archimedean appendix. Claude Fable reviewed the mathematical argument of §4 before this
+OpenAI Codex formalised the Kummer construction of §2 and the large-sieve argument
+of §§4–5 of the supplied general report, using the summation and transform bounds
+from its archimedean appendix. Claude Fable reviewed the mathematical argument of §4 before this
 formalisation. The proofs of the finite estimates, the main-term cancellation and the
 iteration build on the Eisenstein proofs in this repository. The separation for the
 dual secondary sum uses two finite differences on the grid of logarithmic column norms.
@@ -223,6 +224,26 @@ of the local square-class groups. The fixed-gcd error bound takes the two reduce
 bounds as variables, exactly as in (12a). Its Kummer specialisation uses only
 `KummerTameConductor` and `SquareWeightSummation` for the supplied prime parameters,
 pairings and uniformisers. `kummerDefinitionOne` uses the two class field reciprocity
-and conductor inputs together with `KummerRayRealisation`. Choosing prime parameters
-from a narrow class group generating set and assembling Proposition 5.2 to deduce (1)
-for every field remain open in Lean.
+and conductor inputs together with `KummerRayRealisation`.
+
+The totally positive prime parameters are constructed in Lean using Mathlib's finiteness
+of the ordinary class group and the finite set of sign patterns at real places.
+Codex formalised the two summations on the original gcd fibre (9), with all five
+signed divisor sums, both integrals and a bound on the accumulated tails. The
+row blocks use [2ʲ, 2ʲ⁺¹), which partitions the full cutoff including the unit.
+The uniform error estimates, cancellation (14) and the boundary estimates prove
+the replacement for Proposition 5.2 given by (15) in §5 of the supplied report.
+Lean proves the initial shell exponent 2 and sums over gcds and local profiles
+before the improvement (16) and iteration.
+[Expansion of (9)](Masullo/QRH/MeanSquare/General/GcdExpansion.lean) ·
+[Proposition 5.2](Masullo/QRH/MeanSquare/General/PropositionFiveTwo.lean) ·
+[Improvement and iteration](Masullo/QRH/MeanSquare/General/FromProposition.lean)
+
+`General.kummerFamilySieve` uses the six named inputs in the table to give (1).
+`General.numberFieldFamilySieve` selects the prime parameters for the given
+nonzero modulus and applies the previously proved transfer. It additionally uses
+`Comparison.SquarefreeConductorQuotients` and `Comparison.UnramifiedTwistEvaluation`
+from the ray class results of Milne cited above. The constant depends on the family.
+The sharper linear bound in terms of its reciprocity sign rows remains open.
+[General sieve](Masullo/QRH/MeanSquare/General/Sieve.lean) ·
+[Transfer inputs](#quadratic-hecke-families)
