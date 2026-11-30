@@ -73,9 +73,7 @@ import Masullo.QRH.MeanSquare.RationalPrimeColumns
 import Masullo.QRH.MeanSquare.FamilyComparison
 import Masullo.QRH.MeanSquare.FamilySieveTransfer
 import Masullo.QRH.MeanSquare.FamilySieveSpecializations
-import Masullo.QRH.MeanSquare.General.KummerSummation
-import Masullo.QRH.MeanSquare.General.MainBound
-import Masullo.QRH.MeanSquare.General.SquareTruncation
+import Masullo.QRH.MeanSquare.General.Sieve
 import Masullo.QRH.MeanSquare.FirstPoisson
 import Masullo.QRH.MeanSquare.Divisors
 import Masullo.QRH.MeanSquare.KernelSeparation

@@ -1,0 +1,61 @@
+import Masullo.QRH.MeanSquare.General.PropositionFiveTwo
+import Masullo.QRH.MeanSquare.General.PrimeParameters
+
+/-! # The quadratic large sieve for Definition 1 families over a number field -/
+
+noncomputable section
+open Classical NumberField Ideal Finset IsDedekindDomain HeightOneSpectrum
+open scoped SchwartzMap
+
+namespace Masullo.QRH.MeanSquare.General
+
+variable {k : Type} [Field k] [NumberField k]
+local notation "𝓘" => Ideal (𝓞 k)
+local notation "𝓟" => HeightOneSpectrum (𝓞 k)
+
+variable (x : Ideal (𝓞 k) → kˣ) (B : SquarePairings k)
+variable (π : ∀ v : HeightOneSpectrum (𝓞 k), (v.adicCompletion k)ˣ)
+variable (S : Finset (HeightOneSpectrum (𝓞 k)))
+local notation "s₀" => badRadical S
+
+/-- Inequality (1) for the primitive Kummer comparison, with both cutoffs real.
+The improvement step in the iteration is the proved fixed-gcd estimate (15). -/
+theorem kummerFamilySieve {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
+    (fe : QuadraticHeckeSummation k W H) (summ : SquareWeightSummation k W H J)
+    (ht : KummerTameConductor S x B.local) (ray : KummerRayRealisation x B π S)
+    (recip : KummerReciprocity x B π S) (primes : ShortIntervalPrimes s₀) :
+    Comparison.FamilySieve s₀ (kummerIdealCharacter x B π) :=
+  kummerSieve_of_propositionFiveTwo x B π S hW fe ht ray primes fun _ hα _ hE =>
+    kummerPropositionFiveTwo x B π S hW fe summ ht ray recip hα.le hE
+
+def comparisonBadPlaces {c : 𝓘} (hc : c ≠ 0) : Finset 𝓟 :=
+  (exists_primeParameters hc).choose
+
+def comparisonPrimeParameter {c : 𝓘} (hc : c ≠ 0) : 𝓘 → kˣ :=
+  (exists_primeParameters hc).choose_spec.choose
+
+theorem comparisonPrimeParameter_spec {c : 𝓘} (hc : c ≠ 0) :
+    (∀ v : 𝓟, v.asIdeal ∣ span {(2 : 𝓞 k)} * c → v ∈ comparisonBadPlaces hc) ∧
+    PrimeParameters (comparisonBadPlaces hc) (comparisonPrimeParameter hc) :=
+  (exists_primeParameters hc).choose_spec.choose_spec
+
+/-- Inequality (1) for every Definition 1 family at a nonzero modulus of a number
+field. The exceptional set and its totally positive parameters are chosen above.
+The constant can depend on the family. The two ray class hypotheses occur only
+in transferring the comparison estimate across moduli. -/
+theorem numberFieldFamilySieve {c : 𝓘} (hc : c ≠ 0)
+    {χ : 𝓘 → 𝓘 →*₀ ℂ} {f : 𝓘 → 𝓘} (family : IsQuadraticHeckeFamily c χ f)
+    {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
+    (fe : QuadraticHeckeSummation k exists_sieveWeight.choose H)
+    (summ : SquareWeightSummation k exists_sieveWeight.choose H J)
+    (ht : KummerTameConductor (comparisonBadPlaces hc) (comparisonPrimeParameter hc) B.local)
+    (ray : KummerRayRealisation (comparisonPrimeParameter hc) B π (comparisonBadPlaces hc))
+    (recip : KummerReciprocity (comparisonPrimeParameter hc) B π (comparisonBadPlaces hc))
+    (primes : ShortIntervalPrimes (badRadical (comparisonBadPlaces hc)))
+    (tame : Comparison.SquarefreeConductorQuotients k) (eval : Comparison.UnramifiedTwistEvaluation k) :
+    Comparison.FamilySieve c χ :=
+  Comparison.familySieve_acrossModuli tame eval hc (squarefree_badRadical _).ne_zero family
+    (kummerDefinitionOne _ B π _ ht recip ray)
+    (kummerFamilySieve _ B π _ exists_sieveWeight.choose_spec fe summ ht ray recip primes)
+
+end Masullo.QRH.MeanSquare.General
