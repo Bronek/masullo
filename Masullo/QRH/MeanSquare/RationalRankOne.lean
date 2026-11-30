@@ -1,4 +1,4 @@
-import Masullo.QRH.MeanSquare.RationalDeletion
+import Masullo.QRH.MeanSquare.FamilySieveSpecializations
 import Masullo.QRH.MeanSquare.RationalSquarefreeCount
 
 /-! # A rank-one block of arbitrary size over the rationals -/
@@ -46,6 +46,7 @@ constant vector forces the indicated lower bound on every sieve constant. -/
 theorem rationalRankOne (kr : PrimitiveKroneckerCharacters) (X : ℕ) (hX : 0 < X) :
     ∃ (χ : RatIdeal → RatIdeal →*₀ ℂ) (f : RatIdeal → RatIdeal),
       IsQuadraticHeckeFamily (ideal 4) χ f ∧
+      (HeathBrownTheorem1 → Comparison.FamilySieve (ideal 4) χ) ∧
       (∀ b, absNorm (f b) ∣ 4 * absNorm b) ∧
       (∀ b d, Squarefree b → IsCoprime b (ideal 4) → Squarefree d → IsCoprime d (ideal 4) →
         IsCoprime b d → ∀ a, Odd (absNorm a) → χ (b*d) a = χ b a * χ d a) ∧
@@ -63,7 +64,7 @@ theorem rationalRankOne (kr : PrimitiveKroneckerCharacters) (X : ℕ) (hX : 0 < 
       (dvd_mul_left ..)
     rw [he _ hbs hbc _ (odd_norm (mem_rational_sieve ha).2.2), rough_eq_one_of_dvd hbn hdiv]
     simp
-  refine ⟨χ, _, hf, fun b => by simpa using deletionConductor_dvd D (absNorm b), ?_, block,
+  refine ⟨χ, _, hf, fun hb => deletionSieve hb D he, fun b => by simpa using deletionConductor_dvd D (absNorm b), ?_, block,
     fun _ _ => sieveConstant_of_ones hX block⟩
   intro b d hb hc hd hdc hbd a ha
   rw [he (b*d) (squarefree_mul_iff.mpr ⟨hbd.isRelPrime, hb, hd⟩) (hc.mul_left hdc) a ha,
@@ -82,7 +83,7 @@ theorem noUniformRationalSieve (kr : PrimitiveKroneckerCharacters) {ε : ℝ} (h
           (fun a b => χ b a) (C*((X : ℝ)*X)^ε*(X+(X : ℝ))) := by
   have hp := (tendsto_rpow_atTop (by linarith : 0 < 1-2*ε)).comp tendsto_natCast_atTop_atTop
   filter_upwards [hp.eventually_gt_atTop (648*C), Filter.eventually_gt_atTop (0 : ℕ)] with X hx hX
-  obtain ⟨χ, f, hf, _, _, _, h⟩ := rationalRankOne kr X hX
+  obtain ⟨χ, f, hf, _, _, _, _, h⟩ := rationalRankOne kr X hX
   refine ⟨χ, f, hf, fun hs => ?_⟩
   change 648*C < (X : ℝ)^(1-2*ε) at hx
   linarith [h ε C hs]
