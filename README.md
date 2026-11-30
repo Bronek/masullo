@@ -187,7 +187,7 @@ counts used in the lower bounds.
 | --- | --- |
 | Distinct primitive columns and coprime index multiplication on odd rows | The entire block through X can still consist of ones, giving C ≥ X^(1−2ε)/648. [Prime exchange](Masullo/QRH/MeanSquare/RationalPrimeExchange.lean) |
 | b divides f for every admissible b | At M = N = 2X the prime columns in (X, 2X] coincide, forcing C(4X²)^ε ≥ X/(288 log X). [Lower conductor support](Masullo/QRH/MeanSquare/RationalLowerSupport.lean) |
-| b/2 ≤ f ≤ 8b for every admissible b | At M = N = Y = 4X² a set of prime-pair columns gives C(Y²)^ε ≥ X/(576 log X). [Comparable norms](Masullo/QRH/MeanSquare/RationalComparable.lean) |
+| b/2 ≤ f ≤ 8b for every admissible b | At M = N = Y = 4X² a set of prime-pair columns gives C(Y²)^ε ≥ X/(576 log X). This excludes a uniform constant for 0 < ε < 1/4. [Comparable norms](Masullo/QRH/MeanSquare/RationalComparable.lean) |
 | Every odd prime column has the usual conductor and the usual values on odd rows | Composite columns can still coincide, forcing C(X²)^ε ≥ X/1296 at M = N = X. [Prime columns](Masullo/QRH/MeanSquare/RationalPrimeColumns.lean) |
 
 For a fixed family, `Comparison.familySieve_acrossModuli` transfers the full-cutoff estimate

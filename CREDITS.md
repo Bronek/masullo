@@ -179,8 +179,9 @@ sums*, Acta Arith. 72 (1995), Theorem 1, p. 237. It also suffices directly for e
 [Montgomery and Vaughan, Chapter 9](https://www.cambridge.org/core/books/abs/multiplicative-number-theory-i/primitive-characters-and-gauss-sums/267951F517AD4E1411297F5AC998CD4F) ·
 [Heath-Brown, Theorem 1](https://matwbn.icm.edu.pl/ksiazki/aa/aa72/aa7234.pdf#page=3)
 
-Codex proved the fixed-family implication of §3 of the supplied general report by partitioning
-the columns according to quotients of character values at almost all primes.
+Codex proved a transfer with a family-dependent constant. Its finite partition groups columns
+by quotients of character values at almost all primes. Section 3 of the supplied general
+report instead groups recurrent colours by reciprocity sign rows.
 `Comparison.SquarefreeConductorQuotients` assumes the consequence of the ray class exact sequence
 in J. S. Milne, *Class Field Theory*, v4.03, Chapter V, Theorem 1.7, pp. 150–151. Two quadratic
 characters of the same exact squarefree conductor have the same restriction to each residue-field
