@@ -186,3 +186,34 @@ Lean proves the finite partition, the treatment of rows at the representatives' 
 and the transfer of the sieve inequality. Its bound allows the constant to depend on those
 representatives. [Milne, ray classes](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=159) ·
 [Milne, idèles](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=182)
+
+## Fixed-gcd estimates over number fields
+
+OpenAI Codex formalised parts of §§2, 4 and 5 of the supplied general report and its
+archimedean appendix. Claude Fable reviewed the mathematical argument of §4 before this
+formalisation. The proofs of the finite estimates, the main-term cancellation and the
+iteration build on the Eisenstein proofs in this repository. The separation for the
+dual secondary sum uses two finite differences on the grid of logarithmic column norms.
+
+The following propositions state the external inputs used in this part of the library.
+
+| Lean hypothesis | Mathematical input and source |
+| --- | --- |
+| `KummerTameConductor` | For the chosen prime parameters, the local conductor exponent of a good squarefree index outside S is its multiplicity there. J. S. Milne, *Class Field Theory*, v4.03, I §1.9, p. 23, III Theorem 4.4(d) and Remark 4.5, pp. 113–114. [Local reciprocity and the tame symbol](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=122) |
+| `KummerReciprocity` | Reciprocity for the good-ideal matrix of the chosen totally positive prime parameters, with sign the product of Hilbert pairings at S. Milne, III Remark 4.8, p. 115, V Theorem 5.3(a) and Example 5.4, p. 179. [Hilbert product formula](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=188) |
+| `KummerRayRealisation` | The continuous idèle class character attached to a totally positive parameter induces a primitive ideal character at the product of its local conductor powers. Milne, V, Propositions 4.6–4.7, pp. 173–174, the minimal conductor on p. 158, and Theorem 5.3(a), p. 179. This additional input identifies two conductor definitions used by the formalisation. [Idèles and ray class characters](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=182) |
+| `ShortIntervalPrimes` | The prime ideal theorem after deleting primes dividing a fixed nonzero modulus gives at least y/(14 log y) good prime ideals in (y,4y/3] for all sufficiently large y. The same input at 2y/3 supplies the second interval. J.-P. Serre, *Lectures on N_X(p)*, Taiwan lectures (2011), §3.1.2, Theorem 3.1, p. 24. [Prime ideal theorem](https://www.college-de-france.fr/media/professeurs-honoraires/UPL6386850193290496047_cours_Taiwan_avril__10juin_2011__5.pdf#page=24) |
+| `QuadraticHeckeSummation` | The primitive nonprincipal quadratic Hecke summation with root number +1 and its bound uniform in the positive scale. Goldmakher and Louvel, *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2, §3, (3.1), p. 5, Lemma 3.2, p. 6. The uniform estimate is derived in (A2) of the supplied appendix. [Hecke summation](https://arxiv.org/pdf/1112.1642v2#page=6) |
+| `SquareWeightSummation` | The corrected summation and bounds (8), (A1), (A4)–(A6) for the fixed weights. The printed ingredients are Goldmakher and Louvel, §3, (3.6)–(3.7), p. 6, and R. Askey and R. Roy, “Gamma Function”, *NIST Handbook of Mathematical Functions*, §5.11(i), (5.11.3), (5.11.9), pp. 140–141. The mixed-signature residue and kernel bounds follow the contour shifts in the supplied appendix. [Zeta functional equation](https://arxiv.org/pdf/1112.1642v2#page=6) · [Stirling estimates](https://dlmf.nist.gov/5.11) |
+
+The analytic hypotheses give the summation identities and absolute convergence that the
+classical functional equations, polynomial strip growth and Stirling estimates supply.
+Mathlib provides the residue of the uncompleted Dedekind zeta function and its ideal-count
+asymptotic. The Lean proofs derive the needed ideal and divisor bounds and the finiteness
+of the local square-class groups. The fixed-gcd error bound takes the two reduced matrix
+bounds as variables, exactly as in (12a). Its Kummer specialisation uses only
+`KummerTameConductor` and `SquareWeightSummation` for the supplied prime parameters,
+pairings and uniformisers. `kummerDefinitionOne` uses the two class field reciprocity
+and conductor inputs together with `KummerRayRealisation`. Choosing prime parameters
+from a narrow class group generating set and assembling Proposition 5.2 to deduce (1)
+for every field remain open in Lean.

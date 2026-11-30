@@ -206,6 +206,54 @@ Kronecker characters and the same two facts. Both conclusions cover every nonzer
 and all real cutoffs M, N ≥ 1. [Field specialisations](Masullo/QRH/MeanSquare/FamilySieveSpecializations.lean) ·
 [Printed hypotheses](CREDITS.md#quadratic-hecke-families)
 
+## The fixed-gcd estimate over a number field
+
+The theorem `kummerFixedGcdEstimate` proves the bound (12a) of the general report
+for all five Kummer error sums at one gcd and one row block over any number field.
+Its direct sums start with divisors of sgbc, and its dual sums use the conductor norm N(bc).
+The bound retains the divisor range for each term, the geometric mean of the two reduced
+sieve bounds, the secondary ideal count and
+the signature-dependent power of the logarithm. The two logarithmic derivatives of
+the dual kernel suffice to separate its column dependence by finite differences.
+[Kummer fixed-gcd theorem](Masullo/QRH/MeanSquare/General/KummerFixedGcd.lean) ·
+[Five arithmetic sums](Masullo/QRH/MeanSquare/General/ArithmeticErrors.lean) ·
+[Dual kernel](Masullo/QRH/MeanSquare/General/SecondaryKernel.lean)
+
+* Lean proves the linear ideal count, the ideal divisor bound, finiteness of the square-class
+  group at every finite place (including places above 2), and finiteness of their product
+  over the bad set. [Ideal counts](Masullo/QRH/MeanSquare/General/IdealCount.lean) ·
+  [Local square classes](Masullo/QRH/MeanSquare/General/SquareClasses.lean)
+* For supplied prime parameters and local Hilbert pairings, Lean proves multiplicativity,
+  the uniformiser separation (2), the exact product conductor on coprime equal-profile
+  columns from the tame conductor input, and transposition with a factor equal to the
+  order of the bad-place profile group from reciprocity. The short-interval
+  prime ideal count gives row enlargement. The idèle-to-ray-class correspondence supplies
+  primitivity of each individual column. With that input `kummerDefinitionOne` verifies
+  all three family conditions. [Definition 1](Masullo/QRH/MeanSquare/General/KummerFamily.lean) · [Uniformiser signs](Masullo/QRH/MeanSquare/General/LocalValues.lean) ·
+  [Conductors](Masullo/QRH/MeanSquare/General/Kummer.lean) ·
+  [Kummer matrix](Masullo/QRH/MeanSquare/General/KummerMatrix.lean)
+* Taking (7), (8) and the transform bounds as hypotheses, Möbius inversion gives the
+  unrestricted dual sum at a fixed coprime equal-profile pair, its bound with factor
+  τ(m)√F, and the coprime square sum (11) with its two residues. Summing the unrestricted
+  kernel over a reduced P-shell costs at most Cτ(m)P² times the coefficient energy,
+  giving the boundary estimate used when K < 1.
+  The three divisor ranges admit an error at most Cₙτ(m)/Ξⁿ⁺¹ for every natural n.
+  [First summation at fixed gcd](Masullo/QRH/MeanSquare/General/KummerSummation.lean) ·
+  [Analytic inputs](Masullo/QRH/MeanSquare/General/MellinSummation.lean) ·
+  [Truncation](Masullo/QRH/MeanSquare/General/SquareTruncation.lean)
+* Lean proves the main-term cancellation (14), the signed remainder estimate with
+  multiplicity τ(g)² max τ(b), and the final exponent iteration from its base and
+  improvement step. [Main terms](Masullo/QRH/MeanSquare/General/MainBound.lean) ·
+  [Iteration](Masullo/QRH/MeanSquare/General/Iteration.lean)
+
+To deduce (1) for every field and modulus, the construction still needs a choice of
+totally positive prime parameters after enlarging S. The analytic proof still needs the
+initial shell exponent 2 and the identity assembling the original smoothed sum (9) from
+the retained terms and tails, followed by the bounds and sums over blocks, gcds and
+classes in (15)–(16). The transfer above will then give a family-dependent constant.
+Controlling that constant by the number of reciprocity sign rows is a further part of §3.
+[Sources and hypotheses](CREDITS.md#fixed-gcd-estimates-over-number-fields)
+
 ## What is missing
 
 An unconditional argument that the trace at some width `a < 1/2` is Weil's functional. By the third
