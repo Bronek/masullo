@@ -174,7 +174,7 @@ Rule (iv), p. 296, gives (d/−1) = sgn(d), so positive d gives an even characte
 generators of rational ideals. P. Moree, *On primes in arithmetic progression having a
 prescribed primitive root. II*, MPIM 2008-111, §2, p. 3, gives the rules at −1 and 2
 and the multiplicative extension used for products at even arguments.
-[Montgomery and Vaughan, §9.3, pp. 296–297](https://ndl.ethernet.edu.et/bitstream/123456789/23715/1/Hugh%20L.%20Montgomery.pdf#page=315) ·
+[Montgomery and Vaughan, §9.3, pp. 296–297](https://doi.org/10.1017/CBO9780511618314) ·
 [Moree, §2, p. 3](https://archive.mpim-bonn.mpg.de/id/eprint/3996/1/preprint_2008_111.pdf#page=3)
 
 The rational comparison sieve is a separate analytic hypothesis,
