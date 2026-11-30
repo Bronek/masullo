@@ -79,7 +79,7 @@ private lemma size_le_log {m : ℕ} (hm : 1 ≤ m) :
   linarith
 
 /-- The number of dyadic indices up to `M` is `O_δ(M^δ)`. -/
-private lemma card_dyadic_le {δ : ℝ} (hδ : 0 < δ) :
+lemma card_dyadic_le {δ : ℝ} (hδ : 0 < δ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ M : ℝ, 1 ≤ M → ((Nat.size ⌊M⌋₊ + 1 : ℕ) : ℝ) ≤ K * M ^ δ := by
   have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
   refine ⟨2 + 1 / (δ * Real.log 2), by positivity, fun M hM => ?_⟩
