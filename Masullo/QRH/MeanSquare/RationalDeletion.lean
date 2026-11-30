@@ -29,7 +29,8 @@ private lemma factor_part (P : ℕ → Prop) [DecidablePred P] (n p : ℕ) :
   rw [part, Nat.factorization_prod_pow_eq_self_of_le_factorization (filter_le P n),
     Finsupp.filter_apply]
 
-private abbrev smooth (D : ℕ) := part (· ∣ D)
+/-- The factor supported on primes dividing D. -/
+abbrev smooth (D : ℕ) := part (· ∣ D)
 
 /-- Remove all prime powers supported on the prime divisors of D. -/
 def rough (D : ℕ) := part (fun p => ¬ p ∣ D)
@@ -138,23 +139,30 @@ private theorem deletion_reciprocity {D a b : ℕ} [NeZero D] (h4 : 4 ∣ D)
     · rw [← qr]
       linear_combination -(jacobiSym (rough D a) (smooth D b) * jacobiSym (rough D b) (rough D a)) * h2
 
-/-- The deletion family has the positive Kronecker character of the rough part as its
-column. Its reciprocity group records the smooth part modulo D+1 and the rough part
-modulo D. On squarefree indices the first residue recovers the smooth part exactly. -/
-theorem deletionFamily (kr : PrimitiveKroneckerCharacters) (D : ℕ) [NeZero D] (h4 : 4 ∣ D) :
-    ∃ χ : RatIdeal → RatIdeal →*₀ ℂ,
-      IsQuadraticHeckeFamily (ideal 4) χ (fun b => ideal (discriminant (rough D (absNorm b)))) ∧
-      ∀ b, Squarefree b → IsCoprime b (ideal 4) → ∀ a, Odd (absNorm a) →
-        χ b a = (jacobiSym (rough D (absNorm b)) (absNorm a) : ℤ) := by
+/-- A realization remembers equality of the primitive characters on repeated radicands. -/
+def RealizesRadicands (r : ℕ → ℕ) : Prop :=
+  ∃ χ : RatIdeal → RatIdeal →*₀ ℂ,
+    IsQuadraticHeckeFamily (ideal 4) χ (fun b => ideal (discriminant (r (absNorm b)))) ∧
+    (∀ b, Squarefree b → IsCoprime b (ideal 4) → ∀ a, Odd (absNorm a) →
+      χ b a = (jacobiSym (r (absNorm b)) (absNorm a) : ℤ)) ∧
+    ∀ b d, r (absNorm b) = r (absNorm d) → χ b = χ d
+
+private theorem realizes_of_sign (kr : PrimitiveKroneckerCharacters) {D : ℕ} [NeZero D]
+    (h4 : 4 ∣ D) (r : ℕ → ℕ) (hr : ∀ n, Squarefree n → Odd n → Odd (r n) ∧ Squarefree (r n))
+    (hfixed : ∀ n, smooth D n = 1 → r n = rough D n) (raw : Colour D → Colour D → ℤ)
+    (hrec : ∀ {a b : ℕ}, Squarefree a → Squarefree b → Odd a → Odd b → a.Coprime b →
+      (raw (colour D a) (colour D b))^2 = 1 ∧
+      jacobiSym (r a) b = jacobiSym (r b) a * raw (colour D a) (colour D b)) :
+    RealizesRadicands r := by
   classical
   obtain ⟨κ, hκ⟩ := kr
-  let χ (b : RatIdeal) := κ (rough D (absNorm b))
+  let χ (b : RatIdeal) := κ (r (absNorm b))
   have ht (b : RatIdeal) (hb : Squarefree b) (hc : IsCoprime b (ideal 4)) :=
-    hκ (rough D (absNorm b)) ((odd_norm hc).of_dvd_nat (part_dvd (fun p => ¬ p ∣ D) (absNorm b)))
-      ((norm_squarefree.mp hb).squarefree_of_dvd (part_dvd _ _))
+    hκ (r (absNorm b)) (hr _ (norm_squarefree.mp hb) (odd_norm hc)).1
+      (hr _ (norm_squarefree.mp hb) (odd_norm hc)).2
   refine ⟨χ, ⟨fun b hb hc => ⟨(ht b hb hc).1, (ht b hb hc).2.1⟩, ?_⟩,
-    fun b hb hc => (ht b hb hc).2.2.1⟩
-  let sign (u v : Colour D) : ℂ := if (rawSign u v)^2 = 1 then (rawSign u v : ℤ) else 1
+    fun b hb hc => (ht b hb hc).2.2.1, fun _ _ he => congrArg κ he⟩
+  let sign (u v : Colour D) : ℂ := if (raw u v)^2 = 1 then (raw u v : ℤ) else 1
   refine ⟨Colour D, inferInstance, inferInstance, fun a => colour D (absNorm a), sign,
     by simpa using colour_one D, ?_, ?_, ?_⟩
   · intro a b ha hb _ _
@@ -173,7 +181,7 @@ theorem deletionFamily (kr : PrimitiveKroneckerCharacters) (D : ℕ) [NeZero D] 
   have hob := odd_norm hcb
   have hcop := norm_coprime.mp hab
   constructor
-  · obtain ⟨hs, he⟩ := deletion_reciprocity h4 hsa hsb hoa hob
+  · obtain ⟨hs, he⟩ := hrec hsa hsb hoa hob hcop
     change κ _ b = κ _ a * sign _ _
     rw [(ht a ha hca).2.2.1 _ hob, (ht b hb hcb).2.2.1 _ hoa]
     simp only [sign, hs, ite_true]
@@ -202,10 +210,25 @@ theorem deletionFamily (kr : PrimitiveKroneckerCharacters) (D : ℕ) [NeZero D] 
   · intro d hd _ hda hdb
     dsimp only [χ]
     dsimp only at hda hdb
-    rw [hra] at hda
-    rw [hrb] at hdb
-    rw [hra, hrb]
+    have ra := (hfixed _ hs1).trans hra
+    have rb := (hfixed _ (hs ▸ hs1)).trans hrb
+    rw [ra] at hda
+    rw [rb] at hdb
+    rw [ra, rb]
     exact (hκ _ hoa hsa).2.2.2 _ hob hsb hcop hm _ hd hda hdb
+
+/-- The deletion family has the positive Kronecker character of the rough part as its
+column. Its reciprocity group records the smooth part modulo D+1 and the rough part
+modulo D. On squarefree indices the first residue recovers the smooth part exactly. -/
+theorem deletionFamily (kr : PrimitiveKroneckerCharacters) (D : ℕ) [NeZero D] (h4 : 4 ∣ D) :
+    ∃ χ : RatIdeal → RatIdeal →*₀ ℂ,
+      IsQuadraticHeckeFamily (ideal 4) χ (fun b => ideal (discriminant (rough D (absNorm b)))) ∧
+      ∀ b, Squarefree b → IsCoprime b (ideal 4) → ∀ a, Odd (absNorm a) →
+        χ b a = (jacobiSym (rough D (absNorm b)) (absNorm a) : ℤ) := by
+  obtain ⟨χ, hχ, he, _⟩ := realizes_of_sign kr h4 (rough D)
+    (fun n hn ho => ⟨ho.of_dvd_nat (part_dvd _ n), hn.squarefree_of_dvd (part_dvd _ n)⟩)
+    (fun _ _ => rfl) rawSign (fun ha hb hoa hob _ => deletion_reciprocity h4 ha hb hoa hob)
+  exact ⟨χ, hχ, he⟩
 
 theorem rough_eq_self_of_coprime {D n : ℕ} (hD : D ≠ 0) (hn : Squarefree n)
     (hc : n.Coprime D) : rough D n = n := by
@@ -226,5 +249,80 @@ theorem deletionConductor_dvd (D n : ℕ) : discriminant (rough D n) ∣ 4*n := 
 /-- The deleted radicand is multiplicative even when the two nonzero indices share primes. -/
 theorem rough_mul (D : ℕ) {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) :
     rough D (m*n) = rough D m * rough D n := part_mul _ hm hn
+
+/-- Reindex the prime factors of an odd squarefree P by a map on its divisors.
+The factor prime to 4P is retained. -/
+def modifiedRadicand (P : ℕ) (F : ℕ → ℕ) (n : ℕ) :=
+  F (smooth (4*P) n) * rough (4*P) n
+
+theorem smooth_dvd_of_odd {P n : ℕ} (hP : P ≠ 0) (hn : Squarefree n) (ho : Odd n) :
+    smooth (4*P) n ∣ P := by
+  have hs := smooth_dvd (mul_ne_zero (by decide : (4 : ℕ) ≠ 0) hP) hn
+  have hc : n.Coprime 4 := (Nat.coprime_two_right.mpr ho).pow_right 2
+  exact (hc.of_dvd_left (part_dvd _ n)).dvd_of_dvd_mul_left hs
+
+theorem smooth_eq_self_of_dvd {D n : ℕ} (hn : n ≠ 0) (hd : n ∣ D) : smooth D n = n := by
+  simpa [rough_eq_one_of_dvd hn hd] using split_parts D hn
+
+private def extra {D : ℕ} (F : ℕ → ℕ) (u v : Colour D) : ℤ :=
+  let k := F (small u)
+  jacobiSym k ((small v * residue v) % (4*k))
+
+/-- The common verification for finite prime modifications. On disjoint divisors
+of P the two modified symbols must vanish simultaneously. The fibre of a colour
+fixes the smooth part, so the equal-class conductor calculation is unchanged. -/
+theorem finiteModificationFamily (kr : PrimitiveKroneckerCharacters) {P : ℕ}
+    (hP : Squarefree P) (hPo : Odd P) (F : ℕ → ℕ) (h1 : F 1 = 1)
+    (hF : ∀ s, s ∣ P → F s ∣ P)
+    (hsym : ∀ s v, s ∣ P → v ∣ P → s.Coprime v → ((F s).Coprime v ↔ (F v).Coprime s)) :
+    RealizesRadicands (modifiedRadicand P F) := by
+  let D := 4*P
+  let : NeZero D := ⟨mul_ne_zero (by decide) hP.ne_zero⟩
+  have h4 : 4 ∣ D := dvd_mul_right .. 
+  have hsm {n : ℕ} (hn : Squarefree n) (ho : Odd n) : smooth D n ∣ P :=
+    smooth_dvd_of_odd hP.ne_zero hn ho
+  have hcop {n s : ℕ} (hn : n ≠ 0) (hs : s ∣ P) : s.Coprime (rough D n) :=
+    ((rough_coprime D hn).of_dvd_right (hs.trans (dvd_mul_left ..))).symm
+  let raw (u v : Colour D) :=
+    if extra F u v = 0 then 1 else rawSign u v * extra F u v * extra F v u
+  refine realizes_of_sign kr h4 (modifiedRadicand P F) ?_ ?_ raw ?_
+  · intro n hn ho
+    have hd := hF _ (hsm hn ho)
+    exact ⟨(hPo.of_dvd_nat hd).mul (ho.of_dvd_nat (part_dvd _ n)),
+      (Nat.squarefree_mul (hcop hn.ne_zero hd)).mpr
+        ⟨hP.squarefree_of_dvd hd, hn.squarefree_of_dvd (part_dvd _ n)⟩⟩
+  · intro n hn
+    simp only [modifiedRadicand, show smooth (4*P) n = 1 from hn, h1, one_mul]
+    rfl
+  intro a b ha hb hoa hob hab
+  have hex {i j : ℕ} (hi : Squarefree i) (hoi : Odd i) (hj : Squarefree j) (hoj : Odd j) :
+      extra F (colour D i) (colour D j) = jacobiSym (F (smooth D i)) j := by
+    have hd : 4 * F (smooth D i) ∣ D := Nat.mul_dvd_mul_left 4 (hF _ (hsm hi hoi))
+    have hmod := ((residue_colour (D := D) hj.ne_zero).mul_left (smooth D j)).of_dvd hd
+    rw [split_parts D hj.ne_zero] at hmod
+    simp only [extra, small_colour (NeZero.ne D) hi, small_colour (NeZero.ne D) hj]
+    rw [show (smooth D j * residue (colour D j)) % _ = _ from hmod]
+    exact (jacobiSym.mod_right' _ hoj).symm
+  have hciff {i j : ℕ} (hi : Squarefree i) (hoi : Odd i) (hj : Squarefree j) :
+      (F (smooth D i)).Coprime j ↔ (F (smooth D i)).Coprime (smooth D j) := by
+    calc _ ↔ (F (smooth D i)).Coprime (smooth D j * rough D j) := by rw [split_parts D hj.ne_zero]
+         _ ↔ _ := by rw [Nat.coprime_mul_iff_right, and_iff_left (hcop hj.ne_zero (hF _ (hsm hi hoi)))]
+  have hsym' := (hciff ha hoa hb).trans ((hsym _ _ (hsm ha hoa) (hsm hb hob)
+    ((hab.of_dvd_left (part_dvd _ a)).of_dvd_right (part_dvd _ b))).trans (hciff hb hob ha).symm)
+  have hr := deletion_reciprocity h4 ha hb hoa hob
+  simp only [raw, hex ha hoa hb hob, hex hb hob ha hoa, modifiedRadicand, Nat.cast_mul, jacobiSym.mul_left]
+  change _ ∧ jacobiSym (F (smooth D a)) b * jacobiSym (rough D a) b =
+    (jacobiSym (F (smooth D b)) a * jacobiSym (rough D b) a) * _
+  by_cases h : (F (smooth D a)).Coprime b
+  · have hsq := jacobi_sq h
+    have hsq' := jacobi_sq (hsym'.mp h)
+    have hn : jacobiSym (F (smooth D a)) b ≠ 0 := by intro he; simp [he] at hsq
+    simp only [ite_eq_right hn, mul_pow, hr.1, hsq, hsq', one_mul, true_and]
+    rw [hr.2]
+    linear_combination -(jacobiSym (F (smooth D a)) b * jacobiSym (rough D b) a *
+      rawSign (colour D a) (colour D b)) * hsq'
+  · have hz {k n : ℕ} (hn : n ≠ 0) (hc : ¬ k.Coprime n) : jacobiSym k n = 0 :=
+      jacobiSym.eq_zero_iff.mpr ⟨hn, by simpa [Nat.Coprime] using hc⟩
+    simp [hz hb.ne_zero h, hz ha.ne_zero (hsym'.not.mp h)]
 
 end Masullo.QRH.MeanSquare.Rational
