@@ -20,7 +20,7 @@ def reducedCoeff {U : Type*} (s : 𝓘) (N : ℝ) (cl : 𝓘 → U) (g : 𝓘) (
     (z : 𝓘 → ℂ) (b : 𝓘) : ℂ :=
   if g*b ∈ shell s N ∧ cl (g*b) = u then z (g*b) else 0
 
-private lemma reduced_mem {s g b : 𝓘} {N : ℝ} (hN : 0 ≤ N) (hg : g ≠ 0)
+lemma reduced_mem {s g b : 𝓘} {N : ℝ} (hN : 0 ≤ N) (hg : g ≠ 0)
     (hb : g*b ∈ shell s N) : b ∈ shell s (N/absNorm g) := by
   have hG : 0 < (absNorm g : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr hg)
   obtain ⟨h₁,h₂,h₃,h₄⟩ := (mem_shell hN).mp hb
