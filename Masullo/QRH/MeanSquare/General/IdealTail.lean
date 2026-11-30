@@ -117,26 +117,30 @@ def RapidAtInfinity (f : ℝ → ℂ) : Prop :=
 
 /-- A smoothed tail over any subset of the ideals of norm at least `T`, in the
 range where all arguments are at least one. The bound is uniform in the subset. -/
-theorem idealTail_le {f : ℝ → ℂ} (hf : RapidAtInfinity f) (n : ℕ) :
+theorem weightedIdealTail_le {f : ℝ → ℂ} (hf : RapidAtInfinity f) (n : ℕ) :
     ∃ C ≥ (0 : ℝ), ∀ u T : ℝ, 0 < u → 1 ≤ T → 1 ≤ u*T →
       ∀ (P : 𝓘₊ → Prop) [DecidablePred P], (∀ a, P a → T ≤ absNorm a.val) →
-      let g := fun a : 𝓘₊ => if P a then f (u*absNorm a.val) else 0
+      ∀ w : 𝓘₊ → ℂ, (∀ a, ‖w a‖ ≤ 1) →
+      let g := fun a : 𝓘₊ => if P a then w a * f (u*absNorm a.val) else 0
       Summable g ∧ u * ‖∑' a, g a‖ ≤ C / (u*T)^(n+1) := by
   obtain ⟨B,hB,hf⟩ := hf (n+2)
   obtain ⟨A,hA,ha⟩ := exists_sum_inv_pow_le k n
   refine ⟨B*A,by positivity,?_⟩
-  intro u T hu hT harg P _ hP g
+  intro u T hu hT harg P _ hP w hw g
   have bound (S : Finset 𝓘₊) : ∑ j ∈ S, ‖g j‖ ≤ B*A / (u*T)^(n+1) / u := by
     have hp (a : 𝓘₊) (ha : P a) : ‖f (u*absNorm a.val)‖ ≤
         (B/u^(n+2)) * (1/(absNorm a.val : ℝ)^(n+2)) := by
       refine (hf _ (harg.trans (mul_le_mul_of_nonneg_left (hP a ha) hu.le))).trans_eq ?_
       rw [mul_pow]
       ring
-    calc _ = ∑ j ∈ S.filter P, ‖f (u*absNorm j.val)‖ := by
+    calc _ ≤ ∑ j ∈ S.filter P, ‖f (u*absNorm j.val)‖ := by
              rw [sum_filter]
-             apply sum_congr rfl
+             apply sum_le_sum
              intro a _
-             by_cases h : P a <;> simp [g,h]
+             by_cases h : P a
+             · simpa only [g, h, ↓reduceIte, norm_mul] using
+                 mul_le_of_le_one_left (norm_nonneg (f (u*absNorm a.val))) (hw a)
+             · simp [g,h]
          _ ≤ ∑ j ∈ S.filter P, (B/u^(n+2)) * (1/(absNorm j.val : ℝ)^(n+2)) :=
              sum_le_sum fun _ hj => hp _ (mem_filter.mp hj).2
          _ ≤ (B/u^(n+2))*(A/T^(n+1)) := by rw [← mul_sum]; gcongr; exact ha T hT _ fun a h => hP a (mem_filter.mp h).2
@@ -145,5 +149,16 @@ theorem idealTail_le {f : ℝ → ℂ} (hf : RapidAtInfinity f) (n : ℕ) :
   refine ⟨hs.of_norm, ?_⟩
   have h := (norm_tsum_le_tsum_norm hs).trans (hs.tsum_le_of_sum_le bound)
   rwa [le_div_iff₀ hu, mul_comm] at h
+
+/-- A smoothed tail over any subset of the ideals of norm at least `T`, in the
+range where all arguments are at least one. The bound is uniform in the subset. -/
+theorem idealTail_le {f : ℝ → ℂ} (hf : RapidAtInfinity f) (n : ℕ) :
+    ∃ C ≥ (0 : ℝ), ∀ u T : ℝ, 0 < u → 1 ≤ T → 1 ≤ u*T →
+      ∀ (P : 𝓘₊ → Prop) [DecidablePred P], (∀ a, P a → T ≤ absNorm a.val) →
+      let g := fun a : 𝓘₊ => if P a then f (u*absNorm a.val) else 0
+      Summable g ∧ u * ‖∑' a, g a‖ ≤ C / (u*T)^(n+1) := by
+  obtain ⟨C,hC,h⟩ := weightedIdealTail_le k hf n
+  exact ⟨C,hC,fun u T hu hT harg P _ hP => by
+    simpa only [one_mul] using h u T hu hT harg P hP (fun _ => 1) (fun _ => by simp)⟩
 
 end Masullo.QRH.MeanSquare.General
