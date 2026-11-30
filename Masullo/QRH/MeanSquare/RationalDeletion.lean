@@ -57,7 +57,7 @@ private lemma smooth_succ (D : ℕ) {n : ℕ} (hn : n ≠ 0) : (smooth D n).Copr
       (Nat.coprime_one_right D)) h' hd)
   · simp [factor_part, h'] at h
 
-private lemma smooth_dvd {D n : ℕ} (hD : D ≠ 0) (hn : Squarefree n) : smooth D n ∣ D := by
+theorem smooth_dvd {D n : ℕ} (hD : D ≠ 0) (hn : Squarefree n) : smooth D n ∣ D := by
   rw [← Nat.factorization_prime_le_iff_dvd (part_ne hn.ne_zero) hD]
   intro p hp
   rw [factor_part]
@@ -281,7 +281,7 @@ theorem finiteModificationFamily (kr : PrimitiveKroneckerCharacters) {P : ℕ}
     RealizesRadicands (modifiedRadicand P F) := by
   let D := 4*P
   let : NeZero D := ⟨mul_ne_zero (by decide) hP.ne_zero⟩
-  have h4 : 4 ∣ D := dvd_mul_right .. 
+  have h4 : 4 ∣ D := dvd_mul_right ..
   have hsm {n : ℕ} (hn : Squarefree n) (ho : Odd n) : smooth D n ∣ P :=
     smooth_dvd_of_odd hP.ne_zero hn ho
   have hcop {n s : ℕ} (hn : n ≠ 0) (hs : s ∣ P) : s.Coprime (rough D n) :=

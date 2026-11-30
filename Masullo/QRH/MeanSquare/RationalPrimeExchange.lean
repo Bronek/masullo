@@ -126,9 +126,7 @@ theorem primeExchangeFamily (kr : PrimitiveKroneckerCharacters) (S : Finset ℕ)
     have hsf : Squarefree t := hn.squarefree_of_dvd (rough_dvd _ n)
     have hc := (Nat.coprime_iff_isRelPrime.mpr (squarefree_mul_iff.mp (hst.symm ▸ hn)).1)
     have hft : F t = t := by
-      rw [← Nat.prod_primeFactors_of_squarefree hsf]
-      change permuted σ _ = _
-      rw [Nat.prod_primeFactors_of_squarefree hsf]
+      change permuted σ t = t
       calc _ = ∏ p ∈ t.primeFactors, p := by
                  apply prod_congr rfl
                  intro p h

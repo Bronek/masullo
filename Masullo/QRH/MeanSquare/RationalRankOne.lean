@@ -47,6 +47,8 @@ theorem rationalRankOne (kr : PrimitiveKroneckerCharacters) (X : ℕ) (hX : 0 < 
     ∃ (χ : RatIdeal → RatIdeal →*₀ ℂ) (f : RatIdeal → RatIdeal),
       IsQuadraticHeckeFamily (ideal 4) χ f ∧
       (∀ b, absNorm (f b) ∣ 4 * absNorm b) ∧
+      (∀ b d, Squarefree b → IsCoprime b (ideal 4) → Squarefree d → IsCoprime d (ideal 4) →
+        IsCoprime b d → ∀ a, Odd (absNorm a) → χ (b*d) a = χ b a * χ d a) ∧
       (∀ a ∈ sieveIdeals (ideal 4) X, ∀ b ∈ sieveIdeals (ideal 4) X, χ b a = 1) ∧
       ∀ ε C : ℝ, SieveBound (sieveIdeals (ideal 4) X) (sieveIdeals (ideal 4) X)
         (fun a b => χ b a) (C*((X : ℝ)*X)^ε*(X+(X : ℝ))) → (X : ℝ)^(1-2*ε)/648 ≤ C := by
@@ -61,7 +63,28 @@ theorem rationalRankOne (kr : PrimitiveKroneckerCharacters) (X : ℕ) (hX : 0 < 
       (dvd_mul_left ..)
     rw [he _ hbs hbc _ (odd_norm (mem_rational_sieve ha).2.2), rough_eq_one_of_dvd hbn hdiv]
     simp
-  exact ⟨χ, _, hf, fun b => by simpa using deletionConductor_dvd D (absNorm b), block,
+  refine ⟨χ, _, hf, fun b => by simpa using deletionConductor_dvd D (absNorm b), ?_, block,
     fun _ _ => sieveConstant_of_ones hX block⟩
+  intro b d hb hc hd hdc hbd a ha
+  rw [he (b*d) (squarefree_mul_iff.mpr ⟨hbd.isRelPrime, hb, hd⟩) (hc.mul_left hdc) a ha,
+    he b hb hc a ha, he d hd hdc a ha, map_mul,
+    rough_mul D (norm_squarefree.mp hb).ne_zero (norm_squarefree.mp hd).ne_zero]
+  push_cast
+  rw [jacobiSym.mul_left, Int.cast_mul]
+
+/-- For any proposed constant and exponent below one half, every sufficiently
+large cutoff has a Definition 1 family violating the proposed bound. -/
+theorem noUniformRationalSieve (kr : PrimitiveKroneckerCharacters) {ε : ℝ} (hε : ε < 1/2)
+    (C : ℝ) : ∀ᶠ X : ℕ in Filter.atTop,
+      ∃ (χ : RatIdeal → RatIdeal →*₀ ℂ) (f : RatIdeal → RatIdeal),
+        IsQuadraticHeckeFamily (ideal 4) χ f ∧
+        ¬ SieveBound (sieveIdeals (ideal 4) X) (sieveIdeals (ideal 4) X)
+          (fun a b => χ b a) (C*((X : ℝ)*X)^ε*(X+(X : ℝ))) := by
+  have hp := (tendsto_rpow_atTop (by linarith : 0 < 1-2*ε)).comp tendsto_natCast_atTop_atTop
+  filter_upwards [hp.eventually_gt_atTop (648*C), Filter.eventually_gt_atTop (0 : ℕ)] with X hx hX
+  obtain ⟨χ, f, hf, _, _, _, h⟩ := rationalRankOne kr X hX
+  refine ⟨χ, f, hf, fun hs => ?_⟩
+  change 648*C < (X : ℝ)^(1-2*ε) at hx
+  linarith [h ε C hs]
 
 end Masullo.QRH.MeanSquare.Rational
