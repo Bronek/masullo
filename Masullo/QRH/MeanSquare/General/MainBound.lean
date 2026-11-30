@@ -61,7 +61,6 @@ theorem mainPairBound {P K L : ℝ} (hP : 0 ≤ P) (hL : 0 ≤ L)
            exact ⟨And.right, fun h => ⟨hdiv b hb r h,h⟩⟩
          rw [e]
 
-set_option maxHeartbeats 800000 in
 /-- Bound after (14) with both divisors of `g` still visible. The column factors `θ`
 may include `Φ(b)` and the uniformiser signs in (2). -/
 theorem mainRemainder_le {P K M L T : ℝ} (hP : 0 ≤ P) (hK : 0 < K) (hM : 0 ≤ M)

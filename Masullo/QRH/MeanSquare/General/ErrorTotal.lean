@@ -28,7 +28,6 @@ private lemma multiply_bounds {a b c d e f t z B C D E F Z : ℝ}
   have h₄ := mul_le_mul h₃ ff hf (by positivity : 0 ≤ a*B*C*D^2*E^2)
   exact mul_le_mul (mul_le_mul_of_nonneg_right h₄ ht) zz hz (by positivity [hf.trans ff])
 
-set_option maxHeartbeats 1200000 in
 /-- Summing over B and absorbing the divisor counts, the number of dyadic
 scales and the archimedean logarithm in (12a) costs at most R^(9η) Ξ³. -/
 theorem kummerErrors_le {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ} (summ : SquareWeightSummation k W H J)

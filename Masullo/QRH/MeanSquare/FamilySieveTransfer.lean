@@ -87,7 +87,6 @@ theorem SieveBound.reindex_columns {α γ δ : Type*} {rows : Finset α} {cols :
   simp_rw [eqrow] at hw
   rwa [sum_congr rfl (g := fun b => ‖z b‖ ^ 2) (fun b hb => by rw [hleft b hb])] at hw
 
-set_option maxHeartbeats 1200000 in
 /-- A fixed Definition 1 family inherits the full-cutoff bound from any other
 Definition 1 family, with either nonzero modulus. The finite column partition
 depends on the families. Rows are split at the conductors of its representatives. -/
