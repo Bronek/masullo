@@ -245,4 +245,35 @@ theorem sum_idealDivisors_mul_coprime {b c : 𝓘} (hb : b ≠ ⊥) (hc : c ≠ 
   · intro _ _; rfl
 
 
+lemma idealMoebius_mul {𝔟 𝔠 : 𝓘} (h : IsCoprime 𝔟 𝔠) :
+    idealMoebius (𝔟 * 𝔠) = idealMoebius 𝔟 * idealMoebius 𝔠 := by
+  unfold idealMoebius
+  by_cases hb : Squarefree 𝔟
+  · by_cases hc : Squarefree 𝔠
+    · simp only [squarefree_mul_iff.2 ⟨h.isRelPrime, hb, hc⟩, hb, hc, ↓reduceIte,
+        normalizedFactors_mul hb.ne_zero hc.ne_zero, Multiset.card_add, pow_add]
+    · have h' : ¬ Squarefree (𝔟 * 𝔠) := fun h' => hc (squarefree_mul_iff.1 h').2.2
+      simp [hc, h']
+  · have h' : ¬ Squarefree (𝔟 * 𝔠) := fun h' => hb (squarefree_mul_iff.1 h').2.1
+    simp [hb, h']
+
+/-- Split the Möbius weight of the direct side between `d₀ ∣ sg` and `d' ∣ bc`. -/
+theorem sum_mu_coprime_split {u v : 𝓘} (hu : u ≠ 0) (hv : v ≠ 0) (hc : IsCoprime u v)
+    (F : 𝓘 → ℂ) :
+    ∑ d ∈ idealDivisors (u*v), mu d * F d =
+    ∑ e ∈ idealDivisors u, mu e * ∑ d ∈ idealDivisors v, mu d * F (e*d) := by
+  rw [sum_idealDivisors_mul_coprime hu hv hc]
+  refine sum_congr rfl fun e he => ?_
+  rw [mul_sum]
+  refine sum_congr rfl fun d hd => ?_
+  have h := (hc.of_isCoprime_of_dvd_left ((mem_idealDivisors hu).mp he)).of_isCoprime_of_dvd_right
+    ((mem_idealDivisors hv).mp hd)
+  simp only [mu, idealMoebius_mul h, Int.cast_mul, mul_assoc]
+
+theorem card_idealDivisors_of_squarefree {a : 𝓘} (ha : Squarefree a) :
+    (idealDivisors a).card = 2^(normalizedFactors a).toFinset.card := by
+  have h := sum_idealDivisors_eq_sum_powerset ha (fun _ => (1:ℂ))
+  have h' : ((idealDivisors a).card : ℂ) = (2:ℂ)^(normalizedFactors a).toFinset.card := by simpa using h
+  exact_mod_cast h'
+
 end Masullo.QRH.MeanSquare.General
