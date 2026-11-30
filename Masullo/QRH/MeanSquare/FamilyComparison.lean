@@ -52,11 +52,14 @@ def Good (c a : I) : Prop := Squarefree a ∧ IsCoprime a c
 theorem coprime_of_relPrime {a b : I} (h : IsRelPrime a b) : IsCoprime a b :=
   Ideal.isCoprime_iff_gcd.mpr (by simpa using gcd_isUnit_iff_isRelPrime.mpr h)
 
-def divisors (P : I) : Finset I := (Ring.HasFiniteQuotients.finite_absNorm_le (absNorm P)).toFinset
+/-- Divisors of a nonzero ideal, enumerated inside its norm cutoff. -/
+def divisors (P : I) : Finset I := open Classical in
+  (Ring.HasFiniteQuotients.finite_absNorm_le (absNorm P)).toFinset.filter (· ∣ P)
 
-lemma mem_divisors {P d : I} (hP : P ≠ 0) (hd : d ∣ P) : d ∈ divisors P :=
-  (Set.Finite.mem_toFinset _).mpr (Nat.le_of_dvd (Nat.pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr hP))
-    (map_dvd absNorm hd))
+lemma mem_divisors {P d : I} (hP : P ≠ 0) (hd : d ∣ P) : d ∈ divisors P := by
+  classical
+  exact Finset.mem_filter.mpr ⟨(Set.Finite.mem_toFinset _).mpr
+    (Nat.le_of_dvd (Nat.pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr hP)) (map_dvd absNorm hd)), hd⟩
 
 private lemma eventually_coprime {P : I} (hP : P ≠ 0) :
     ∀ᶠ p : PrimeIndex K in cofinite, IsCoprime p.val P := by
@@ -194,5 +197,68 @@ theorem finiteQuotientRepresentatives (tame : SquarefreeConductorQuotients K)
   dsimp only [ratio]
   rw [ex, ey]
   ring
+
+/-- Split an index at the primes of another modulus. -/
+def indexParts (m b : I) : I × I := open Classical in
+  if h : Squarefree b then
+    ((split_squarefree m h).choose, (split_squarefree m h).choose_spec.choose)
+  else (1, b)
+
+lemma indexParts_spec {m b : I} (h : Squarefree b) :
+    b = (indexParts m b).1 * (indexParts m b).2 ∧ (indexParts m b).1 ∣ m ∧
+      IsCoprime (indexParts m b).2 m := by
+  simpa only [indexParts, dite_eq_left h] using (split_squarefree m h).choose_spec.choose_spec
+
+omit [NumberField K] in
+lemma restrict_family {χ : I → Char} {c m : I} {f : I → I} (hc : c ∣ m)
+    (h : IsQuadraticHeckeFamily c χ f) : IsQuadraticHeckeFamily m χ f := by
+  obtain ⟨hp, G, hG, hfin, cl, sg, h1, hm, hs, hr⟩ := h
+  have sub (a : I) (ha : IsCoprime a m) := ha.of_isCoprime_of_dvd_right hc
+  exact ⟨fun a ha h => hp a ha (sub _ h), G, hG, hfin, cl, sg, h1,
+    fun a b ha hb h1 h2 => hm a b ha hb (sub _ h1) (sub _ h2), hs,
+    fun a b ha h1 hb h2 => hr a b ha (sub _ h1) hb (sub _ h2)⟩
+
+/-- With different moduli, compare b to the part t of b prime to the comparison
+modulus m. Within each part of the partition, b/t and the character quotient are fixed. -/
+theorem representativesAcrossModuli (tame : SquarefreeConductorQuotients K)
+    {c m : I} (hc : c ≠ 0) (hm : m ≠ 0) {χ β : I → Char} {f g : I → I}
+    (hχ : IsQuadraticHeckeFamily c χ f) (hβ : IsQuadraticHeckeFamily m β g) :
+    ∃ R : Finset I, (∀ d ∈ R, Good c d) ∧ ∀ b, Good c b → ∃ d ∈ R,
+      (indexParts m b).1 = (indexParts m d).1 ∧
+      values (χ d) * values (β (indexParts m d).2) = values (χ b) * values (β (indexParts m b).2) := by
+  classical
+  let key (b : I) := ((indexParts m b).1, values (χ b) * values (β (indexParts m b).2))
+  suffices hk : (key '' {b | Good c b}).Finite by
+    obtain ⟨R, hR, hrep⟩ := representatives _ key hk
+    refine ⟨R, hR, fun b hb => ?_⟩
+    obtain ⟨d, hd, he⟩ := hrep b hb
+    exact ⟨d, hd, (congrArg (Prod.fst (α := I) (β := PrimeGerm K)) he).symm,
+      congrArg (Prod.snd (α := I) (β := PrimeGerm K)) he⟩
+  obtain ⟨A, _, hA⟩ := finiteQuotientRepresentatives tame (mul_ne_zero hc hm)
+    (restrict_family (dvd_mul_right c m) hχ) (restrict_family (dvd_mul_left m c) hβ)
+  obtain ⟨G, _, _, cl, sign, _, _, hs, hr⟩ := hχ.2
+  let candidate (z : (divisors m) × A × G × G × G) :=
+    (z.1.val, values (χ z.1.val) * (values (χ z.2.1.val) * values (β z.2.1.val)) *
+      signGerm cl sign z.2.2.1 z.2.2.2.1 z.2.2.2.2)
+  apply (Set.finite_range candidate).subset
+  rintro _ ⟨b, hb, rfl⟩
+  let s := (indexParts m b).1
+  let t := (indexParts m b).2
+  obtain ⟨hbt, hd, htm⟩ := indexParts_spec (m := m) hb.1
+  have he : b = s*t := hbt
+  have hp : Good c (s*t) := he ▸ hb
+  have hsg : Good c s := ⟨hp.1.of_mul_left, hp.2.of_mul_left_left⟩
+  have htg : Good c t := ⟨hp.1.of_mul_right, hp.2.of_mul_left_right⟩
+  obtain ⟨d, hdA, hratio⟩ := hA t ⟨htg.1, htg.2.mul_right htm⟩
+  have hx := composite (χ := χ) hc hsg htg hp cl sign hs
+    (fun a b ha hb hab => (hr a b ha.1 ha.2 hb.1 hb.2 hab).1)
+  refine ⟨⟨⟨s, mem_divisors hm hd⟩, ⟨d, hdA⟩, cl b, cl s, cl t⟩, ?_⟩
+  refine Prod.ext ?_ ?_
+  · rfl
+  change values (χ s) * (values (χ d) * values (β d)) * signGerm cl sign (cl b) (cl s) (cl t) =
+    values (χ b) * values (β t)
+  rw [hratio]
+  calc _ = (values (χ s) * values (χ t) * signGerm cl sign (cl b) (cl s) (cl t)) * values (β t) := by ring
+       _ = _ := by congr 1; simpa only [← he] using hx.symm
 
 end Masullo.QRH.MeanSquare.Comparison

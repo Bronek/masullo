@@ -11,12 +11,12 @@ namespace Masullo.QRH.MeanSquare
 open Comparison
 local notation "E" => CyclotomicField 3 ℚ
 
-/-- Apply the Eisenstein sieve at (72) to any other Definition 1 family there. -/
+/-- The Eisenstein sieve at (72) supplies the comparison for every nonzero target modulus. -/
 theorem eisensteinFamilySieve (quad : DeloupTuraevTheorem1)
     (tame : SquarefreeConductorQuotients E) (eval : UnramifiedTwistEvaluation E)
     {χ : Ideal (𝓞 E) → Ideal (𝓞 E) →*₀ ℂ} {f : Ideal (𝓞 E) → Ideal (𝓞 E)}
-    (h : IsQuadraticHeckeFamily (span {72}) χ f) : FamilySieve (span {72}) χ :=
-  familySieve_of_comparison tame eval (span_singleton_eq_bot.not.mpr (by norm_num)) h
+    {c : Ideal (𝓞 E)} (hc : c ≠ 0) (h : IsQuadraticHeckeFamily c χ f) : FamilySieve c χ :=
+  familySieve_acrossModuli tame eval hc (span_singleton_eq_bot.not.mpr (by norm_num)) h
     (eisensteinQuadraticHeckeFamily quad)
     (eisensteinGoldmakherLouvel_of_deloupTuraev quad (eisensteinQuadraticHeckeFamily quad))
 
@@ -76,13 +76,13 @@ private theorem rationalComparisonSieve (HB : HeathBrownTheorem1) (kr : Primitiv
       rough_eq_self_of_coprime (by decide) (norm_squarefree.mp hs) hcp]
 
 /-- Heath-Brown's single Jacobi-symbol sieve implies the per-family bound over ℚ
-at modulus (4), including the rational deletion families. -/
+at every nonzero modulus, including the deletion families at (4). -/
 theorem rationalFamilySieve (HB : HeathBrownTheorem1) (kr : PrimitiveKroneckerCharacters)
     (tame : SquarefreeConductorQuotients ℚ) (eval : UnramifiedTwistEvaluation ℚ)
     {χ : RatIdeal → RatIdeal →*₀ ℂ} {f : RatIdeal → RatIdeal}
-    (h : IsQuadraticHeckeFamily (ideal 4) χ f) : FamilySieve (ideal 4) χ := by
+    {c : RatIdeal} (hc : c ≠ 0) (h : IsQuadraticHeckeFamily c χ f) : FamilySieve c χ := by
   obtain ⟨β, g, hf, hs⟩ := rationalComparisonSieve HB kr
-  exact familySieve_of_comparison tame eval (fun he => by simpa [he] using norm_ideal 4) h hf hs
+  exact familySieve_acrossModuli tame eval hc (fun he => by simpa [he] using norm_ideal 4) h hf hs
 
 end Rational
 end Masullo.QRH.MeanSquare
