@@ -219,6 +219,12 @@ The following propositions state the external inputs used in this part of the li
 | `QuadraticHeckeSummation` | The primitive nonprincipal quadratic Hecke summation with root number +1 and its bound uniform in the positive scale. Goldmakher and Louvel, *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2, §3, (3.1), p. 5, Lemma 3.2, p. 6. The uniform estimate is derived in (A2) of the supplied appendix. [Hecke summation](https://arxiv.org/pdf/1112.1642v2#page=6) |
 | `SquareWeightSummation` | The corrected summation and bounds (8), (A1), (A4)–(A6) for the fixed weights. The printed ingredients are Goldmakher and Louvel, §3, (3.6)–(3.7), p. 6, and R. Askey and R. Roy, “Gamma Function”, *NIST Handbook of Mathematical Functions*, §5.11(i), (5.11.3), (5.11.9), pp. 140–141. The mixed-signature residue and kernel bounds follow the contour shifts in the supplied appendix. [Zeta functional equation](https://arxiv.org/pdf/1112.1642v2#page=6) · [Stirling estimates](https://dlmf.nist.gov/5.11) |
 
+The derivation of `SquareWeightSummation` bypasses Goldmakher and Louvel's Lemma 3.1
+(p. 6). Its residue term contains $\delta_{d=2}$, where $d=[k:\mathbb Q]$, and
+therefore vanishes for mixed signatures. For the dual square weight, the residue
+at $s=0$ in Lean is $-2^{r_1+r_2-1}(\operatorname{Res}_{s=1}\zeta_k(s))\widetilde W(1)$,
+also for mixed signatures. [Goldmakher and Louvel, Lemma 3.1 and (3.6)–(3.7)](https://arxiv.org/pdf/1112.1642v2#page=6)
+
 The analytic hypotheses give the summation identities and absolute convergence that the
 classical functional equations, polynomial strip growth and Stirling estimates supply.
 Mathlib provides the residue of the uncompleted Dedekind zeta function and its ideal-count
