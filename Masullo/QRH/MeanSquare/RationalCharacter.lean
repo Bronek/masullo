@@ -65,13 +65,16 @@ theorem odd_norm {a : RatIdeal} (ha : IsCoprime a (ideal 4)) : Odd (absNorm a) :
 def discriminant (t : ℕ) := if t % 4 = 1 then t else 4 * t
 
 /-- Montgomery and Vaughan, *Multiplicative Number Theory I. Classical Theory*,
-Theorem 9.13, pp. 296–297. For positive odd squarefree radicands this gives the
-primitive Kronecker character, including the principal character of conductor 1.
+§9.3, p. 296, gives the discriminant d = t or 4t for positive odd squarefree t.
+Theorem 9.13, p. 297, states that n ↦ (d/n) is primitive modulo |d| for each
+quadratic discriminant d. Rule (iv), p. 296, gives (d/−1) = sgn(d) = 1 here,
+so either generator of a rational ideal gives the same value. At t = 1 this is
+the principal character of conductor 1.
 P. Moree, *On primes in arithmetic progression having a prescribed primitive root. II*,
-MPIM 2008-111, §2, p. 3, defines (d/−1) as the sign of d, so these characters are
-even. Multiplicativity in the numerator gives the product clause, also at 2 when
-both discriminants are odd. When both radicands are 3 mod 4 the extra factor 16
-in the product of discriminants is a square on the admissible odd arguments. -/
+MPIM 2008-111, §2, p. 3, gives the rules at −1 and 2 and the multiplicative
+extension of the Kronecker symbol. These give the product clause at even arguments
+when both discriminants are odd. When both radicands are 3 mod 4 the extra factor
+16 in the product of discriminants is a square on the admissible odd arguments. -/
 def PrimitiveKroneckerCharacters : Prop :=
   ∃ χ : ℕ → RatIdeal →*₀ ℂ, ∀ t, Odd t → Squarefree t →
     IsPrimitiveRayCharacter (ideal (discriminant t)) (χ t) ∧

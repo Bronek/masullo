@@ -166,17 +166,20 @@ counting estimates. [Goldmakher and Louvel](https://doi.org/10.1017/S03050041120
 The rational constructions assume `PrimitiveKroneckerCharacters` in
 `Masullo/QRH/MeanSquare/RationalCharacter.lean`. It packages the primitive even Kronecker
 character for each positive odd squarefree radicand, its value on odd arguments, and the product
-law away from the conductors. The source for primitivity and the discriminant is H. L. Montgomery
-and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*, §9.3, Theorem 9.13,
-pp. 296–297. For evenness at positive discriminants and multiplicativity in the numerator,
-including at even arguments, see P. Moree, *On primes in arithmetic progression having a
-prescribed primitive root. II*, MPIM 2008-111, §2, p. 3.
-[Definition of the Kronecker symbol](https://archive.mpim-bonn.mpg.de/id/eprint/3996/1/preprint_2008_111.pdf#page=3)
+law away from the conductors. H. L. Montgomery and R. C. Vaughan, *Multiplicative Number
+Theory I. Classical Theory*, §9.3, p. 296, defines the quadratic discriminants. For a
+positive odd squarefree radicand t, the discriminant d is t if t ≡ 1 mod 4 and 4t otherwise.
+Theorem 9.13, p. 297, gives primitivity of n ↦ (d/n) modulo the absolute value of d.
+Rule (iv), p. 296, gives (d/−1) = sgn(d), so positive d gives an even character on
+generators of rational ideals. P. Moree, *On primes in arithmetic progression having a
+prescribed primitive root. II*, MPIM 2008-111, §2, p. 3, gives the rules at −1 and 2
+and the multiplicative extension used for products at even arguments.
+[Montgomery and Vaughan, §9.3, pp. 296–297](https://ndl.ethernet.edu.et/bitstream/123456789/23715/1/Hugh%20L.%20Montgomery.pdf#page=315) ·
+[Moree, §2, p. 3](https://archive.mpim-bonn.mpg.de/id/eprint/3996/1/preprint_2008_111.pdf#page=3)
 
 The rational comparison sieve is a separate analytic hypothesis,
 `Rational.HeathBrownTheorem1`, from D. R. Heath-Brown, *A mean value estimate for real character
 sums*, Acta Arith. 72 (1995), Theorem 1, p. 237. It also suffices directly for each fixed deletion.
-[Montgomery and Vaughan, Chapter 9](https://www.cambridge.org/core/books/abs/multiplicative-number-theory-i/primitive-characters-and-gauss-sums/267951F517AD4E1411297F5AC998CD4F) ·
 [Heath-Brown, Theorem 1](https://matwbn.icm.edu.pl/ksiazki/aa/aa72/aa7234.pdf#page=3)
 
 Codex proved a transfer with a family-dependent constant. Its finite partition groups columns
