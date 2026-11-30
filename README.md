@@ -160,11 +160,51 @@ The result is conditional on these inputs, and none of them is proved here. The 
 sieve of Goldmakher and Louvel (2013), Theorem 1.1, is proved here for the Eisenstein family with
 `c = (72)`, from `quadraticGauss` alone (`eisensteinGoldmakherLouvel_of_deloupTuraev` in
 `Masullo/QRH/MeanSquare/SieveFinal.lean`). The proof follows theirs with Lemma 7.2 corrected, and
-its constant depends on the family. The uniform constant printed in their Theorem 1.1 fails for
-general families of their Definition 1: over `ℚ` with modulus `(4)` there are such families whose
-sieve matrices have rank one up to any given cutoff.
+its constant depends on the family.
 Sources and contributions are in
 [CREDITS.md](CREDITS.md#mean-square-above-512).
+
+## Quadratic Hecke families and sieve constants
+
+Over ℚ with modulus (4), every positive integer cutoff X admits a Goldmakher–Louvel Definition 1
+family whose entire sieve matrix through X consists of ones. The constant vector forces
+C ≥ X^(1−2ε)/648 in their Theorem 1.1. Thus for 0 < ε < 1/2 every proposed common constant
+fails at all sufficiently large cutoffs, with the family allowed to vary with the cutoff.
+The construction deletes small primes from each radicand. It preserves coprime index
+multiplication on odd rows, and the conductor divides four times the index.
+For each *fixed* deletion, `deletionSieve` proves the bound directly from Heath-Brown's Theorem 1
+by grouping the columns by their deleted divisor.
+[Rank-one block and quantifiers](Masullo/QRH/MeanSquare/RationalRankOne.lean) ·
+[Fixed-deletion sieve](Masullo/QRH/MeanSquare/FamilySieveSpecializations.lean)
+
+The following variations also satisfy Definition 1 at (4). Here b denotes the positive generator
+of an admissible index and f its conductor norm. Each construction assumes the primitive
+Kronecker characters of positive fundamental discriminant, stated as `PrimitiveKroneckerCharacters`.
+Lean proves reciprocity for the constructed families, the equal-class product condition and the
+counts used in the lower bounds.
+
+| Additional condition | Consequence for the required constant |
+| --- | --- |
+| Distinct primitive columns and coprime index multiplication on odd rows | The entire block through X can still consist of ones, giving C ≥ X^(1−2ε)/648. [Prime exchange](Masullo/QRH/MeanSquare/RationalPrimeExchange.lean) |
+| b divides f for every admissible b | At M = N = 2X the prime columns in (X, 2X] coincide, forcing C(4X²)^ε ≥ X/(288 log X). [Lower conductor support](Masullo/QRH/MeanSquare/RationalLowerSupport.lean) |
+| b/2 ≤ f ≤ 8b for every admissible b | At M = N = Y = 4X² a set of prime-pair columns gives C(Y²)^ε ≥ X/(576 log X). [Comparable norms](Masullo/QRH/MeanSquare/RationalComparable.lean) |
+| Every odd prime column has the usual conductor and the usual values on odd rows | Composite columns can still coincide, forcing C(X²)^ε ≥ X/1296 at M = N = X. [Prime columns](Masullo/QRH/MeanSquare/RationalPrimeColumns.lean) |
+
+For a fixed family, `Comparison.familySieve_acrossModuli` transfers the full-cutoff estimate
+from one Definition 1 family to any other over the same number field. The two nonzero moduli may
+differ. The proof assumes that only finitely many character quotients occur at equal squarefree
+conductor and that twists satisfy the ideal evaluation rule away from their conductors.
+Its constant depends on finite sets of representatives for the two families. The sharper estimate
+linear in the number of distinct reciprocity sign functions remains unformalised.
+[Arithmetic hypotheses](Masullo/QRH/MeanSquare/FamilyComparison.lean) ·
+[Transfer theorem](Masullo/QRH/MeanSquare/FamilySieveTransfer.lean)
+
+Over ℚ(ω), `eisensteinFamilySieve` takes the existing (72) family as the comparison and uses
+Deloup–Turaev Theorem 1 together with the two ray-character facts. Over ℚ,
+`Rational.rationalFamilySieve` uses the Jacobi-symbol sieve of Heath-Brown, the primitive
+Kronecker characters and the same two facts. Both conclusions cover every nonzero target modulus
+and all real cutoffs M, N ≥ 1. [Field specialisations](Masullo/QRH/MeanSquare/FamilySieveSpecializations.lean) ·
+[Printed hypotheses](CREDITS.md#quadratic-hecke-families)
 
 ## What is missing
 

@@ -152,3 +152,37 @@ Gao–Zhao's coordinates.
 OpenAI Codex proved the reflection step and the Goldmakher–Louvel specialisation; Claude Opus
 subagents proved the first Poisson pass, the majorant and the transfer estimate. Each was
 reviewed by the other model, and Claude Fable audited the assembled chain.
+
+## Quadratic Hecke families
+
+Goldmakher and Louvel, *A quadratic large sieve inequality over number fields*, Definition 1 and
+Remark 1, p. 194, specify the family axioms. The conductor in condition (3) belongs to the
+primitive character inducing the product. The Lean counterexamples follow §2 of the supplied
+draft and §§4–5 of the accompanying note on the axioms. OpenAI Codex wrote the formalisation
+under human direction. The prime exchange uses Mathlib's supply of primes congruent to one.
+The estimates for the repeated columns use an elementary squarefree count and Mathlib's prime
+counting estimates. [Goldmakher and Louvel](https://doi.org/10.1017/S0305004112000370)
+
+The rational constructions assume `PrimitiveKroneckerCharacters` in
+`Masullo/QRH/MeanSquare/RationalCharacter.lean`. It packages the primitive even Kronecker
+character for each positive odd squarefree radicand, its value on odd arguments, and the product
+law away from the conductors. The source for primitivity and the discriminant is H. L. Montgomery
+and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*, §9.3, Theorem 9.13,
+pp. 296–297. The rational comparison sieve is a separate analytic hypothesis,
+`Rational.HeathBrownTheorem1`, from D. R. Heath-Brown, *A mean value estimate for real character
+sums*, Acta Arith. 72 (1995), Theorem 1, p. 237. It also suffices directly for each fixed deletion.
+[Montgomery and Vaughan, Chapter 9](https://www.cambridge.org/core/books/abs/multiplicative-number-theory-i/primitive-characters-and-gauss-sums/267951F517AD4E1411297F5AC998CD4F) ·
+[Heath-Brown, Theorem 1](https://matwbn.icm.edu.pl/ksiazki/aa/aa72/aa7234.pdf#page=3)
+
+Codex proved the fixed-family implication of §3 of the supplied general report by partitioning
+the columns according to quotients of character values at almost all primes.
+`Comparison.SquarefreeConductorQuotients` assumes the consequence of the ray class exact sequence
+in J. S. Milne, *Class Field Theory*, v4.03, Chapter V, Theorem 1.7, pp. 150–151. Two quadratic
+characters of the same exact squarefree conductor have the same restriction to each residue-field
+unit group, so their product factors through the finite ideal class group.
+`Comparison.UnramifiedTwistEvaluation` assumes the ideal evaluation rule obtained from the
+idèle description in Chapter V, Propositions 4.6–4.7, pp. 173–174, and the conductor on p. 158.
+Lean proves the finite partition, the treatment of rows at the representatives' conductors,
+and the transfer of the sieve inequality. Its bound allows the constant to depend on those
+representatives. [Milne, ray classes](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=159) ·
+[Milne, idèles](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=182)
