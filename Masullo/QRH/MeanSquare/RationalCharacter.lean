@@ -66,9 +66,12 @@ def discriminant (t : ℕ) := if t % 4 = 1 then t else 4 * t
 
 /-- Montgomery and Vaughan, *Multiplicative Number Theory I. Classical Theory*,
 Theorem 9.13, pp. 296–297. For positive odd squarefree radicands this gives the
-primitive even Kronecker character, including the principal character of conductor 1.
-The last clause is the multiplicative law for the Kronecker symbol away from the
-two conductors (Goldmakher–Louvel, Definition 1, Remark 1, p. 194). -/
+primitive Kronecker character, including the principal character of conductor 1.
+P. Moree, *On primes in arithmetic progression having a prescribed primitive root. II*,
+MPIM 2008-111, §2, p. 3, defines (d/−1) as the sign of d, so these characters are
+even. Multiplicativity in the numerator gives the product clause, also at 2 when
+both discriminants are odd. When both radicands are 3 mod 4 the extra factor 16
+in the product of discriminants is a square on the admissible odd arguments. -/
 def PrimitiveKroneckerCharacters : Prop :=
   ∃ χ : ℕ → RatIdeal →*₀ ℂ, ∀ t, Odd t → Squarefree t →
     IsPrimitiveRayCharacter (ideal (discriminant t)) (χ t) ∧

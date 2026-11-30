@@ -168,7 +168,12 @@ The rational constructions assume `PrimitiveKroneckerCharacters` in
 character for each positive odd squarefree radicand, its value on odd arguments, and the product
 law away from the conductors. The source for primitivity and the discriminant is H. L. Montgomery
 and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*, §9.3, Theorem 9.13,
-pp. 296–297. The rational comparison sieve is a separate analytic hypothesis,
+pp. 296–297. For evenness at positive discriminants and multiplicativity in the numerator,
+including at even arguments, see P. Moree, *On primes in arithmetic progression having a
+prescribed primitive root. II*, MPIM 2008-111, §2, p. 3.
+[Definition of the Kronecker symbol](https://archive.mpim-bonn.mpg.de/id/eprint/3996/1/preprint_2008_111.pdf#page=3)
+
+The rational comparison sieve is a separate analytic hypothesis,
 `Rational.HeathBrownTheorem1`, from D. R. Heath-Brown, *A mean value estimate for real character
 sums*, Acta Arith. 72 (1995), Theorem 1, p. 237. It also suffices directly for each fixed deletion.
 [Montgomery and Vaughan, Chapter 9](https://www.cambridge.org/core/books/abs/multiplicative-number-theory-i/primitive-characters-and-gauss-sums/267951F517AD4E1411297F5AC998CD4F) ·
