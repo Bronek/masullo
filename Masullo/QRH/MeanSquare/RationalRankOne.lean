@@ -7,12 +7,13 @@ open NumberField Ideal
 
 namespace Masullo.QRH.MeanSquare.Rational
 
-private theorem mem_sieve {a : RatIdeal} {X : ℕ} (h : a ∈ sieveIdeals (ideal 4) X) :
+theorem mem_rational_sieve {a : RatIdeal} {X : ℕ} (h : a ∈ sieveIdeals (ideal 4) X) :
     absNorm a ≤ X ∧ Squarefree a ∧ IsCoprime a (ideal 4) := by
   simpa only [sieveIdeals, Finset.mem_filter, Set.Finite.mem_toFinset, Set.mem_ofPred_eq,
     Nat.floor_natCast] using h
 
-private theorem constant_lower_bound {X : ℕ} (hX : 0 < X) {H : RatIdeal → RatIdeal → ℂ}
+/-- The all-ones test at a rational cutoff. -/
+theorem sieveConstant_of_ones {X : ℕ} (hX : 0 < X) {H : RatIdeal → RatIdeal → ℂ}
     (hH : ∀ a ∈ sieveIdeals (ideal 4) X, ∀ b ∈ sieveIdeals (ideal 4) X, H a b = 1)
     {C ε : ℝ} (h : SieveBound (sieveIdeals (ideal 4) X) (sieveIdeals (ideal 4) X) H
       (C * ((X : ℝ) * X)^ε * (X + (X : ℝ)))) :
@@ -54,13 +55,13 @@ theorem rationalRankOne (kr : PrimitiveKroneckerCharacters) (X : ℕ) (hX : 0 < 
   obtain ⟨χ, hf, he⟩ := deletionFamily kr D (dvd_mul_right ..)
   have block (a) (ha : a ∈ sieveIdeals (ideal 4) X) (b) (hb : b ∈ sieveIdeals (ideal 4) X) :
       χ b a = 1 := by
-    obtain ⟨hbX, hbs, hbc⟩ := mem_sieve hb
+    obtain ⟨hbX, hbs, hbc⟩ := mem_rational_sieve hb
     have hbn := (norm_squarefree.mp hbs).ne_zero
     have hdiv : absNorm b ∣ D := (Nat.dvd_factorial (Nat.pos_of_ne_zero hbn) hbX).trans
       (dvd_mul_left ..)
-    rw [he _ hbs hbc _ (odd_norm (mem_sieve ha).2.2), rough_eq_one_of_dvd hbn hdiv]
+    rw [he _ hbs hbc _ (odd_norm (mem_rational_sieve ha).2.2), rough_eq_one_of_dvd hbn hdiv]
     simp
   exact ⟨χ, _, hf, fun b => by simpa using deletionConductor_dvd D (absNorm b), block,
-    fun _ _ => constant_lower_bound hX block⟩
+    fun _ _ => sieveConstant_of_ones hX block⟩
 
 end Masullo.QRH.MeanSquare.Rational

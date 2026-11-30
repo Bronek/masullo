@@ -35,14 +35,14 @@ abbrev smooth (D : ℕ) := part (· ∣ D)
 /-- Remove all prime powers supported on the prime divisors of D. -/
 def rough (D : ℕ) := part (fun p => ¬ p ∣ D)
 
-private lemma split_parts (D : ℕ) {n : ℕ} (hn : n ≠ 0) : smooth D n * rough D n = n := by
+theorem split_parts (D : ℕ) {n : ℕ} (hn : n ≠ 0) : smooth D n * rough D n = n := by
   rw [rough, smooth, part, part, ← Finsupp.prod_add_index' (fun _ => pow_zero _)
     (fun _ _ _ => pow_add _ _ _), Finsupp.filter_add_filter_not, Nat.prod_factorization_pow_eq_self hn]
 
 private lemma part_ne {P : ℕ → Prop} [DecidablePred P] {n : ℕ} (hn : n ≠ 0) : part P n ≠ 0 :=
   fun h => hn (zero_dvd_iff.mp (h ▸ part_dvd P n))
 
-private lemma rough_coprime (D : ℕ) {n : ℕ} (hn : n ≠ 0) : (rough D n).Coprime D := by
+theorem rough_coprime (D : ℕ) {n : ℕ} (hn : n ≠ 0) : (rough D n).Coprime D := by
   apply Nat.coprime_of_dvd
   intro p hp hr hd
   have h := (hp.dvd_iff_one_le_factorization (part_ne hn)).mp hr
@@ -249,6 +249,9 @@ theorem deletionConductor_dvd (D n : ℕ) : discriminant (rough D n) ∣ 4*n := 
 /-- The deleted radicand is multiplicative even when the two nonzero indices share primes. -/
 theorem rough_mul (D : ℕ) {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) :
     rough D (m*n) = rough D m * rough D n := part_mul _ hm hn
+
+theorem rough_dvd (D n : ℕ) : rough D n ∣ n := part_dvd _ _
+theorem smooth_dvd_index (D n : ℕ) : smooth D n ∣ n := part_dvd _ _
 
 /-- Reindex the prime factors of an odd squarefree P by a map on its divisors.
 The factor prime to 4P is retained. -/
