@@ -207,6 +207,11 @@ theorem deletionFamily (kr : PrimitiveKroneckerCharacters) (D : ℕ) [NeZero D] 
     rw [hra, hrb]
     exact (hκ _ hoa hsa).2.2.2 _ hob hsb hcop hm _ hd hda hdb
 
+theorem rough_eq_self_of_coprime {D n : ℕ} (hD : D ≠ 0) (hn : Squarefree n)
+    (hc : n.Coprime D) : rough D n = n := by
+  have hs := Nat.eq_one_of_dvd_coprimes hc (part_dvd (· ∣ D) n) (smooth_dvd hD hn)
+  simpa [hs] using split_parts D hn.ne_zero
+
 theorem rough_eq_one_of_dvd {D n : ℕ} (hn : n ≠ 0) (h : n ∣ D) : rough D n = 1 :=
   (rough_coprime D hn).eq_one_of_dvd ((part_dvd _ n).trans h)
 
