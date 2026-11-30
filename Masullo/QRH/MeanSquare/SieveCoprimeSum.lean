@@ -1,4 +1,5 @@
 import Masullo.QRH.MeanSquare.SieveErrors
+import Masullo.QRH.MeanSquare.General.IdealTail
 
 /-!
 # Coprime ideal sums with cutoffs
@@ -47,101 +48,8 @@ lemma exists_norm_le_div_pow (f : 𝓢(ℝ, ℂ)) (k : ℕ) :
 lemma exists_sum_inv_pow_le (n : ℕ) :
     ∃ K ≥ (0 : ℝ), ∀ T : ℝ, 1 ≤ T → ∀ S : Finset {v : Ideal 𝓔 // v ≠ ⊥},
       (∀ v ∈ S, T ≤ (absNorm v.1 : ℝ)) →
-      ∑ v ∈ S, 1 / (absNorm v.1 : ℝ) ^ (n + 2) ≤ K / T ^ (n + 1) := by
-  classical
-  obtain ⟨K, hK⟩ := exists_card_idealsLe_le
-  have hK0 : 0 ≤ K := by
-    have := hK 1 le_rfl
-    have := (Nat.cast_nonneg (idealsLe 1 : Finset (Ideal 𝓔)).card : (0 : ℝ) ≤ _)
-    linarith
-  refine ⟨2 ^ (n + 3) * K, by positivity, fun T hT S hS => ?_⟩
-  have hT0 : 0 < T := by linarith
-  obtain ⟨M, hM⟩ := pow_unbounded_of_one_lt
-    (∑ v ∈ S, (absNorm v.1 : ℝ) / T) (by norm_num : (1 : ℝ) < 2)
-  set ρ : ℝ := (1 / 2) ^ (n + 2) with hρ
-  set ind : ℕ → {v : Ideal 𝓔 // v ≠ ⊥} → ℝ :=
-    fun m v => if (absNorm v.1 : ℝ) ≤ 2 ^ m * T then 1 else 0 with hind
-  have hpt : ∀ v ∈ S, 1 / (absNorm v.1 : ℝ) ^ (n + 2) ≤
-      2 ^ (n + 2) / T ^ (n + 2) * ∑ m ∈ Finset.range (M + 1), ρ ^ m * ind m v := by
-    intro v hv
-    set x : ℝ := ((absNorm v.1 : ℕ) : ℝ) with hx
-    have hxT : T ≤ x := hS v hv
-    have hx0 : 0 < x := by linarith
-    have hxM : x ≤ 2 ^ M * T := by
-      have : x / T ≤ 2 ^ M :=
-        (Finset.single_le_sum (f := fun v : {v : Ideal 𝓔 // v ≠ ⊥} => (absNorm v.1 : ℝ) / T)
-          (fun _ _ => by positivity) hv).trans hM.le
-      rwa [div_le_iff₀ hT0] at this
-    have hex : ∃ m : ℕ, x ≤ 2 ^ m * T := ⟨M, hxM⟩
-    have hm0M : Nat.find hex ≤ M := Nat.find_min' hex hxM
-    have hsm := Nat.find_spec hex
-    have hterm : ρ ^ Nat.find hex ≤ ∑ m ∈ Finset.range (M + 1), ρ ^ m * ind m v := by
-      have := Finset.single_le_sum (f := fun m => ρ ^ m * ind m v)
-        (fun m _ => by simp only [hind]; split_ifs <;> positivity)
-        (Finset.mem_range.mpr (Nat.lt_succ_of_le hm0M))
-      have e : ind (Nat.find hex) v = 1 := by
-        simp only [hind]; split_ifs with h
-        · rfl
-        · exact absurd hsm h
-      rwa [e, mul_one] at this
-    have hc : 0 ≤ 2 ^ (n + 2) / T ^ (n + 2) := by positivity
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left hterm hc)
-    by_cases h : Nat.find hex = 0
-    · rw [h, pow_zero, mul_one]
-      calc 1 / x ^ (n + 2) ≤ 1 / T ^ (n + 2) :=
-            one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ hT0.le hxT _)
-        _ ≤ 2 ^ (n + 2) / T ^ (n + 2) := by
-            gcongr; exact one_le_pow₀ (by norm_num)
-    · obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero h
-      have hlt : 2 ^ j * T < x := not_le.mp (Nat.find_min hex (by omega))
-      calc 1 / x ^ (n + 2) ≤ 1 / (2 ^ j * T) ^ (n + 2) :=
-            one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ (by positivity) hlt.le _)
-        _ = 2 ^ (n + 2) / T ^ (n + 2) * ρ ^ (j + 1) := by
-            have hq : (2 ^ j * T) ^ (n + 2) = (2 ^ (n + 2)) ^ j * T ^ (n + 2) := by
-              rw [mul_pow, ← pow_mul, ← pow_mul, mul_comm j]
-            have hq0 : (0 : ℝ) < 2 ^ (n + 2) := by positivity
-            have hT1 : (0 : ℝ) < T ^ (n + 2) := by positivity
-            rw [hq, hρ, one_div_pow]
-            generalize (2 : ℝ) ^ (n + 2) = q at hq0 ⊢
-            generalize T ^ (n + 2) = t at hT1 ⊢
-            field_simp
-            rw [one_div_pow]
-            field_simp
-            ring
-        _ = 2 ^ (n + 2) / T ^ (n + 2) * ρ ^ Nat.find hex := by rw [hj]
-  have hcount : ∀ m : ℕ, ∑ v ∈ S, ind m v ≤ K * (2 ^ m * T) := fun m => by
-    simp only [hind]
-    rw [Finset.sum_boole]
-    have h1 : 1 ≤ 2 ^ m * T := by
-      nlinarith [one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2) (n := m)]
-    refine le_trans ?_ (hK _ h1)
-    exact_mod_cast Finset.card_le_card_of_injOn (fun v : {v : Ideal 𝓔 // v ≠ ⊥} => v.1)
-      (fun v hv => (mem_idealsLe (by positivity)).mpr (Finset.mem_filter.mp hv).2)
-      Subtype.val_injective.injOn
-  have hgeom : ∀ m : ℕ, ρ ^ m * (K * (2 ^ m * T)) ≤ K * T * (1 / 2) ^ m := fun m => by
-    have h2 : 2 * ρ ≤ 1 / 2 := by
-      have : ρ ≤ (1 / 2) ^ 2 := pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
-      simp only [hρ]
-      nlinarith [this]
-    calc ρ ^ m * (K * (2 ^ m * T)) = K * T * (2 * ρ) ^ m := by rw [mul_pow]; ring
-      _ ≤ K * T * (1 / 2) ^ m := by
-          gcongr
-  calc ∑ v ∈ S, 1 / (absNorm v.1 : ℝ) ^ (n + 2)
-      ≤ ∑ v ∈ S, 2 ^ (n + 2) / T ^ (n + 2) * ∑ m ∈ Finset.range (M + 1), ρ ^ m * ind m v :=
-        Finset.sum_le_sum hpt
-    _ = 2 ^ (n + 2) / T ^ (n + 2) * ∑ m ∈ Finset.range (M + 1), ρ ^ m * ∑ v ∈ S, ind m v := by
-        rw [← Finset.mul_sum, Finset.sum_comm]
-        simp_rw [Finset.mul_sum]
-    _ ≤ 2 ^ (n + 2) / T ^ (n + 2) * ∑ m ∈ Finset.range (M + 1), ρ ^ m * (K * (2 ^ m * T)) := by
-        gcongr with m
-        exact hcount m
-    _ ≤ 2 ^ (n + 2) / T ^ (n + 2) * ∑ m ∈ Finset.range (M + 1), K * T * (1 / 2) ^ m := by
-        exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun m _ => hgeom m) (by positivity)
-    _ = 2 ^ (n + 2) / T ^ (n + 2) * (K * T * ∑ m ∈ Finset.range (M + 1), (1 / 2 : ℝ) ^ m) := by
-        rw [← Finset.mul_sum]
-    _ ≤ 2 ^ (n + 2) / T ^ (n + 2) * (K * T * 2) := by
-        gcongr; exact sum_geometric_two_le _
-    _ = 2 ^ (n + 3) * K / T ^ (n + 1) := by field_simp; ring
+      ∑ v ∈ S, 1 / (absNorm v.1 : ℝ) ^ (n + 2) ≤ K / T ^ (n + 1) :=
+  General.exists_sum_inv_pow_le (CyclotomicField 3 ℚ) n
 
 /-- Decay of the sum over a finite set of nonzero ideals. -/
 lemma exists_sum_norm_comp_le (f : 𝓢(ℝ, ℂ)) (n : ℕ) :
