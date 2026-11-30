@@ -52,7 +52,8 @@ theorem comparisonPrimeParameter_spec {c : 𝓘} (hc : c ≠ 0) :
   (exists_primeParameters hc).choose_spec.choose_spec
 
 /-- Inequality (1) for every Definition 1 family at a nonzero modulus of a number
-field. The exceptional set and its totally positive parameters are chosen above.
+field. The cited Kummer conductor, ray character and reciprocity results apply to
+any `S` and `x` satisfying the two conditions in `comparisonPrimeParameter_spec hc`.
 The constant can depend on the family. The two ray class hypotheses occur only
 in transferring the comparison estimate across moduli. -/
 theorem numberFieldFamilySieve {c : 𝓘} (hc : c ≠ 0)
