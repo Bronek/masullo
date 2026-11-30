@@ -79,6 +79,39 @@ lemma secondaryScale_lower {M E x S Ξ : ℝ} (hM : 0 < M) (hE : 0 < E) (hx : 0 
        _ ≤ (absNorm j : ℝ) * Q.P * √(E/(M*(x*absNorm a))) :=
          mul_le_mul (le_mul_of_one_le_left hP.le hNj) hs (by positivity) (by positivity)
 
+/-- Back on the original column shell the logarithmic argument is exactly
+`N(j) √(E N(bc)/(M N(a₁a))) / N(d)`, the argument of `J₁` in (11). -/
+theorem secondaryScale_on_shell {M E x : ℝ} (hM : 0 < M) (hE : 0 < E) (hx : 0 < x)
+    {a b c d j : 𝓘} (ha : a ≠ 0) (hd : d ≠ 0) (hj : j ≠ 0)
+    (hb : b ∈ shell s Q.P) (hc : c ∈ shell s Q.P) :
+    Real.exp (Real.log (Q.secondaryScale M E x a d j) +
+      (columnLog Q.P (absNorm b) + columnLog Q.P (absNorm c))) =
+      (absNorm j : ℝ)*√(E*absNorm (b*c)/(M*(x*absNorm a))) / absNorm d := by
+  have pos {n : 𝓘} (hn : n ≠ 0) : 0 < (absNorm n : ℝ) := by
+    exact_mod_cast Nat.pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr hn)
+  have hP := Q.posP
+  have ha₀ := pos ha
+  have hd₀ := pos hd
+  have hj₀ := pos hj
+  have hcol {u : 𝓘} (hu : u ∈ shell s Q.P) :
+      Real.exp (columnLog Q.P (absNorm u)) = √((absNorm u : ℝ)/Q.P) := by
+    have h1 : 1 ≤ (absNorm u : ℝ)/Q.P := (one_le_div hP).mpr ((mem_shell hP.le).mp hu).1.le
+    have h2 : 0 < (absNorm u : ℝ)/Q.P := zero_lt_one.trans_le h1
+    rw [columnLog, max_eq_right h1, Real.sqrt_eq_rpow, Real.rpow_def_of_pos h2]
+    congr 1
+    ring
+  have hCs : 0 < Q.secondaryScale M E x a d j := by unfold secondaryScale; positivity
+  rw [Real.exp_add, Real.exp_add, Real.exp_log hCs, hcol hb, hcol hc, secondaryScale, map_mul,
+    Nat.cast_mul, ← Real.sqrt_mul (by positivity : 0 ≤ (absNorm b : ℝ)/Q.P)]
+  have hroot : √(E/(M*(x*absNorm a))) * √((absNorm b : ℝ)/Q.P*(absNorm c/Q.P)) =
+      √(E*(absNorm b*absNorm c)/(M*(x*absNorm a))) / Q.P := by
+    rw [← Real.sqrt_mul (by positivity), ← Real.sqrt_sq hP.le]
+    rw [← Real.sqrt_div (by positivity)]
+    congr 1
+    rw [Real.sqrt_sq hP.le]
+    ring
+  linear_combination (norm := (field_simp [hP.ne']; ring)) ((absNorm j : ℝ)*Q.P/absNorm d) * hroot
+
 /-- E₃ for fixed `e,a₁`, with the complete finite secondary sum and its logarithmic
 loss. `J` is the general-signature secondary transform, evaluated on positive arguments. -/
 theorem dualSecondary_le (hH : MultiplicativeEntries s H) {M E x S Ξ : ℝ}
