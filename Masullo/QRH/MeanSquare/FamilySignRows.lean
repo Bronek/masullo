@@ -113,7 +113,7 @@ def FiniteQuadraticTwists (s : I) : Prop :=
     ∃ θ ∈ T, ∀ a, Good s a → x a = ((θ a : ℤ) : ℂ) * y a
 
 omit [NumberField K] in
-private lemma primitive_one : IsPrimitiveRayCharacter (1 : I) (1 : Char) := by
+lemma primitive_one : IsPrimitiveRayCharacter (1 : I) (1 : Char) := by
   refine ⟨⟨one_ne_zero, ?_, ?_⟩, ?_⟩
   · intro a
     simp only [ne_eq, MonoidWithZeroHom.one_apply_eq_zero_iff, isCoprime_one_right, and_true]
