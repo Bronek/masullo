@@ -58,6 +58,8 @@ In this application `B` gives the local Hilbert symbols, and `π v` is a uniform
 of the completion at each finite place `v`.
 For every `W` satisfying `IsSieveWeight W`, the archimedean appendix gives kernels
 `H` and `J` satisfying both summation hypotheses. This applies to the weight chosen here.
+It suffices that there exist `B`, `π`, `H` and `J` satisfying the hypotheses together,
+since the conclusion `Comparison.FamilySieve c χ` is independent of all four.
 The constant can depend on the family. The two ray class hypotheses occur only
 in transferring the comparison estimate across moduli. -/
 theorem numberFieldFamilySieve {c : 𝓘} (hc : c ≠ 0)
