@@ -304,7 +304,8 @@ modulo 16. The character sending 5 to i has value i at (2+i) and factors
 through the ray group at (16). The named hypothesis supplies these Artin
 data. Lean proves the order after twisting, cancellation in the quotient,
 the common primitive square, and the failure of the inequality in both power
-conventions. [Milne, *Algebraic Number Theory*, §8, pp. 142–143](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=145)
+conventions. [Milne, *Algebraic Number Theory*, (8.15), p. 142](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=144) ·
+[Example 8.18, p. 143](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=145)
 
 Three hypotheses describe an abelian group of idèle characters of trivial
 infinite type in terms of its primitive ideal characters. `RayRealisation`
