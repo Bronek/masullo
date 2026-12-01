@@ -2,7 +2,7 @@ import Masullo.QRH.MeanSquare.General.PropositionFiveTwo
 import Masullo.QRH.MeanSquare.General.PrimeParameters
 import Masullo.QRH.MeanSquare.FamilyTwistSieve
 
-/-! # The quadratic large sieve for Definition 1 families over a number field -/
+/-! # The quadratic large sieve for quadratic Hecke families over a number field -/
 
 noncomputable section
 open Classical NumberField Ideal Finset IsDedekindDomain HeightOneSpectrum
@@ -109,6 +109,29 @@ theorem numberFieldFamilySieve_recurrent {c : 𝓘} (hc : c ≠ 0)
       kummerIdealCharacter_eq_good _ B π _ ht hg.1.of_mul_right hg.2.of_mul_left_right (Or.inl ha)]
     exact goodIdealCharacter_index_mul _ B π hg.1.of_mul_left.ne_zero hg.1.of_mul_right.ne_zero _
 
+/-- The sieve under the two recurrent-prime conditions of
+[§1, (1)](../../../../docs/gl-sieve/report.md#eq-1). The constant is uniform in
+the colouring, its reciprocity signs and the primitive quadratic columns.
+`Comparison.NarrowFamily.signRowCount_eq` identifies the displayed count with
+the number of distinct rows on recurrent colours. -/
+theorem numberFieldFamilySieve_narrow {c : 𝓘} (hc : c ≠ 0)
+    {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
+    (fe : QuadraticHeckeSummation k exists_sieveWeight.choose H)
+    (summ : SquareWeightSummation k exists_sieveWeight.choose H J)
+    (ht : KummerTameConductor (comparisonBadPlaces hc) (comparisonPrimeParameter hc) B.local)
+    (ray : KummerRayRealisation (comparisonPrimeParameter hc) B π (comparisonBadPlaces hc))
+    (recip : KummerReciprocity (comparisonPrimeParameter hc) B π (comparisonBadPlaces hc))
+    (primes : ShortIntervalPrimes (badRadical (comparisonBadPlaces hc)))
+    (twists : Comparison.FiniteQuadraticTwists (c * badRadical (comparisonBadPlaces hc)))
+    (eval : Comparison.UnramifiedTwistEvaluation k) {ε : ℝ} (hε : 0 < ε) :
+    ∃ C ≥ (0 : ℝ), ∀ (χ : 𝓘 → 𝓘 →*₀ ℂ) (f : 𝓘 → 𝓘) {G : Type} [Finite G]
+      (cl : 𝓘 → G) (sign : G → G → ℂ), Comparison.NarrowFamily c χ f cl sign →
+      ∀ M N : ℝ, 1 ≤ M → 1 ≤ N →
+        SieveBound (sieveIdeals c M) (sieveIdeals c N) (fun a b => χ b a)
+          (C * Comparison.signRowCount c χ * (M*N)^ε * (M+N)) := by
+  obtain ⟨C, hC, bound⟩ := numberFieldFamilySieve_recurrent B π hc fe summ ht ray recip primes twists eval hε
+  exact ⟨C, hC, fun χ f _ _ _ _ h => bound χ f (h.recurrentComparison eval hc)⟩
+
 /-- One constant for all Definition 1 families over the given field and modulus,
 after multiplication by the number of distinct sign rows on recurrent colours,
 as in [§1, (L1)–(L2)](../../../../docs/gl-sieve/linear.md#eq-l1).
@@ -127,8 +150,10 @@ theorem numberFieldFamilySieve_linear {c : 𝓘} (hc : c ≠ 0)
     ∃ C ≥ (0 : ℝ), ∀ (χ : 𝓘 → 𝓘 →*₀ ℂ) (f : 𝓘 → 𝓘), IsQuadraticHeckeFamily c χ f →
       ∀ M N : ℝ, 1 ≤ M → 1 ≤ N →
         SieveBound (sieveIdeals c M) (sieveIdeals c N) (fun a b => χ b a)
-          (C * Comparison.signRowCount c χ * (M*N)^ε * (M+N)) :=
-  (numberFieldFamilySieve_recurrent B π hc fe summ ht ray recip primes twists eval hε).imp fun _ h =>
-    ⟨h.1, fun χ f family => h.2 χ f (Comparison.recurrentComparison_of_quadratic eval hc family)⟩
+          (C * Comparison.signRowCount c χ * (M*N)^ε * (M+N)) := by
+  obtain ⟨C, hC, bound⟩ := numberFieldFamilySieve_narrow B π hc fe summ ht ray recip primes twists eval hε
+  refine ⟨C, hC, fun χ f family => ?_⟩
+  obtain ⟨G, _, cl, sign, h⟩ := Comparison.narrowFamily_of_quadratic family
+  exact bound χ f cl sign h
 
 end Masullo.QRH.MeanSquare.General
