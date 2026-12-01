@@ -316,7 +316,10 @@ theorem rowCount_le_rayClassNumber [Finite H] :
 open General in
 /-- The BGL half-power estimate. Both zero-extension conventions have the same
 starred matrix. Its factor L is at most the order of the supplied ray class
-group. The arithmetic premises concern residue symbols and ray classes. -/
+group. In addition to the symbol and ray-class inputs, the estimate assumes
+`QuadraticHeckeSummation`, `SquareWeightSummation`, `KummerTameConductor`,
+`KummerRayRealisation`, `KummerReciprocity`, `ShortIntervalPrimes`,
+`Comparison.FiniteQuadraticTwists` and `Comparison.UnramifiedTwistEvaluation`. -/
 theorem residueSieve [Finite H] (rep : RayRepresentatives D) (art : KummerArtinRay D A)
     (tame : TameUnitFormula D A) (productLaw : HilbertProductFormula D A) (hh : h ≠ 0)
     (B : SquarePairings K) (π : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ)

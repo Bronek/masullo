@@ -324,10 +324,13 @@ by primitive induction.
 [Recurrent-prime sieve](Masullo/QRH/MeanSquare/HalfPowerSieve.lean)
 
 For the BGL power residue symbols over a totally imaginary field containing
-μₙ, `Residue.quadraticFamily` and `Residue.residueSieve` derive the family
-and sieve from the symbol and ray-class inputs. Lean proves that the primitive
-and pointwise half-powers agree on every starred row and that L is bounded
-by the ray class number.
+μₙ, `Residue.quadraticFamily` derives the quadratic family from the symbol
+and ray-class inputs. The bound in `Residue.residueSieve` also assumes the
+quadratic Hecke and square-weight summation formulas, the Kummer tame conductor
+formula, ray realisation and reciprocity for the comparison family, primes in
+short intervals, finiteness of the quadratic twists, and unramified twist
+evaluation. The primitive and pointwise half-powers agree on every starred
+row, and L is at most the ray class number.
 [Residue symbols](Masullo/QRH/MeanSquare/ResidueHalfPower.lean) ·
 [Inputs and sources](CREDITS.md#even-order-hecke-families)
 
