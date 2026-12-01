@@ -222,11 +222,13 @@ two ray-character hypotheses described above.
 | `QuadraticHeckeSummation` | The summation identity specialises Goldmakher and Louvel, *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2, §3, (3.1), p. 5, and Lemma 3.2, p. 6, to primitive nonprincipal quadratic characters of root number +1. The supplied unpublished archimedean appendix derives the √F bound uniform in the positive scale from (A2), where F is the conductor norm. [Hecke summation](https://arxiv.org/pdf/1112.1642v2#page=6) |
 | `SquareWeightSummation` | The unpublished archimedean appendix derives the full replacement for Goldmakher and Louvel's Lemma 3.1, including the square-weight identity (8), its residues and the bounds (A1), (A4)–(A6). It uses the zeta functional equation in Goldmakher and Louvel, §3, (3.6)–(3.7), p. 6, and Stirling's formula in R. Askey and R. Roy, “Gamma Function”, *NIST Handbook of Mathematical Functions*, §5.11(i), (5.11.3), (5.11.9), pp. 140–141. [Zeta functional equation](https://arxiv.org/pdf/1112.1642v2#page=6) · [Stirling estimates](https://dlmf.nist.gov/5.11) |
 
-The derivation of `SquareWeightSummation` bypasses Goldmakher and Louvel's Lemma 3.1
-(p. 6). Its residue term contains $\delta_{d=2}$, where $d=[k:\mathbb Q]$, and
-therefore vanishes for mixed signatures. For the dual square weight, the residue
-at $s=0$ in Lean is $-2^{r_1+r_2-1}(\operatorname{Res}_{s=1}\zeta_k(s))\widetilde W(1)$,
-also for mixed signatures. [Goldmakher and Louvel, Lemma 3.1 and (3.6)–(3.7)](https://arxiv.org/pdf/1112.1642v2#page=6)
+Goldmakher and Louvel's Lemma 3.1 (p. 6) assumes a smooth, compactly supported
+test function $h$. Its $\delta_{d=2}$ term occurs only in degree two. The dual square
+weight $H(x^2)$ has noncompact support. For this weight the contour shift in (A4)
+gives the residue $-2^{r_1+r_2-1}(\operatorname{Res}_{s=1}\zeta_k(s))\widetilde W(1)$
+at $s=0$. It is nonzero in every signature since the zeta residue and the sieve
+weight's Mellin moment $\widetilde W(1)$ are both positive.
+[Goldmakher and Louvel, Lemma 3.1 and (3.6)–(3.7)](https://arxiv.org/pdf/1112.1642v2#page=6)
 
 The analytic hypotheses give the summation identities and absolute convergence that the
 classical functional equations, polynomial strip growth and Stirling estimates supply.
