@@ -26,7 +26,9 @@ def zeroResidue (W : ℝ → ℂ) (dual : Bool) : ℂ :=
 /-- Equation (7) on nonzero ideals, for the fixed weight and its dual. L. Goldmakher
 and B. Louvel, *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2,
 §3, (3.1), p. 5, and Lemma 3.2, p. 6. We use its quadratic root-number-one form
-and the scale-uniform bound derived in the supplied archimedean appendix (A2). -/
+and the scale-uniform bound derived in the supplied archimedean appendix (A2).
+Every character χ here has trivial infinite type and hence the gamma factor of
+the Dedekind zeta function of k. For fixed k and W, the same dual kernel H serves every χ. -/
 def QuadraticHeckeSummation (W H : ℝ → ℂ) : Prop :=
   ∃ C ≥ (0 : ℝ), ∀ (f : 𝓘) (χ : 𝓘 →*₀ ℂ), IsPrimitiveRayCharacter f χ →
     (∀ a, χ a = 0 ∨ χ a ^ 2 = 1) → (∃ a, χ a ≠ 0 ∧ χ a ≠ 1) →
