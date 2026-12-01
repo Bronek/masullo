@@ -24,7 +24,7 @@ private lemma mem_box {c a : I} {M : ℝ} :
   simp only [sieveIdeals, mem_filter, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, Good]
 
 omit [NumberField K] in
-lemma norm_eval {χ : I → Char} {c b : I} {f : I → I}
+lemma norm_family_eval_le_one {χ : I → Char} {c b : I} {f : I → I}
     (h : IsQuadraticHeckeFamily c χ f) (hb : Good c b) (a : I) : ‖χ b a‖ ≤ 1 := by
   by_cases hz : χ b a = 0
   · simp [hz]
@@ -32,7 +32,9 @@ lemma norm_eval {χ : I → Char} {c b : I} {f : I → I}
   obtain ⟨ha, hc⟩ := (hp.1.2.1 a).mp hz
   rcases sq_eq_one_iff.mp (hs _ ha hc) with e | e <;> simp [e]
 
-lemma bound_on_block {c : I} {χ β : I → Char} {M : ℝ} {B : ℝ} (hB : 0 ≤ B)
+/-- For rows `a = s * t a` with fixed `s`, absorb the column values at `s`
+into the coefficients and the common phase at `t a` into each row. -/
+lemma SieveBound.of_common_row_factor {c : I} {χ β : I → Char} {M : ℝ} {B : ℝ} (hB : 0 ≤ B)
     {rows cols : Finset I} (t : I → I) (s : I) (phase : I → ℂ)
     (hst : ∀ a ∈ rows, a = s * t a) (ht : ∀ a ∈ rows, t a ∈ sieveIdeals c M)
     (he : ∀ a ∈ rows, ∀ b ∈ cols, χ b (t a) = β b (t a) * phase (t a))
@@ -140,7 +142,8 @@ theorem familySieve_acrossModuli (tame : SquarefreeConductorQuotients K)
       have hne : absNorm a ≠ 0 := absNorm_eq_zero_iff.not.mpr hsf.ne_zero
       exact ⟨hsplit, mem_box.mpr ⟨(Nat.le_of_dvd (Nat.pos_of_ne_zero hne) (map_dvd absNorm hdvd)).trans hn,
         hsf.squarefree_of_dvd hdvd, hcp.of_isCoprime_of_dvd_right (dvd_mul_right ..)⟩, hcp⟩
-    apply bound_on_block (β := fun b => β (red b)) hB t e phase (fun _ ha => (row ha).1) (fun _ ha => (row ha).2.1)
+    apply SieveBound.of_common_row_factor (β := fun b => β (red b)) hB t e phase
+      (fun _ ha => (row ha).1) (fun _ ha => (row ha).2.1)
     · intro a ha b hb
       obtain ⟨hb, hbd⟩ := mem_filter.mp hb
       have hgb := (mem_box.mp hb).2
@@ -162,10 +165,10 @@ theorem familySieve_acrossModuli (tame : SquarefreeConductorQuotients K)
     · intro a _
       dsimp only [phase]
       rw [norm_mul]
-      exact (mul_le_of_le_one_right (norm_nonneg _) (norm_eval hβ (hred (hR d hd)) _)).trans
-        (norm_eval hχ (hR d hd) _)
+      exact (mul_le_of_le_one_right (norm_nonneg _) (norm_family_eval_le_one hβ (hred (hR d hd)) _)).trans
+        (norm_family_eval_le_one hχ (hR d hd) _)
     · intro b hb
-      exact norm_eval hχ (mem_box.mp (mem_filter.mp hb).1).2 _
+      exact norm_family_eval_le_one hχ (mem_box.mp (mem_filter.mp hb).1).2 _
     · apply SieveBound.reindex_columns (hbound M N hM hN) red ((indexParts m d).1 * ·)
       · intro b hb
         obtain ⟨hn, hg⟩ := mem_box.mp (mem_filter.mp hb).1

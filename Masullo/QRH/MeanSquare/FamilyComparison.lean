@@ -66,7 +66,7 @@ lemma mem_divisors {P d : I} (hP : P ≠ 0) (hd : d ∣ P) : d ∈ divisors P :=
   exact Finset.mem_filter.mpr ⟨(Set.Finite.mem_toFinset _).mpr
     (Nat.le_of_dvd (Nat.pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr hP)) (map_dvd absNorm hd)), hd⟩
 
-lemma eventually_coprime {P : I} (hP : P ≠ 0) :
+lemma PrimeIndex.eventually_isCoprime {P : I} (hP : P ≠ 0) :
     ∀ᶠ p : PrimeIndex K in cofinite, IsCoprime p.val P := by
   classical
   apply Filter.mem_cofinite.mpr
@@ -93,19 +93,19 @@ lemma values_sq {χ : I → Char} {c : I} {f : I → I} (h : IsQuadraticHeckeFam
     {a : I} (ha : Good c a) : values (χ a)^2 = 1 := by
   obtain ⟨hp, hs⟩ := h.1 a ha.1 ha.2
   apply (Germ.coe_eq (f := fun p : PrimeIndex K => χ a p.val ^ 2) (g := fun _ => 1)).mpr
-  filter_upwards [eventually_coprime hp.1.1] with p hpc
+  filter_upwards [PrimeIndex.eventually_isCoprime hp.1.1] with p hpc
   exact hs _ p.property.ne_zero hpc
 
-lemma primitive_product {χ : I → Char} {c : I} {f : I → I}
+lemma values_primitive_product {χ : I → Char} {c : I} {f : I → I}
     (h : IsQuadraticHeckeFamily c χ f) {a b : I} (ha : Good c a) (hb : Good c b)
     {ψ : Char} (he : ∀ d, d ≠ 0 → IsCoprime d (a*b) → IsCoprime d (f a) →
       IsCoprime d (f b) → ψ d = χ a d * star (χ b d)) :
     values ψ = values (χ a) * values (χ b) := by
   apply (Germ.coe_eq (f := fun p : PrimeIndex K => ψ p.val)
     (g := fun p => χ a p.val * χ b p.val)).mpr
-  filter_upwards [eventually_coprime (mul_ne_zero ha.1.ne_zero hb.1.ne_zero),
-    eventually_coprime (h.1 _ ha.1 ha.2).1.1.1,
-    eventually_coprime (h.1 _ hb.1 hb.2).1.1.1] with p hp hpa hpb
+  filter_upwards [PrimeIndex.eventually_isCoprime (mul_ne_zero ha.1.ne_zero hb.1.ne_zero),
+    PrimeIndex.eventually_isCoprime (h.1 _ ha.1 ha.2).1.1.1,
+    PrimeIndex.eventually_isCoprime (h.1 _ hb.1 hb.2).1.1.1] with p hp hpa hpb
   rw [he _ p.property.ne_zero hp hpa hpb]
   rcases sq_eq_one_iff.mp ((h.1 _ hb.1 hb.2).2 _ p.property.ne_zero hpb) with e | e <;> simp [e]
 
@@ -122,7 +122,7 @@ private theorem composite {χ : I → Char} {c u v : I} (hc : c ≠ 0)
   apply (Germ.coe_eq (f := fun p : PrimeIndex K => χ (u*v) p.val)
     (g := fun p => χ u p.val * χ v p.val *
       (sign (cl (u*v)) (cl p.val) * sign (cl u) (cl p.val) * sign (cl v) (cl p.val)))).mpr
-  filter_upwards [eventually_coprime hc, eventually_coprime huv.1.ne_zero] with p hpc hp
+  filter_upwards [PrimeIndex.eventually_isCoprime hc, PrimeIndex.eventually_isCoprime huv.1.ne_zero] with p hpc hp
   have hpg : Good c p.val := ⟨p.property.irreducible.squarefree, hpc⟩
   rw [hr _ _ huv hpg hp.symm, hr _ _ hu hpg hp.of_mul_right_left.symm,
     hr _ _ hv hpg hp.of_mul_right_right.symm, map_mul]
@@ -169,8 +169,8 @@ theorem finiteQuotientRepresentatives (tame : SquarefreeConductorQuotients K)
     have htd := hcp.of_isCoprime_of_dvd_right (Finset.dvd_prod_of_mem id hd)
     obtain ⟨x, hx, hex⟩ := (hr t d ht.1 ht.2 hgd.1 hgd.2 htd).2 (congrArg Prod.fst he.symm)
     obtain ⟨y, hy, hey⟩ := (hr' t d ht.1 ht.2 hgd.1 hgd.2 htd).2 (congrArg Prod.snd he.symm)
-    have ex := primitive_product hχ ht hgd hex
-    have ey := primitive_product hβ ht hgd hey
+    have ex := values_primitive_product hχ ht hgd hex
+    have ey := values_primitive_product hβ ht hgd hey
     have sqx : values x ^ 2 = 1 := by rw [ex, mul_pow, values_sq hχ ht, values_sq hχ hgd, one_mul]
     have sqy : values y ^ 2 = 1 := by rw [ey, mul_pow, values_sq hβ ht, values_sq hβ hgd, one_mul]
     refine ⟨d, hd, _, hT _ _ _ (squarefree_mul_iff.mpr ⟨htd.isRelPrime, ht.1, hgd.1⟩)

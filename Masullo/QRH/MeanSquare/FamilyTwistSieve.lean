@@ -124,7 +124,7 @@ theorem bound_twist_block {c s : I} (hs : s ≠ 0) {χ β : I → Char} {f g : I
       exact ⟨eq,(mem_cutoff hM).mpr ⟨(norm_le_of_dvd (row ha').1.ne_zero ⟨_,eq.trans (mul_comm ..)⟩).trans
         ((mem_cutoff hM).mp ha').1,hg.1.of_mul_right,hg.2.of_mul_left_right⟩,(split' ha).2.2⟩
     let phase (j : I) := δ j * β e j
-    apply bound_on_block (c := s) (β := fun b => β (v b)) hB h (a₀*e) phase
+    apply SieveBound.of_common_row_factor (c := s) (β := fun b => β (v b)) hB h (a₀*e) phase
       (fun _ ha => (goodrow ha).1) (fun _ ha => (goodrow ha).2.1)
     · intro a ha b hb
       have hb' := (mem_filter.mp hb).1
@@ -142,9 +142,10 @@ theorem bound_twist_block {c s : I} (hs : s ≠ 0) {χ β : I → Char} {f g : I
       have hg := hu' ▸ ug (mem_filter.mp ha').1
       dsimp only [phase]
       rw [norm_mul]
-      exact (mul_le_of_le_one_right (norm_nonneg _) (norm_eval hβ ⟨hg.1.of_mul_left,hg.2.of_mul_left_left⟩ _)).trans
+      exact (mul_le_of_le_one_right (norm_nonneg _)
+        (norm_family_eval_le_one hβ ⟨hg.1.of_mul_left,hg.2.of_mul_left_left⟩ _)).trans
         (norm_le_of_germ_sq eval hδ sqδ _)
-    · exact fun b hb => norm_eval hχ (col (mem_filter.mp hb).1) _
+    · exact fun b hb => norm_family_eval_le_one hχ (col (mem_filter.mp hb).1) _
     · apply SieveBound.reindex_columns sieve v (fun j => b₀ * (e*j))
       · intro b hb
         have hb' := (mem_filter.mp hb).1

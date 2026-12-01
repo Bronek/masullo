@@ -27,7 +27,7 @@ private theorem eventually_prime_support (eval : UnramifiedTwistEvaluation K) {c
     ∀ᶠ q : PrimeIndex K in cofinite, ∀ p : PrimeIndex K, Good c p.val →
       (χ q.val p.val = 0 ↔ ¬ IsCoprime p.val q.val) := by
   obtain ⟨G, _, _, cl, sg, _, _, _, law⟩ := hχ.2
-  filter_upwards [eventually_recurrent (fun q : PrimeIndex K => cl q.val), eventually_coprime hc]
+  filter_upwards [eventually_recurrent (fun q : PrimeIndex K => cl q.val), PrimeIndex.eventually_isCoprime hc]
     with q hrec hq
   exact recurrent_prime_support eval hc hχ cl sg
     (fun a b ha hb => law a b ha.1 ha.2 hb.1 hb.2) q ⟨q.property.irreducible.squarefree,hq⟩ hrec
@@ -36,8 +36,8 @@ private theorem transpose_sq {c : I} (hc : c ≠ 0) {χ : I → Char} {f : I →
     (hχ : IsQuadraticHeckeFamily c χ f) {b : I} (hb : Good c b) :
     ∀ᶠ q : PrimeIndex K in cofinite, χ q.val b ^ 2 = 1 := by
   obtain ⟨G, _, _, cl, sg, _, _, hs, hr⟩ := hχ.2
-  filter_upwards [eventually_coprime hc, eventually_coprime hb.1.ne_zero,
-    eventually_coprime (hχ.1 _ hb.1 hb.2).1.1.1] with q hqc hqb hqf
+  filter_upwards [PrimeIndex.eventually_isCoprime hc, PrimeIndex.eventually_isCoprime hb.1.ne_zero,
+    PrimeIndex.eventually_isCoprime (hχ.1 _ hb.1 hb.2).1.1.1] with q hqc hqb hqf
   have e := (hχ.1 _ hb.1 hb.2).2 q.val q.property.ne_zero hqf
   rwa [(hr _ _ hb.1 hb.2 q.property.irreducible.squarefree hqc hqb.symm).1, mul_pow, hs, mul_one] at e
 
@@ -86,7 +86,7 @@ theorem card_twistKeys_linear {c s : I} (hc : c ≠ 0) (hs : s ≠ 0)
   have hθ : ∀ᶠ q : PrimeIndex K in cofinite, ∃ θ ∈ T, ∀ a, Good (c*s) a →
       χ q.val a = ((θ a : ℤ) : ℂ) * β q.val a := by
     filter_upwards [eventually_prime_support eval hc hχ, eventually_prime_support eval hs hβ,
-      eventually_coprime hc,eventually_coprime hs] with q h₁ h₂ hqc hqs
+      PrimeIndex.eventually_isCoprime hc,PrimeIndex.eventually_isCoprime hs] with q h₁ h₂ hqc hqs
     have sf := q.property.irreducible.squarefree
     exact hT _ _ _ _ (hχ.1 _ sf hqc).1 (hβ.1 _ sf hqs).1 (values_sq hχ ⟨sf,hqc⟩)
       (values_sq hβ ⟨sf,hqs⟩) fun p hp =>

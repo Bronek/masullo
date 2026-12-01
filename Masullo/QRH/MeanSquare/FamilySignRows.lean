@@ -27,8 +27,8 @@ theorem signRow_eq {χ : I → Char} {c : I} {f : I → I} (hc : c ≠ 0)
     {b : I} (hb : Good c b) :
     signRow χ b = Germ.ofFun (fun q : PrimeIndex K => sg (cl b) (cl q.val)) := by
   apply Germ.coe_eq.mpr
-  filter_upwards [eventually_coprime hc, eventually_coprime hb.1.ne_zero,
-    eventually_coprime (hχ.1 b hb.1 hb.2).1.1.1] with q hqc hqb hqf
+  filter_upwards [PrimeIndex.eventually_isCoprime hc, PrimeIndex.eventually_isCoprime hb.1.ne_zero,
+    PrimeIndex.eventually_isCoprime (hχ.1 b hb.1 hb.2).1.1.1] with q hqc hqb hqf
   have e := hr b q.val hb ⟨q.property.irreducible.squarefree,hqc⟩ hqb.symm
   have hsq := (hχ.1 b hb.1 hb.2).2 q.val q.property.ne_zero hqf
   change χ b q.val * χ q.val b = _
@@ -63,7 +63,7 @@ theorem mem_recurrentColours_iff {G : Type} {c : I} (hc : c ≠ 0) (cl : I → G
     i ∈ recurrentColours c cl ↔ ∃ᶠ q : PrimeIndex K in cofinite, cl q.val = i := by
   change Set.Infinite _ ↔ _
   rw [← frequently_cofinite_iff_infinite]
-  exact ⟨fun h => h.mono fun _ hq => hq.1, fun h => h.and_eventually (eventually_coprime hc)⟩
+  exact ⟨fun h => h.mono fun _ hq => hq.1, fun h => h.and_eventually (PrimeIndex.eventually_isCoprime hc)⟩
 
 /-- Count the distinct rows of any witnessing reciprocity law on the recurrent colours. -/
 theorem signRowCount_eq_recurrentRows {c : I} {χ : I → Char} {f : I → I} (hc : c ≠ 0)
@@ -170,7 +170,7 @@ theorem exists_primitive_product {x y : Char} {f g : I} (hx : IsRayCharacter f x
     exact ⟨hψ.1,t,fun hu => hne (by simpa [Ideal.isUnit_iff.mp hu] using ht.symm),ht⟩
   · rw [← he]
     apply Germ.coe_eq.mpr
-    filter_upwards [eventually_coprime hδ.1] with p hp using hag p.val p.property.ne_zero hp
+    filter_upwards [PrimeIndex.eventually_isCoprime hδ.1] with p hp using hag p.val p.property.ne_zero hp
 
 /-- A recurrent prime column has exactly its own ramification support away from
 the target modulus. Only products of two distinct primes of the same colour enter. -/
@@ -186,15 +186,17 @@ theorem recurrent_prime_support (eval : UnramifiedTwistEvaluation K) {c : I} (hc
     (hrec : ∃ᶠ l : PrimeIndex K in cofinite, cl l.val = cl q.val)
     (p : PrimeIndex K) (hp : Good c p.val) :
     χ q.val p.val = 0 ↔ ¬ IsCoprime p.val q.val := by
-  have hav := (eventually_coprime hc).and ((eventually_coprime q.property.ne_zero).and
-    ((eventually_coprime p.property.ne_zero).and (eventually_coprime (hχ.1 _ hp.1 hp.2).1.1.1)))
+  have hav := (PrimeIndex.eventually_isCoprime hc).and
+    ((PrimeIndex.eventually_isCoprime q.property.ne_zero).and
+    ((PrimeIndex.eventually_isCoprime p.property.ne_zero).and
+     (PrimeIndex.eventually_isCoprime (hχ.1 _ hp.1 hp.2).1.1.1)))
   obtain ⟨l, hcl, hlc, hlq, hlp, hlf⟩ := (hrec.and_eventually hav).exists
   have hl : Good c l.val := ⟨l.property.irreducible.squarefree,hlc⟩
   have hχp := ((hχ.1 _ hp.1 hp.2).1.1.2.1 l.val).mpr ⟨l.property.ne_zero,hlf⟩
   have hχl : χ l.val p.val ≠ 0 := fun h => hχp (by rw [(law _ _ hp hl hlp.symm).1,h,zero_mul])
   obtain ⟨ψ, hψ, he⟩ := (law _ _ hq hl hlq.symm).2 hcl.symm
   have ev := eval_product eval hψ (hχ.1 _ hq.1 hq.2).1 (hχ.1 _ hl.1 hl.2).1
-    (primitive_product hχ hq hl he) p.property.ne_zero (((hχ.1 _ hl.1 hl.2).1.1.2.1 _).mp hχl).2
+    (values_primitive_product hχ hq hl he) p.property.ne_zero (((hχ.1 _ hl.1 hl.2).1.1.2.1 _).mp hχl).2
   have hn := hψ.1.2.1 p.val
   rw [ev,mul_ne_zero_iff, IsCoprime.mul_right_iff] at hn
   have := hlp.symm
