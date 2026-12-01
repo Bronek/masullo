@@ -24,7 +24,7 @@ private lemma mem_box {c a : I} {M : ℝ} :
   simp only [sieveIdeals, mem_filter, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, Good]
 
 omit [NumberField K] in
-private lemma norm_eval {χ : I → Char} {c b : I} {f : I → I}
+lemma norm_eval {χ : I → Char} {c b : I} {f : I → I}
     (h : IsQuadraticHeckeFamily c χ f) (hb : Good c b) (a : I) : ‖χ b a‖ ≤ 1 := by
   by_cases hz : χ b a = 0
   · simp [hz]
@@ -32,7 +32,7 @@ private lemma norm_eval {χ : I → Char} {c b : I} {f : I → I}
   obtain ⟨ha, hc⟩ := (hp.1.2.1 a).mp hz
   rcases sq_eq_one_iff.mp (hs _ ha hc) with e | e <;> simp [e]
 
-private lemma bound_on_block {c : I} {χ β : I → Char} {M : ℝ} {B : ℝ} (hB : 0 ≤ B)
+lemma bound_on_block {c : I} {χ β : I → Char} {M : ℝ} {B : ℝ} (hB : 0 ≤ B)
     {rows cols : Finset I} (t : I → I) (s : I) (phase : I → ℂ)
     (hst : ∀ a ∈ rows, a = s * t a) (ht : ∀ a ∈ rows, t a ∈ sieveIdeals c M)
     (he : ∀ a ∈ rows, ∀ b ∈ cols, χ b (t a) = β b (t a) * phase (t a))
