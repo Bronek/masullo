@@ -66,7 +66,7 @@ lemma mem_divisors {P d : I} (hP : P ≠ 0) (hd : d ∣ P) : d ∈ divisors P :=
   exact Finset.mem_filter.mpr ⟨(Set.Finite.mem_toFinset _).mpr
     (Nat.le_of_dvd (Nat.pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr hP)) (map_dvd absNorm hd)), hd⟩
 
-private lemma eventually_coprime {P : I} (hP : P ≠ 0) :
+lemma eventually_coprime {P : I} (hP : P ≠ 0) :
     ∀ᶠ p : PrimeIndex K in cofinite, IsCoprime p.val P := by
   classical
   apply Filter.mem_cofinite.mpr
@@ -96,7 +96,7 @@ lemma values_sq {χ : I → Char} {c : I} {f : I → I} (h : IsQuadraticHeckeFam
   filter_upwards [eventually_coprime hp.1.1] with p hpc
   exact hs _ p.property.ne_zero hpc
 
-private lemma primitive_product {χ : I → Char} {c : I} {f : I → I}
+lemma primitive_product {χ : I → Char} {c : I} {f : I → I}
     (h : IsQuadraticHeckeFamily c χ f) {a b : I} (ha : Good c a) (hb : Good c b)
     {ψ : Char} (he : ∀ d, d ≠ 0 → IsCoprime d (a*b) → IsCoprime d (f a) →
       IsCoprime d (f b) → ψ d = χ a d * star (χ b d)) :

@@ -199,6 +199,19 @@ and the transfer of the sieve inequality. Its bound allows the constant to depen
 representatives. [Milne, ray classes](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=159) ·
 [Milne, idèles](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=182)
 
+For the linear transfer, `Comparison.FiniteQuadraticTwists` assumes a consequence
+of Milne's local unit calculation and ray class exact sequence. Fix a finite set
+containing all dyadic places. At an odd place the principal units are squares and
+the residue-field unit group is cyclic. Two quadratic characters with the same
+ramification support outside the fixed set therefore have unramified quotient there.
+At each place in the set the units congruent to 1 modulo the prime to the power
+$2v(2)+1$ are squares. The quotients factor through one finite ray class group,
+and their values on ideals prime to the set supply the finite list of sign functions.
+The formalisation uses all sign vectors on this list to bound the number of parts.
+[Milne, I §§1.7–1.9, pp. 22–23](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=31) ·
+[V, Theorem 1.7, pp. 150–151](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=159) ·
+[V, Propositions 4.6–4.7, pp. 173–174](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=182)
+
 ## Fixed-gcd estimates over number fields
 
 The sieve notes and numerical checks are original work covered by the repository’s
