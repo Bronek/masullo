@@ -14,6 +14,13 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "I" => Ideal (𝓞 K)
 local notation "Char" => I →*₀ ℂ
 
+/-- Failure at ε = 1/4 for every proposed constant, on equal real cutoffs. -/
+def FailsQuarterSieve (c : I) (H : I → I → ℂ) : Prop :=
+  ∀ C : ℝ, ∃ X : ℝ, 1 ≤ X ∧ ¬ SieveBound (sieveIdeals c X) (sieveIdeals c X) H
+    (C * (X*X)^(1/4 : ℝ) * (X+X))
+
+/-- At X = t⁸, each of the two disjoint prime intervals supplies at least
+t⁷/448 indices. Their product grows faster than the proposed O(t¹²) bound. -/
 private theorem many_primes {c : I} (count : ShortIntervalPrimes c) :
     ∀ᶠ t : ℝ in atTop, ∀ (y : ℝ), y ∈ Set.Icc (t^8/4) (t^8/2) → ∃ P : Finset I,
       (∀ p ∈ P, Prime p ∧ IsCoprime p c ∧ y < absNorm p ∧ (absNorm p : ℝ) ≤ 4/3*y) ∧
@@ -66,11 +73,9 @@ theorem no_sieve_of_common_prime_rows {c : I} (count : ShortIntervalPrimes c)
   have := (le_of_mul_le_mul_left hn' (by positivity : 0 < t^12))
   nlinarith
 
-/-- No finite colouring can give the principal columns their required primitive
-quotients. Two distinct primes in a single colour suffice. -/
-theorem principal_not_quadratic {c : I} (count : ShortIntervalPrimes c) :
-    ¬ IsQuadraticHeckeFamily c (fun _ => (1 : Char)) (fun _ => 1) := by
-  rintro ⟨_,G,_,_,cl,_,_,_,_,law⟩
+theorem exists_equal_prime_colours {c : I} (count : ShortIntervalPrimes c)
+    {G : Type} [Finite G] (cl : I → G) :
+    ∃ a b : I, Prime a ∧ Good c a ∧ Good c b ∧ IsCoprime a b ∧ cl a = cl b := by
   let := Fintype.ofFinite G
   obtain ⟨t,ht,ht₁,htg⟩ := ((many_primes count).and ((eventually_gt_atTop (2 : ℝ)).and
     (eventually_gt_atTop (448 * (Fintype.card G : ℝ))))).exists
@@ -85,8 +90,16 @@ theorem principal_not_quadratic {c : I} (count : ShortIntervalPrimes c) :
   have pb := (hP b hb).1
   have cp := coprime_of_relPrime (pa.irreducible.isRelPrime_iff_not_dvd.mpr
     (fun d => hab (associated_iff_eq.mp ((pa.dvd_prime_iff_associated pb).mp d))))
-  obtain ⟨δ,hδ,hval⟩ := (law a b pa.irreducible.squarefree (hP a ha).2.1
-    pb.irreducible.squarefree (hP b hb).2.1 cp).2 he
+  exact ⟨a,b,pa,⟨pa.irreducible.squarefree,(hP a ha).2.1⟩,
+    ⟨pb.irreducible.squarefree,(hP b hb).2.1⟩,cp,he⟩
+
+/-- No finite colouring can give the principal columns their required primitive
+quotients. Two distinct primes in a single colour suffice. -/
+theorem principal_not_quadratic {c : I} (count : ShortIntervalPrimes c) :
+    ¬ IsQuadraticHeckeFamily c (fun _ => (1 : Char)) (fun _ => 1) := by
+  rintro ⟨_,G,_,_,cl,_,_,_,_,law⟩
+  obtain ⟨a,b,pa,ha,hb,cp,he⟩ := exists_equal_prime_colours count cl
+  obtain ⟨δ,hδ,hval⟩ := (law a b ha.1 ha.2 hb.1 hb.2 cp).2 he
   have eq := hδ.2 1 (one_dvd _) 1 primitive_one.1 (fun d hd hdf => by
     rw [hval d hd hdf (isCoprime_one_right) (isCoprime_one_right)]
     simp [MonoidWithZeroHom.one_apply_of_ne_zero hd])
@@ -107,9 +120,8 @@ theorem gaussianCounterexample (S : Finset (HeightOneSpectrum (𝓞 Gaussian)))
     let f := kummerConductor x B.local
     IsOrderHeckeFamily 4 c χ f ∧ IsPrimitiveHalfPower 2 c χ f (fun _ => 1) (fun _ => 1) ∧
     ¬ IsQuadraticHeckeFamily c (fun _ => 1) (fun _ => 1) ∧
-    ∀ C : ℝ, ∀ H ∈ [fun a _ => (1 : Ideal (𝓞 Gaussian) →*₀ ℂ) a, fun a b => χ b a ^ 2],
-      ∃ X : ℝ, 1 ≤ X ∧ ¬ SieveBound (sieveIdeals c X) (sieveIdeals c X) H
-        (C * (X*X)^(1/4 : ℝ) * (X+X)) := by
+    FailsQuarterSieve c (fun a _ => (1 : Ideal (𝓞 Gaussian) →*₀ ℂ) a) ∧
+    FailsQuarterSieve c (fun a b => χ b a ^ 2) := by
   dsimp only
   let : IsCyclotomicExtension {4} ℚ Gaussian := CyclotomicField.isCyclotomicExtension 4 ℚ
   have law := kummerDefinitionOne x B π S ht recip ray
@@ -118,15 +130,13 @@ theorem gaussianCounterexample (S : Finset (HeightOneSpectrum (𝓞 Gaussian)))
   · intro b hb
     exact ⟨primitive_one, one_dvd _, fun a ha haf =>
       (MonoidWithZeroHom.one_apply_of_ne_zero ha).trans ((law.1 b hb.1 hb.2).2 a ha haf).symm⟩
-  · intro C H hH
-    apply no_sieve_of_common_prime_rows count (fun _ => 1) _ (by simp) C
-    intro a b pa pb hac hbc hab
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hH
-    rcases hH with rfl | rfl
-    · exact MonoidWithZeroHom.one_apply_of_ne_zero pa.ne_zero
-    · change (kummerIdealCharacter x B π b a)^2 = 1
+  · constructor
+    · exact no_sieve_of_common_prime_rows count (fun _ => 1)
+        (fun _ _ pa _ _ _ _ => MonoidWithZeroHom.one_apply_of_ne_zero pa.ne_zero) (by simp)
+    · apply no_sieve_of_common_prime_rows count (fun _ => 1) _ (by simp)
+      intro a b pa pb hac hbc hab
       rw [kummerIdealCharacter_eq_good x B π S ht pb.irreducible.squarefree hbc (Or.inl hac)]
       exact (goodIdealCharacter_prime x B π pa).2
-        (fun d => hab (associated_iff_eq.mp ((pa.dvd_prime_iff_associated pb).mp d)))
+        (fun d => hab ((prime_dvd_prime_iff_eq pa pb).mp d))
 
 end Masullo.QRH.MeanSquare.HalfPower
