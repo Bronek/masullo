@@ -76,6 +76,7 @@ import Masullo.QRH.MeanSquare.FamilySieveSpecializations
 import Masullo.QRH.MeanSquare.General.Sieve
 import Masullo.QRH.MeanSquare.HalfPowerCounterexample
 import Masullo.QRH.MeanSquare.HalfPowerSieve
+import Masullo.QRH.MeanSquare.ResidueHalfPower
 import Masullo.QRH.MeanSquare.FirstPoisson
 import Masullo.QRH.MeanSquare.Divisors
 import Masullo.QRH.MeanSquare.KernelSeparation

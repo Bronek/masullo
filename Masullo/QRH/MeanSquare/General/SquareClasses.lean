@@ -93,9 +93,9 @@ theorem finitePlaceResidueSurjective (v : HeightOneSpectrum (𝓞 K)) :
   apply max_lt _ hb'
   rwa [← map_sub, hi]
 
-/-- The actual local square-class group at every finite prime of a number field is finite. -/
-theorem finiteAdicSquareClasses (v : HeightOneSpectrum (𝓞 K)) :
-    Finite (Units.ModPow (v.adicCompletion K) 2) := by
+/-- The residue field of the completion at a finite place is finite. -/
+theorem finiteAdicResidueField (v : HeightOneSpectrum (𝓞 K)) :
+    Finite (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) := by
   let A := v.adicCompletionIntegers K
   let φ := (IsLocalRing.residue A).comp (algebraMap (𝓞 K) A)
   have hker : v.asIdeal ≤ RingHom.ker φ := by
@@ -111,8 +111,13 @@ theorem finiteAdicSquareClasses (v : HeightOneSpectrum (𝓞 K)) :
          _ < 1 := (v.intValuation_lt_one_iff_mem _).mpr ha
   have : Finite ((𝓞 K) ⧸ RingHom.ker φ) :=
     Ring.HasFiniteQuotients.finiteQuotient (fun he => v.ne_bot (le_bot_iff.mp (he ▸ hker)))
-  have hF : Finite (IsLocalRing.ResidueField A) := Finite.of_equiv _
+  exact Finite.of_equiv _
     (RingHom.quotientKerEquivOfSurjective (finitePlaceResidueSurjective v)).toEquiv
+
+/-- The actual local square-class group at every finite prime of a number field is finite. -/
+theorem finiteAdicSquareClasses (v : HeightOneSpectrum (𝓞 K)) :
+    Finite (Units.ModPow (v.adicCompletion K) 2) := by
+  have hF := finiteAdicResidueField (K := K) v
   let : NontriviallyNormedField (v.adicCompletion K) := Valued.toNontriviallyNormedField _ (WithZero (Multiplicative ℤ))
   let : ProperSpace (v.adicCompletion K) :=
     Valued.integer.properSpace_iff_completeSpace_and_isDiscreteValuationRing_integer_and_finite_residueField.mpr
