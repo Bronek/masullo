@@ -204,12 +204,13 @@ Deloup–Turaev Theorem 1 together with the two ray-character facts. Over ℚ,
 `Rational.rationalFamilySieve` uses the Jacobi-symbol sieve of Heath-Brown, the primitive
 Kronecker characters and the same two facts. Both conclusions cover every nonzero target modulus
 and all real cutoffs M, N ≥ 1. [Field specialisations](Masullo/QRH/MeanSquare/FamilySieveSpecializations.lean) ·
-[Printed hypotheses](CREDITS.md#quadratic-hecke-families)
+[Sources for the arithmetic hypotheses](CREDITS.md#quadratic-hecke-families)
 
 ## The quadratic large sieve over a number field
 
 For every number field k, nonzero modulus c and Definition 1 family χ,
-`General.numberFieldFamilySieve` proves (1) from the named inputs in CREDITS.
+`General.numberFieldFamilySieve` proves (1) under eight hypotheses. Each requires
+a deduction from the cited printed results. These deductions are unformalised.
 For every ε > 0 it gives a constant C depending on k, c, ε and the family such that,
 for all real M, N ≥ 1 and all complex coefficients z,
 
@@ -222,6 +223,10 @@ Both sums run over squarefree integral ideals prime to c. `General.kummerFamilyS
 gives the comparison estimate from the two summation formulas with their bounds,
 the tame conductor, ray realisation, Kummer reciprocity and the short-interval
 prime ideal count. The transfer to χ uses the two ray-character facts described above.
+The unpublished archimedean appendix derives the uniform √F bound in
+`QuadraticHeckeSummation`, where F is the conductor norm. It also derives the whole
+of `SquareWeightSummation`, which replaces Goldmakher and Louvel's Lemma 3.1 for
+the direct and dual square weights.
 [Headline theorems](Masullo/QRH/MeanSquare/General/Sieve.lean) ·
 [Sources and precise hypotheses](CREDITS.md#fixed-gcd-estimates-over-number-fields)
 
@@ -307,8 +312,8 @@ route, and that formalisation is about 490,000 lines.
 ## Status
 
 - All results are proved without `sorry` or added axioms; the two libraries depend on `propext`,
-  `Classical.choice` and `Quot.sound` only. The printed inputs above are hypotheses of the
-  theorems that use them, not axioms.
+  `Classical.choice` and `Quot.sound` only. The theorems take the external inputs above
+  as hypotheses.
 - The build uses a release candidate, Lean v4.37.0-rc1, sets `allowNonModules = true` in
   `lakefile.toml`, and disables `backward.isDefEq.respectTransparency` for three declarations
   (`Masullo/QRH/IdealMoebius.lean:214` and `:302`,

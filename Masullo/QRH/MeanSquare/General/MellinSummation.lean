@@ -37,8 +37,9 @@ def QuadraticHeckeSummation (W H : ℝ → ℂ) : Prop :=
       Summable A ∧ Summable B ∧ (∑' a, A a) = (U/√F : ℝ) * ∑' a, B a ∧
         ‖∑' a, A a‖ ≤ C*√F
 
-/-- The corrected square-weight formula (8) and (A6) of the supplied report,
-archimedean appendix (A3)–(A6). The printed inputs are Goldmakher and Louvel,
+/-- The square-weight formula (8) and bounds (A6) of the supplied report replace
+Goldmakher and Louvel's Lemma 3.1. The unpublished archimedean appendix derives
+this entire hypothesis in (A1), (A3)–(A6), using Goldmakher and Louvel,
 *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2, §3,
 (3.6)–(3.7), p. 6 (Dedekind zeta), and R. Askey and R. Roy, *Gamma Function*,
 NIST Handbook, §5.11(i), (5.11.3), (5.11.9), pp. 140–141 (Stirling). The residue at zero
