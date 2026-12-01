@@ -1,7 +1,7 @@
 import Masullo.QRH.MeanSquare.General.FiveErrors
 import Masullo.QRH.MeanSquare.SieveErrors
 
-/-! # The minimum of the two scale weights in (12) -/
+/-! # The minimum of the two scale weights in [(12)](../../../../docs/gl-sieve/report.md#eq-12 "Report, §4") -/
 
 noncomputable section
 open Classical NumberField Ideal Finset
@@ -41,7 +41,7 @@ private lemma scales_identity {M B P E : ℝ} (hM : 0 < M) (hB : 0 < B) (hP : 0 
   ring
 
 /-- On every dyadic divisor block meeting the indicated range, both bounds in
-the minimum of (12) hold. The loss is uniform in the outer divisor. -/
+the minimum of [(12)](../../../../docs/gl-sieve/report.md#eq-12 "Report, §4") hold. The loss is uniform in the outer divisor. -/
 theorem weight_bounds (i : FixedGcdError) {e : Ideal (𝓞 k)} (he : e ∈ idealDivisors (s*D.g))
     (u v : ℕ) (hΞ : 1 ≤ D.Ξ)
     (hr : (D.region i e).meets (if i.dual then 1 else absNorm e) (divisorScale u v)) :
@@ -112,7 +112,7 @@ theorem weight_bounds (i : FixedGcdError) {e : Ideal (𝓞 k)} (he : e ∈ ideal
     have hA : 0 ≤ D.outerScale i e := by cases i <;> dsimp [outerScale] <;> positivity
     simpa only [weight,hi,↓reduceIte] using lower_weight hA hu hm hd hell hΞ₀ hC hAV hAL hcut
 
-/-- Substitution of the two transposed cutoff estimates (13) in a single
+/-- Substitution of the two transposed cutoff estimates [(13)](../../../../docs/gl-sieve/report.md#eq-13 "Report, §5") in a single
 meeting block. This retains the factor M on the dual side and P on the direct side. -/
 theorem weight_geom_le (i : FixedGcdError) {e : Ideal (𝓞 k)} (he : e ∈ idealDivisors (s*D.g))
     (u v : ℕ) (hΞ : 1 ≤ D.Ξ) (hB : 1 ≤ Q.B) (hP : 1 ≤ Q.P)

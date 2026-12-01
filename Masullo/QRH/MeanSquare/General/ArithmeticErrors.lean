@@ -104,7 +104,7 @@ private lemma poissonScale_mul {M E F A : ℝ} (hM : 0 < M) (hE : 0 < E) (hF : 0
 private lemma pos_norm {a : 𝓘} (ha : a ≠ 0) : 0 < (absNorm a : ℝ) := by
   exact_mod_cast Nat.pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr ha)
 
-/-- The dual arithmetic kernels become the separated kernels on applying (2)
+/-- The dual arithmetic kernels become the separated kernels on applying [(2)](../../../../docs/gl-sieve/report.md#eq-2 "Report, §2")
 on the support of the coefficients. -/
 theorem dualArithmeticPiece_eq (i : FixedGcdError) (hi : i.dual = true)
     (Ψ : 𝓘 × 𝓘 → 𝓘 → ℂ) {e a₁ : 𝓘} (he : e ≠ 0) (h₁ : a₁ ≠ 0)
@@ -171,15 +171,15 @@ theorem dualArithmeticPiece_eq (i : FixedGcdError) (hi : i.dual = true)
     push_cast
     ring
 
-/-- The five terms in (12a) before separating the column characters or
+/-- The five terms in [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4") before separating the column characters or
 allocating the divisors of `sgbc`. -/
 def arithmeticError (i : FixedGcdError) (Ψ : 𝓘 × 𝓘 → 𝓘 → ℂ) : ℂ :=
   if i.dual then ∑ e ∈ idealDivisors (s*D.g), ∑ a₁ ∈ idealDivisors s, mu e * D.dualArithmeticPiece i Ψ e a₁
   else D.directArithmeticError i.secondary Ψ
 
-/-- (12a) on the original arithmetic kernels. The support condition expresses
+/-- [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4") on the original arithmetic kernels. The support condition expresses
 that `gb` and `gc` came from squarefree good columns. The character identity is
-(2) on this support and includes the signs at divisors of `sg`. -/
+[(2)](../../../../docs/gl-sieve/report.md#eq-2 "Report, §2") on this support and includes the signs at divisors of `sg`. -/
 theorem arithmeticFixedGcdEstimate (hH : MultiplicativeEntries s H) (i : FixedGcdError)
     (Ψ : 𝓘 × 𝓘 → 𝓘 → ℂ)
     (support : ∀ p ∈ coprimePairs s Q.P, D.w p.1 ≠ 0 → D.w p.2 ≠ 0 → IsCoprime (s*D.g) (p.1*p.2))

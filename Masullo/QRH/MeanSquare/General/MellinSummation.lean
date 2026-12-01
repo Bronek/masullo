@@ -2,7 +2,7 @@ import Masullo.QRH.MeanSquare.General.FiveErrors
 import Masullo.QRH.MeanSquare.General.MainTerm
 import Masullo.QRH.MeanSquare.General.IdealTail
 
-/-! # The two ideal summations and their application at the divisors in (11) -/
+/-! # The two ideal summations and their application at the divisors in [(11)](../../../../docs/gl-sieve/report.md#eq-11 "Report, §4") -/
 
 noncomputable section
 
@@ -15,7 +15,7 @@ variable (k : Type) [Field k] [NumberField k]
 local notation "𝓘" => Ideal (𝓞 k)
 local notation "𝓘₊" => {a : 𝓘 // a ≠ 0}
 
-/-- The direct and dual kernels in (8) are evaluated on the squares of their arguments. -/
+/-- The direct and dual kernels in [(8)](../../../../docs/gl-sieve/report.md#eq-8 "Report, §4") are evaluated on the squares of their arguments. -/
 def squareWeight (W H : ℝ → ℂ) (dual : Bool) (x : ℝ) := (if dual then H else W) (x^2)
 
 def halfMoment (W : ℝ → ℂ) : ℂ := dedekindZeta_residue k * mellin W (1/2) / 2
@@ -23,10 +23,10 @@ def halfMoment (W : ℝ → ℂ) : ℂ := dedekindZeta_residue k * mellin W (1/2
 def zeroResidue (W : ℝ → ℂ) (dual : Bool) : ℂ :=
   if dual then -(2 : ℂ)^(Fintype.card (InfinitePlace k) - 1) * dedekindZeta_residue k * mellin W 1 else 0
 
-/-- Equation (7) on nonzero ideals, for the fixed weight and its dual. L. Goldmakher
+/-- Equation [(7)](../../../../docs/gl-sieve/report.md#eq-7 "Report, §4") on nonzero ideals, for the fixed weight and its dual. L. Goldmakher
 and B. Louvel, *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2,
 §3, (3.1), p. 5, and Lemma 3.2, p. 6. We use its quadratic root-number-one form
-and the scale-uniform bound derived in the supplied archimedean appendix (A2).
+and the scale-uniform bound derived in §1 of the archimedean appendix following [(A2)](../../../../docs/gl-sieve/archimedean.md#eq-a2 "Archimedean, §1").
 Every character χ here has trivial infinite type and hence the gamma factor of
 the Dedekind zeta function of k. For fixed k and W, the same dual kernel H serves every χ. -/
 def QuadraticHeckeSummation (W H : ℝ → ℂ) : Prop :=
@@ -39,14 +39,14 @@ def QuadraticHeckeSummation (W H : ℝ → ℂ) : Prop :=
       Summable A ∧ Summable B ∧ (∑' a, A a) = (U/√F : ℝ) * ∑' a, B a ∧
         ‖∑' a, A a‖ ≤ C*√F
 
-/-- The square-weight formula (8) and bounds (A6) of the supplied report replace
+/-- The square-weight formula [(8)](../../../../docs/gl-sieve/report.md#eq-8 "Report, §4") and kernel bounds [(A6)](../../../../docs/gl-sieve/archimedean.md#eq-a6 "Archimedean, §1") replace
 Goldmakher and Louvel's Lemma 3.1. The unpublished archimedean appendix derives
-this entire hypothesis in (A1), (A3)–(A6), using Goldmakher and Louvel,
+this entire hypothesis in [(A1)](../../../../docs/gl-sieve/archimedean.md#eq-a1 "Archimedean, §1"), [(A3)](../../../../docs/gl-sieve/archimedean.md#eq-a3 "Archimedean, §1")–[(A6)](../../../../docs/gl-sieve/archimedean.md#eq-a6 "Archimedean, §1"), using Goldmakher and Louvel,
 *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2, §3,
 (3.6)–(3.7), p. 6 (Dedekind zeta), and R. Askey and R. Roy, *Gamma Function*,
 NIST Handbook, §5.11(i), (5.11.3), (5.11.9), pp. 140–141 (Stirling). The residue at zero
-for the transformed square weight is the one derived in (A4). Rapid decay of
-both square weights at infinity uses compact support of W and (A1). -/
+for the transformed square weight is the one derived in [(A4)](../../../../docs/gl-sieve/archimedean.md#eq-a4 "Archimedean, §1"). Rapid decay of
+both square weights at infinity uses compact support of W and [(A1)](../../../../docs/gl-sieve/archimedean.md#eq-a1 "Archimedean, §1"). -/
 def SquareWeightSummation (W H : ℝ → ℂ) (J : Bool → ℝ → ℂ) : Prop :=
   let r := Fintype.card (InfinitePlace k) - 1
   (∀ (i : Bool) (U : ℝ), 0 < U →
@@ -62,8 +62,8 @@ def SquareWeightSummation (W H : ℝ → ℂ) (J : Bool → ℝ → ℂ) : Prop 
 
 variable {k}
 
-/-- A single constant from (A6) controls both kernels and the first two
-logarithmic derivatives in (12a). -/
+/-- A single constant from [(A6)](../../../../docs/gl-sieve/archimedean.md#eq-a6 "Archimedean, §1") controls both kernels and the first two
+logarithmic derivatives in [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"). -/
 theorem SquareWeightSummation.logBounds {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (h : SquareWeightSummation k W H J) :
     ∃ C ≥ (0 : ℝ), ∀ i, LogKernelBound (J i) (Fintype.card (InfinitePlace k) - 1) C := by
@@ -146,7 +146,7 @@ private lemma norm_ratio_mul (d a : 𝓘) (V : ℝ) :
     (absNorm (d*a) : ℝ) / V = absNorm a / (V/absNorm d) := by
   rw [map_mul, Nat.cast_mul, div_div_eq_mul_div, mul_comm]
 
-/-- The complete (untruncated) square sum (11), with its common half-moment,
+/-- The complete (untruncated) square sum [(11)](../../../../docs/gl-sieve/report.md#eq-11 "Report, §4"), with its common half-moment,
 signature-dependent residue at zero and dual ideal sum. -/
 theorem coprimeSquareSummation {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (h : SquareWeightSummation k W H J) (i : Bool) {m : 𝓘} (hm : Squarefree m)

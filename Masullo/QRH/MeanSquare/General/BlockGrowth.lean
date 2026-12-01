@@ -1,6 +1,6 @@
 import Masullo.QRH.MeanSquare.General.RowBlocks
 
-/-! # Uniform growth estimates for the multiplicities in (12a) -/
+/-! # Uniform growth estimates for the multiplicities in [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4") -/
 
 noncomputable section
 open Classical NumberField Ideal Finset IsDedekindDomain HeightOneSpectrum UniqueFactorizationMonoid

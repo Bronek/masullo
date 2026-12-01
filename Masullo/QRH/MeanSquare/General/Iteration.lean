@@ -175,7 +175,7 @@ private lemma fibre_subset_shell {X : ℝ} (hX : 1 ≤ X) {k : ℕ} (hk : 1 ≤ 
   simp only [shell, Finset.mem_filter, mem_cutoff (by positivity : (0 : ℝ) ≤ 2 * 2 ^ _)]
   exact ⟨⟨h2, ha.1.2⟩, h1⟩
 
-/-- Goldmakher–Louvel, §4, (6) in the hand proof: `(E_α)` on dyadic shells gives the bound
+/-- Dyadic subdivision, as in §5 before [(13)](../../../../docs/gl-sieve/report.md#eq-13 "Report, §5"), extends `(E_α)` from shells to the bound
 on the full cutoffs `N(a) ≤ M`, `N(b) ≤ N`, with a larger loss `(MN)^η`. -/
 theorem fullCutoff_of_shellExponent (hnorm : ∀ a b, ‖H a b‖ ≤ 1) {α : ℝ} (hα : 1 ≤ α) (h : ShellExponent s H α) {η : ℝ}
     (hη : 0 < η) : ∃ C : ℝ, 0 ≤ C ∧ ∀ M N : ℝ, 1 ≤ M → 1 ≤ N →

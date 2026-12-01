@@ -2,7 +2,7 @@ import Masullo.QRH.MeanSquare.General.GcdTail
 import Masullo.QRH.MeanSquare.General.ErrorTotal
 import Masullo.QRH.MeanSquare.General.MainTotal
 
-/-! # The fixed-gcd bound (15) above the first dual tail threshold -/
+/-! # The fixed-gcd bound [(15)](../../../../docs/gl-sieve/report.md#eq-15 "Report, §5") above the first dual tail threshold -/
 
 noncomputable section
 open Classical NumberField Ideal Finset IsDedekindDomain HeightOneSpectrum
@@ -31,7 +31,7 @@ private lemma signedErrors_le (E : FixedGcdError → ℂ) {V : ℝ} (h : ∀ i, 
        _ ≤ _ := by rw [norm_neg]; linarith [h .dualExcess,h .dualConstant,h .dualSecondary,h .directExcess,h .directSecondary]
 
 /-- In the range P,K ≥ 1 and R above a constant depending on ν and the bad
-set, (9), (12) and (14) imply (15) with a constant uniform in M,N,K,g,u,z. -/
+set, [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4"), [(12)](../../../../docs/gl-sieve/report.md#eq-12 "Report, §4") and [(14)](../../../../docs/gl-sieve/report.md#eq-14 "Report, §5") imply [(15)](../../../../docs/gl-sieve/report.md#eq-15 "Report, §5") with a constant uniform in M,N,K,g,u,z. -/
 theorem fixedGcd_large {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (fe : QuadraticHeckeSummation k W H) (summ : SquareWeightSummation k W H J)
     (ht : KummerTameConductor S x B.local) (ray : KummerRayRealisation x B π S)

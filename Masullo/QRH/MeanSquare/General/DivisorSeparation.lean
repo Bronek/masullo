@@ -239,7 +239,7 @@ lemma card_divisorBlock_le {K D : ℝ} (hK : ∀ x : ℝ, 1 ≤ x → ((idealsLe
 
 
 open Classical in
-/-- One pair of dyadic divisor blocks in (12a). T bounds the divisor count of an
+/-- One pair of dyadic divisor blocks in [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"). T bounds the divisor count of an
 original column. A joint restriction on the two divisors may be dropped after
 absolute values, so the estimate applies to each of the five divisor ranges. -/
 theorem divisorSeparation (hH : MultiplicativeEntries s H)

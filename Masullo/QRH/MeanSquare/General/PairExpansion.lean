@@ -1,6 +1,6 @@
 import Masullo.QRH.MeanSquare.General.HeadMain
 
-/-! # The two integrals, five retained terms and accumulated tails in a kernel of (9) -/
+/-! # The two integrals, five retained terms and accumulated tails in a kernel of [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4") -/
 
 noncomputable section
 open Classical NumberField Ideal Finset IsDedekindDomain HeightOneSpectrum
@@ -14,7 +14,7 @@ def HeadRanges (s : 𝓘) (X K Ξ L : ℝ) (Y Z : 𝓘 → 𝓘 → ℝ) : Prop 
   ∀ d ∈ idealDivisors s, ∀ a ∈ sieveIdeals s K, let V := √(X/(absNorm (d*a) : ℝ))
     0 < V ∧ Y d a*Ξ ≤ V ∧ V*Ξ ≤ Z d a ∧ Ξ*Z d a ≤ L*V
 
-/-- The completed integral with the signs of the finite errors inherited from (8). -/
+/-- The completed integral with the signs of the finite errors inherited from [(8)](../../../../docs/gl-sieve/report.md#eq-8 "Report, §4"). -/
 def retainedHead (W : ℝ → ℂ) (J : Bool → ℝ → ℂ) (s m f : 𝓘) (X K : ℝ)
     (Ψ : 𝓘 →*₀ ℂ) (i : Bool) (Y Z : 𝓘 → 𝓘 → ℝ) (L : ℝ) : ℂ :=
   let A := halfMoment k W
@@ -30,7 +30,7 @@ variable (π : ∀ v : HeightOneSpectrum (𝓞 k), (v.adicCompletion k)ˣ)
 variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 local notation "s₀" => badRadical S
 
-/-- At a coprime equal-profile pair, the retained approximation to (9) is
+/-- At a coprime equal-profile pair, the retained approximation to [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4") is
 T − T′ − E₁ − E₂ + E₃ + E₄ − E₅. The first tail and the two square truncation
 tails are summed over their actual divisor and squarefree-factor ranges. -/
 theorem kummerPairExpansion {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ}

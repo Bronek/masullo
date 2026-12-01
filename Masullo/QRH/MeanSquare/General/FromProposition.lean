@@ -2,7 +2,7 @@ import Masullo.QRH.MeanSquare.General.GcdBound
 import Masullo.QRH.MeanSquare.FamilySieveTransfer
 import Masullo.QRH.MeanSquare.SieveTransposed
 
-/-! # Deduction of (16) and the full sieve from the fixed-gcd estimate (15) -/
+/-! # Deduction of [(16)](../../../../docs/gl-sieve/report.md#eq-16 "Report, §5") and the full sieve from the fixed-gcd estimate [(15)](../../../../docs/gl-sieve/report.md#eq-15 "Report, §5") -/
 
 noncomputable section
 open Classical NumberField Ideal Finset IsDedekindDomain HeightOneSpectrum
@@ -18,7 +18,7 @@ variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 local notation "s₀" => badRadical S
 local notation "β" => fun a b => goodIdealCharacter x B π b a
 
-/-- The fixed-gcd estimate (15), proved in `kummerPropositionFiveTwo`.
+/-- The fixed-gcd estimate [(15)](../../../../docs/gl-sieve/report.md#eq-15 "Report, §5"), proved in `kummerPropositionFiveTwo`.
 The energy uses the coefficients of the original shell divided by the gcd. -/
 def PropositionFiveTwo (α : ℝ) (W : ℝ → ℂ) : Prop :=
   ∀ ν ρ : ℝ, 0 < ν → 0 < ρ → ∃ C ≥ (0 : ℝ), ∀ M N K : ℝ, 1 ≤ M → 1 ≤ N →
@@ -29,7 +29,7 @@ def PropositionFiveTwo (α : ℝ) (W : ℝ → ℂ) : Prop :=
     ‖fixedGcdSum x B π S W M N K g u z‖ ≤
       C*(2*M*N)^ρ*(M+P+√M*K^(α-1/2)+P*√(M/K))*(∑ b ∈ shell s₀ P, ‖w b‖^2)
 
-/-- Summation of (15) and the choice of K in §5 give (16). -/
+/-- Summation of [(15)](../../../../docs/gl-sieve/report.md#eq-15 "Report, §5") and the choice of K in §5 give [(16)](../../../../docs/gl-sieve/report.md#eq-16 "Report, §5"). -/
 theorem fourThree_of_propositionFiveTwo (ht : KummerTameConductor S x B.local)
     {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {α : ℝ} (hα1 : 1 < α) (hα2 : α ≤ 2)
     (hE : ShellExponent s₀ β α) (localEst : PropositionFiveTwo x B π S α W) :
@@ -147,7 +147,7 @@ theorem fourThree_of_propositionFiveTwo (ht : KummerTameConductor S x B.local)
              gcongr
              exact le_add_of_nonneg_left hC₁
 
-/-- Once (15) is available in the improvement step, the iteration gives (1)
+/-- Once [(15)](../../../../docs/gl-sieve/report.md#eq-15 "Report, §5") is available in the improvement step, the iteration gives [(1)](../../../../docs/gl-sieve/report.md#eq-1 "Report, §1")
 for the primitive Kummer comparison. -/
 theorem kummerSieve_of_propositionFiveTwo {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {H : ℝ → ℂ}
     (fe : QuadraticHeckeSummation k W H) (ht : KummerTameConductor S x B.local)
@@ -167,7 +167,7 @@ theorem kummerSieve_of_propositionFiveTwo {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeigh
   exact (kummerIdealCharacter_eq_good x B π S ht hs hg
     (Or.inl ((mem_cutoff (zero_le_one.trans hM)).mp ha).2.2)).symm
 
-/-- Reduction for any target modulus and any Definition 1 family to (15) for
+/-- Reduction for any target modulus and any Definition 1 family to [(15)](../../../../docs/gl-sieve/report.md#eq-15 "Report, §5") for
 one Kummer comparison. The transfer constant depends on the target family. -/
 theorem familySieve_of_propositionFiveTwo {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {H : ℝ → ℂ}
     (fe : QuadraticHeckeSummation k W H) (ht : KummerTameConductor S x B.local)

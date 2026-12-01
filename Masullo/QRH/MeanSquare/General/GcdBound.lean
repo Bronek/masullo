@@ -20,7 +20,7 @@ abbrev KummerProfiles (S : Finset (HeightOneSpectrum (𝓞 k))) :=
 
 local notation "V" => KummerProfiles S
 
-/-- The cost of summing (9) is the cardinality of the profile group and one
+/-- The cost of summing [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4") is the cardinality of the profile group and one
 divisor count per column. L is any common bound for the normalised local sums. -/
 theorem sieveBound_of_fixedGcd (ht : KummerTameConductor S x B.local)
     {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {M N K L T : ℝ} (hM : 0 < M) (hN : 0 ≤ N)

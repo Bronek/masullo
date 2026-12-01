@@ -29,7 +29,7 @@ private lemma multiply_bounds {a b c d e f t z B C D E F Z : ℝ}
   exact mul_le_mul (mul_le_mul_of_nonneg_right h₄ ht) zz hz (by positivity [hf.trans ff])
 
 /-- Summing over B and absorbing the divisor counts, the number of dyadic
-scales and the archimedean logarithm in (12a) costs at most R^(9η) Ξ³. -/
+scales and the archimedean logarithm in [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4") costs at most R^(9η) Ξ³. -/
 theorem kummerErrors_le {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ} (summ : SquareWeightSummation k W H J)
     (ht : KummerTameConductor S x B.local) {α η Ct : ℝ} (hα : 1 ≤ α) (hη : 0 < η) (hCt : 0 ≤ Ct) :
     ∃ C ≥ (0:ℝ), ∀ {M P K Ξ R : ℝ} (hM : 0 < M) (hP : 1 ≤ P) (hK : 1 ≤ K) (hΞ : 1 ≤ Ξ),

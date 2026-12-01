@@ -17,7 +17,7 @@ variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 local notation "s₀" => badRadical S
 local notation "β" => fun a b => goodIdealCharacter x B π b a
 
-/-- The fixed-gcd replacement (15) for GL Proposition 5.2, throughout (10),
+/-- The fixed-gcd replacement [(15)](../../../../docs/gl-sieve/report.md#eq-15 "Report, §5") for GL Proposition 5.2, throughout [(10)](../../../../docs/gl-sieve/report.md#eq-10 "Report, §4"),
 including bounded R and P or K below the unit cutoff. -/
 theorem kummerPropositionFiveTwo {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (fe : QuadraticHeckeSummation k W H) (summ : SquareWeightSummation k W H J)

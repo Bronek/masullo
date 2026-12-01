@@ -1,7 +1,7 @@
 import Masullo.QRH.MeanSquare.General.GcdExpansion
 import Masullo.QRH.MeanSquare.General.RangeWeights
 
-/-! # Substitution of (13) into the five fixed-gcd errors -/
+/-! # Substitution of [(13)](../../../../docs/gl-sieve/report.md#eq-13 "Report, §5") into the five fixed-gcd errors -/
 
 noncomputable section
 open Classical NumberField Ideal Finset IsDedekindDomain HeightOneSpectrum UniqueFactorizationMonoid

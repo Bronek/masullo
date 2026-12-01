@@ -157,8 +157,8 @@ reviewed by the other model, and Claude Fable audited the assembled chain.
 
 Goldmakher and Louvel, *A quadratic large sieve inequality over number fields*, Definition 1 and
 Remark 1, p. 194, specify the family axioms. The conductor in condition (3) belongs to the
-primitive character inducing the product. The Lean counterexamples follow §2 of the supplied
-draft and §§4–5 of the accompanying note on the axioms. OpenAI Codex wrote the formalisation
+primitive character inducing the product. The rank-one example and the prime exchange illustrate how the constant can depend on the family.
+[Sieve, §1, (1) and §6](docs/gl-sieve/report.md#sec-6) · [Transfer examples, §2](docs/gl-sieve/structure.md#consequences) OpenAI Codex wrote the formalisation
 under human direction. The prime exchange uses Mathlib's supply of primes congruent to one.
 The estimates for the repeated columns use an elementary squarefree count and Mathlib's prime
 counting estimates. [Goldmakher and Louvel](https://doi.org/10.1017/S0305004112000370)
@@ -183,8 +183,8 @@ sums*, Acta Arith. 72 (1995), Theorem 1, p. 237. It also suffices directly for e
 [Heath-Brown, Theorem 1](https://matwbn.icm.edu.pl/ksiazki/aa/aa72/aa7234.pdf#page=3)
 
 Codex proved a transfer with a family-dependent constant. Its finite partition groups columns
-by quotients of character values at almost all primes. Section 3 of the supplied general
-report instead groups recurrent colours by reciprocity sign rows.
+by quotients of character values at almost all primes. The comparison proof partitions columns by their reciprocity sign rows on recurrent colours.
+[Sieve, §3, (4)–(6)](docs/gl-sieve/report.md#eq-4)
 `Comparison.SquarefreeConductorQuotients` assumes the consequence of the ray class exact sequence
 in J. S. Milne, *Class Field Theory*, v4.03, Chapter V, Theorem 1.7, pp. 150–151. Two quadratic
 characters of the same exact squarefree conductor have the same restriction to each residue-field
@@ -201,12 +201,14 @@ representatives. [Milne, ray classes](https://www.jmilne.org/math/CourseNotes/CF
 
 ## Fixed-gcd estimates over number fields
 
-OpenAI Codex formalised the Kummer construction of §2 and the large-sieve argument
-of §§4–5 of the supplied general report, using the summation and transform bounds
-from its archimedean appendix. Claude Fable reviewed the mathematical argument of §4 before this
+The sieve notes and numerical checks are original work covered by the repository’s
+[CC0 dedication](LICENSE.md). OpenAI Codex formalised the Kummer construction of §2
+and the large-sieve argument of §§4–5, using the summation and transform bounds
+from the archimedean appendix. Claude Fable reviewed the mathematical argument of §4 before this
 formalisation. The proofs of the finite estimates, the main-term cancellation and the
 iteration build on the Eisenstein proofs in this repository. The separation for the
 dual secondary sum uses two finite differences on the grid of logarithmic column norms.
+[Kummer construction, §2, (2)](docs/gl-sieve/report.md#sec-2) · [Fixed-gcd estimate, §4, (12a)](docs/gl-sieve/report.md#eq-12a) · [Iteration, §5, (16)](docs/gl-sieve/report.md#eq-16) · [Archimedean appendix, §1, (A1)–(A6)](docs/gl-sieve/archimedean.md#eq-a1)
 
 The general number field sieve assumes eight consequences of the cited printed
 results. In each case the deduction of the Lean statement is unformalised.
@@ -219,15 +221,15 @@ two ray-character hypotheses described above.
 | `KummerReciprocity` | Reciprocity for the good-ideal matrix of the chosen totally positive prime parameters, with sign the product of Hilbert pairings at S. Milne, III Remark 4.8, p. 115, V Theorem 5.3(a) and Example 5.4, p. 179. [Hilbert product formula](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=188) |
 | `KummerRayRealisation` | This hypothesis combines three facts from J. S. Milne, *Class Field Theory*, v4.03. The quadratic idèle character for a totally positive parameter x has local component (x, ·)ᵥ by III, Remark 4.5, p. 114. Its passage to a ray class character uses V, Theorem 5.3(a), p. 179, and Propositions 4.6–4.7, pp. 173–174. The primitive finite conductor is the product of the local conductor powers by V, Remarks 3.8 and 3.28, pp. 158 and 165. [Local Hilbert symbol](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=123) · [Idèles and ray class characters](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=182) · [Conductor](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=167) |
 | `ShortIntervalPrimes` | The prime ideal theorem after deleting primes dividing a fixed nonzero modulus gives at least y/(14 log y) good prime ideals in (y,4y/3] for all sufficiently large y. The same input at 2y/3 supplies the second interval. J.-P. Serre, *Lectures on N_X(p)*, Taiwan lectures (2011), §3.1.2, Theorem 3.1, p. 24. [Prime ideal theorem](https://www.college-de-france.fr/media/professeurs-honoraires/UPL6386850193290496047_cours_Taiwan_avril__10juin_2011__5.pdf#page=24) |
-| `QuadraticHeckeSummation` | The summation identity specialises Goldmakher and Louvel, *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2, §3, (3.1), p. 5, and Lemma 3.2, p. 6, to primitive nonprincipal quadratic characters of root number +1. The supplied unpublished archimedean appendix derives the √F bound uniform in the positive scale from (A2), where F is the conductor norm. [Hecke summation](https://arxiv.org/pdf/1112.1642v2#page=6) |
-| `SquareWeightSummation` | The unpublished archimedean appendix derives the full replacement for Goldmakher and Louvel's Lemma 3.1, including the square-weight identity (8), its residues and the bounds (A1), (A4)–(A6). It uses the zeta functional equation in Goldmakher and Louvel, §3, (3.6)–(3.7), p. 6, and Stirling's formula in R. Askey and R. Roy, “Gamma Function”, *NIST Handbook of Mathematical Functions*, §5.11(i), (5.11.3), (5.11.9), pp. 140–141. [Zeta functional equation](https://arxiv.org/pdf/1112.1642v2#page=6) · [Stirling estimates](https://dlmf.nist.gov/5.11) |
+| `QuadraticHeckeSummation` | The summation identity specialises Goldmakher and Louvel, *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2, §3, (3.1), p. 5, and Lemma 3.2, p. 6, to primitive nonprincipal quadratic characters of root number +1. The unpublished archimedean appendix derives the √F bound uniform in the positive scale from [(A2)](docs/gl-sieve/archimedean.md#eq-a2 "Archimedean, §1"), where F is the conductor norm. [Hecke summation](https://arxiv.org/pdf/1112.1642v2#page=6) |
+| `SquareWeightSummation` | The unpublished archimedean appendix derives the full replacement for Goldmakher and Louvel's Lemma 3.1, including the square-weight identity [(8)](docs/gl-sieve/report.md#eq-8 "Report, §4"), its residues and the bounds [(A1)](docs/gl-sieve/archimedean.md#eq-a1 "Archimedean, §1"), [(A4)](docs/gl-sieve/archimedean.md#eq-a4 "Archimedean, §1")–[(A6)](docs/gl-sieve/archimedean.md#eq-a6 "Archimedean, §1"). It uses the zeta functional equation in Goldmakher and Louvel, §3, (3.6)–(3.7), p. 6, and Stirling's formula in R. Askey and R. Roy, “Gamma Function”, *NIST Handbook of Mathematical Functions*, §5.11(i), (5.11.3), (5.11.9), pp. 140–141. [Zeta functional equation](https://arxiv.org/pdf/1112.1642v2#page=6) · [Stirling estimates](https://dlmf.nist.gov/5.11) |
 
 Goldmakher and Louvel's Lemma 3.1 (p. 6) assumes a smooth, compactly supported
 test function $h$. Its $\delta_{d=2}$ term occurs only in degree two. The dual square
-weight $H(x^2)$ has noncompact support. For this weight the contour shift in (A4)
-gives the residue $-2^{r_1+r_2-1}(\operatorname{Res}_{s=1}\zeta_k(s))\widetilde W(1)$
+weight $H(x^2)$ has noncompact support. For this weight the contour shift in [(A4)](docs/gl-sieve/archimedean.md#eq-a4 "Archimedean, §1")
+gives the residue $-2^{r_1+r_2-1}(\operatorname{Res}_{s=1}\zeta_k(s))\widetilde W[(1)](docs/gl-sieve/report.md#eq-1 "Report, §1")$
 at $s=0$. It is nonzero in every signature since the zeta residue and the sieve
-weight's Mellin moment $\widetilde W(1)$ are both positive.
+weight's Mellin moment $\widetilde W[(1)](docs/gl-sieve/report.md#eq-1 "Report, §1")$ are both positive.
 [Goldmakher and Louvel, Lemma 3.1 and (3.6)–(3.7)](https://arxiv.org/pdf/1112.1642v2#page=6)
 
 The analytic hypotheses give the summation identities and absolute convergence that the
@@ -235,31 +237,31 @@ classical functional equations, polynomial strip growth and Stirling estimates s
 Mathlib provides the residue of the uncompleted Dedekind zeta function and its ideal-count
 asymptotic. The Lean proofs derive the needed ideal and divisor bounds and the finiteness
 of the local square-class groups. The fixed-gcd error bound takes the two reduced matrix
-bounds as variables, exactly as in (12a). Its Kummer specialisation uses only
+bounds as variables, exactly as in [(12a)](docs/gl-sieve/report.md#eq-12a "Report, §4"). Its Kummer specialisation uses only
 `KummerTameConductor` and `SquareWeightSummation` for the supplied prime parameters,
 pairings and uniformisers. `kummerDefinitionOne` uses the two class field reciprocity
 and conductor inputs together with `KummerRayRealisation`.
 
 The totally positive prime parameters are constructed in Lean using Mathlib's finiteness
 of the ordinary class group and the finite set of sign patterns at real places.
-Codex formalised the two summations on the original gcd fibre (9), with all five
+Codex formalised the two summations on the original gcd fibre [(9)](docs/gl-sieve/report.md#eq-9 "Report, §4"), with all five
 signed divisor sums, both integrals and a bound on the accumulated tails. The
 row blocks use [2ʲ, 2ʲ⁺¹), which partitions the full cutoff including the unit.
-The uniform error estimates, cancellation (14) and the boundary estimates prove
-the replacement for Proposition 5.2 given by (15) in §5 of the supplied report.
+The uniform error estimates, cancellation [(14)](docs/gl-sieve/report.md#eq-14 "Report, §5") and the boundary estimates prove
+the replacement for Proposition 5.2 given by [(15)](docs/gl-sieve/report.md#eq-15 "Report, §5") in §5 of the sieve notes.
 Lean proves the initial shell exponent 2 and sums over gcds and local profiles
-before the improvement (16) and iteration.
+before the improvement [(16)](docs/gl-sieve/report.md#eq-16 "Report, §5") and iteration.
 [Expansion of (9)](Masullo/QRH/MeanSquare/General/GcdExpansion.lean) ·
 [Proposition 5.2](Masullo/QRH/MeanSquare/General/PropositionFiveTwo.lean) ·
 [Improvement and iteration](Masullo/QRH/MeanSquare/General/FromProposition.lean)
 
-`General.kummerFamilySieve` uses the six named inputs in the table to give (1).
+`General.kummerFamilySieve` uses the six named inputs in the table to give [(1)](docs/gl-sieve/report.md#eq-1 "Report, §1").
 `General.numberFieldFamilySieve` selects the prime parameters for the given
 nonzero modulus and applies the previously proved transfer. It additionally uses
 `Comparison.SquarefreeConductorQuotients` and `Comparison.UnramifiedTwistEvaluation`
 from the ray class results of Milne cited above. The Lean constant depends on the family
 through the representatives and their conductors in `familySieve_acrossModuli`. The
-bound $C_{k,c,\varepsilon}L$ from §1 of the supplied report remains unformalised.
+bound $C_{k,c,\varepsilon}L$ in [§1, (1) of the sieve notes](docs/gl-sieve/report.md#eq-1) remains unformalised.
 Here $L$ counts the distinct reciprocity sign rows on colours occurring at infinitely
 many prime ideals.
 [General sieve](Masullo/QRH/MeanSquare/General/Sieve.lean) ·

@@ -1,6 +1,6 @@
 import Masullo.QRH.MeanSquare.General.RowBlocks
 
-/-! # Identification of the retained divisor terms with the kernels of (12a) -/
+/-! # Identification of the retained divisor terms with the kernels of [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4") -/
 
 noncomputable section
 
@@ -17,7 +17,7 @@ namespace ErrorBlock.FixedGcdData
 variable (D : FixedGcdData Q)
 
 /-- A dual error for one pair on one row block before the outer divisor
-sum. Its secondary sum is inside the divisor sum, as in (8). -/
+sum. Its secondary sum is inside the divisor sum, as in [(8)](../../../../docs/gl-sieve/report.md#eq-8 "Report, §4"). -/
 def dualPairPiece (i : FixedGcdError) (Ψ : 𝓘 → ℂ) (p : 𝓘 × 𝓘) (e d : 𝓘) : ℂ :=
   let F : ℝ := absNorm (p.1*p.2)
   let E : ℝ := absNorm e
@@ -82,7 +82,7 @@ theorem directPiece_sum (secondary : Bool) (Ψ : 𝓘 × 𝓘 → 𝓘 → ℂ) 
   simp only [mul_comm D.aW]
 
 /-- The same row block and the same pair character are used for both the
-cutoff expansion and the estimate (12a). -/
+cutoff expansion and the estimate [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"). -/
 def pairError (i : FixedGcdError) (Ψ : 𝓘 → ℂ) (p : 𝓘 × 𝓘) : ℂ :=
   if i.dual then ∑ e ∈ idealDivisors (s*D.g), ∑ d ∈ idealDivisors s,
     mu e * D.dualPairPiece i Ψ p e d

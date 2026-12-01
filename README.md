@@ -195,9 +195,9 @@ from one Definition 1 family to any other over the same number field. The two no
 differ. The proof assumes that only finitely many character quotients occur at equal squarefree
 conductor and that twists satisfy the ideal evaluation rule away from their conductors.
 The Lean constant depends on the families through the chosen representatives and their
-conductors. Section 1 of the supplied report gives the sharper bound $C_{k,c,\varepsilon}L$,
+conductors. The proof in §3 of the sieve notes gives the sharper bound $C_{k,c,\varepsilon}L$,
 where $L$ counts the distinct reciprocity sign rows restricted to colours occurring at
-infinitely many prime ideals. This linear bound remains unformalised.
+infinitely many prime ideals. This linear bound remains unformalised. [Sieve, §1, (1) and §3, (4)–(6)](docs/gl-sieve/report.md#eq-1)
 [Arithmetic hypotheses](Masullo/QRH/MeanSquare/FamilyComparison.lean) ·
 [Transfer theorem](Masullo/QRH/MeanSquare/FamilySieveTransfer.lean)
 
@@ -211,7 +211,7 @@ and all real cutoffs M, N ≥ 1. [Field specialisations](Masullo/QRH/MeanSquare/
 ## The quadratic large sieve over a number field
 
 For every number field k, nonzero modulus c and Definition 1 family χ,
-`General.numberFieldFamilySieve` proves (1) under eight hypotheses. Each requires
+`General.numberFieldFamilySieve` proves the family-dependent form of [(1)](docs/gl-sieve/report.md#eq-1 "Report, §1") under eight hypotheses. Each requires
 a deduction from the cited printed results. These deductions are unformalised.
 For every ε > 0 it gives a constant C depending on k, c, ε and the family such that,
 for all real M, N ≥ 1 and all complex coefficients z,
@@ -228,11 +228,11 @@ prime ideal count. The transfer to χ uses the two ray-character facts described
 The unpublished archimedean appendix derives the uniform √F bound in
 `QuadraticHeckeSummation`, where F is the conductor norm. It also derives the whole
 of `SquareWeightSummation`, which replaces Goldmakher and Louvel's Lemma 3.1 for
-the direct and dual square weights.
+the direct and dual square weights. [Archimedean appendix, §1, (A1)–(A6)](docs/gl-sieve/archimedean.md#eq-a1)
 [Headline theorems](Masullo/QRH/MeanSquare/General/Sieve.lean) ·
 [Sources and precise hypotheses](CREDITS.md#fixed-gcd-estimates-over-number-fields)
 
-The theorem `kummerFixedGcdEstimate` proves the bound (12a) of the general report
+The theorem `kummerFixedGcdEstimate` proves the fixed-gcd bound [(12a)](docs/gl-sieve/report.md#eq-12a "Report, §4")
 for all five Kummer error sums at one gcd and one row block over any number field.
 Its direct sums start with divisors of sgbc, and its dual sums use the conductor norm N(bc).
 The bound retains the divisor range for each term, the geometric mean of the two reduced
@@ -248,7 +248,7 @@ the dual kernel suffice to separate its column dependence by finite differences.
   over the bad set. [Ideal counts](Masullo/QRH/MeanSquare/General/IdealCount.lean) ·
   [Local square classes](Masullo/QRH/MeanSquare/General/SquareClasses.lean)
 * For supplied prime parameters and local Hilbert pairings, Lean proves multiplicativity,
-  the uniformiser separation (2), the exact product conductor on coprime equal-profile
+  the uniformiser separation [(2)](docs/gl-sieve/report.md#eq-2 "Report, §2"), the exact product conductor on coprime equal-profile
   columns from the tame conductor input, and transposition with a factor equal to the
   order of the bad-place profile group from reciprocity. The short-interval
   prime ideal count gives row enlargement. The idèle-to-ray-class correspondence supplies
@@ -256,9 +256,9 @@ the dual kernel suffice to separate its column dependence by finite differences.
   all three family conditions. [Definition 1](Masullo/QRH/MeanSquare/General/KummerFamily.lean) · [Uniformiser signs](Masullo/QRH/MeanSquare/General/LocalValues.lean) ·
   [Conductors](Masullo/QRH/MeanSquare/General/Kummer.lean) ·
   [Kummer matrix](Masullo/QRH/MeanSquare/General/KummerMatrix.lean)
-* Taking (7), (8) and the transform bounds as hypotheses, Möbius inversion gives the
+* Taking [(7)](docs/gl-sieve/report.md#eq-7 "Report, §4"), [(8)](docs/gl-sieve/report.md#eq-8 "Report, §4") and the transform bounds as hypotheses, Möbius inversion gives the
   unrestricted dual sum at a fixed coprime equal-profile pair, its bound with factor
-  τ(m)√F, and the coprime square sum (11) with its two residues. Summing the unrestricted
+  τ(m)√F, and the coprime square sum [(11)](docs/gl-sieve/report.md#eq-11 "Report, §4") with its two residues. Summing the unrestricted
   kernel over a reduced P-shell costs at most Cτ(m)P² times the coefficient energy,
   giving the boundary estimate used when K < 1.
   The three divisor ranges admit an error at most Cₙτ(m)/Ξⁿ⁺¹ for every natural n.
@@ -268,27 +268,27 @@ the dual kernel suffice to separate its column dependence by finite differences.
 * For any nonzero modulus, Lean constructs the totally positive prime parameters after
   enlarging S. The construction uses ordinary ideal classes and the finitely many
   attained real sign patterns. [Prime parameters](Masullo/QRH/MeanSquare/General/PrimeParameters.lean)
-* For each coprime equal-profile pair, `kummerPairExpansion` expands the kernel of (9)
+* For each coprime equal-profile pair, `kummerPairExpansion` expands the kernel of [(9)](docs/gl-sieve/report.md#eq-9 "Report, §4")
   into its two integrals and five signed divisor sums, with an explicit bound for all
   truncation tails. The row blocks use the half-open intervals [2ʲ, 2ʲ⁺¹).
-  The difference of the actual integrals gives the bracket in (14). Lean bounds its
+  The difference of the actual integrals gives the bracket in [(14)](docs/gl-sieve/report.md#eq-14 "Report, §5"). Lean bounds its
   signed remainder with multiplicity τ(g)² max τ(b).
   [Pair expansion](Masullo/QRH/MeanSquare/General/PairExpansion.lean) ·
   [Row cutoffs](Masullo/QRH/MeanSquare/General/RowBlocks.lean) ·
   [Integral identity](Masullo/QRH/MeanSquare/General/HeadMain.lean) ·
   [Signed bound](Masullo/QRH/MeanSquare/General/MainBound.lean)
-* `kummerInitialExponent` proves the initial exponent 2 using (7) and the conductor
-  inputs. `kummerPropositionFiveTwo` proves (15) throughout the window (10).
-  Above the tail threshold, (13) bounds the signed integral remainder and all five
+* `kummerInitialExponent` proves the initial exponent 2 using [(7)](docs/gl-sieve/report.md#eq-7 "Report, §4") and the conductor
+  inputs. `kummerPropositionFiveTwo` proves [(15)](docs/gl-sieve/report.md#eq-15 "Report, §5") throughout the window [(10)](docs/gl-sieve/report.md#eq-10 "Report, §4").
+  Above the tail threshold, [(13)](docs/gl-sieve/report.md#eq-13 "Report, §5") bounds the signed integral remainder and all five
   errors. At bounded R, the primal sum suffices. The small-column and small-cutoff
   estimates cover P < 1 and K < 1.
   [Initial exponent](Masullo/QRH/MeanSquare/General/Initial.lean) ·
   [Expansion of (9)](Masullo/QRH/MeanSquare/General/GcdExpansion.lean) ·
   [Error bounds](Masullo/QRH/MeanSquare/General/ErrorTotal.lean) ·
   [Proposition 5.2](Masullo/QRH/MeanSquare/General/PropositionFiveTwo.lean)
-* `kummerTheoremFourThree` proves (16) by summing (15) over gcds and local classes.
+* `kummerTheoremFourThree` proves [(16)](docs/gl-sieve/report.md#eq-16 "Report, §5") by summing [(15)](docs/gl-sieve/report.md#eq-15 "Report, §5") over gcds and local classes.
   Row enlargement and the
-  exponent iteration give (1) for the comparison family, to which
+  exponent iteration give [(1)](docs/gl-sieve/report.md#eq-1 "Report, §1") for the comparison family, to which
   `familySieve_acrossModuli` applies.
   [Gcd sums](Masullo/QRH/MeanSquare/General/GcdBound.lean) ·
   [Improvement step](Masullo/QRH/MeanSquare/General/FromProposition.lean) ·

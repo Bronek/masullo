@@ -108,7 +108,7 @@ def KummerReciprocity (S : Finset 𝓟) : Prop :=
     goodIdealCharacter x B π a b =
       signCast (∏ v ∈ S, B v (kummerClass x a v) (kummerClass x b v)) * goodIdealCharacter x B π b a
 
-/-- (13) with the reciprocity-group factor paid at transposition. -/
+/-- [(13)](../../../../docs/gl-sieve/report.md#eq-13 "Report, §5") with the reciprocity-group factor paid at transposition. -/
 theorem kummerTranspose (S : Finset 𝓟) (recip : KummerReciprocity x B π S)
     {X Y L : ℝ} (hX : 0 ≤ X) (hY : 0 ≤ Y) (hL : 0 ≤ L) :
     let s := ∏ v ∈ S, v.asIdeal
@@ -143,7 +143,7 @@ theorem kummerTranspose (S : Finset 𝓟) (recip : KummerReciprocity x B π S)
           sum_congr rfl fun b hb => congrArg (fun q : ℂ => ‖q‖^2) (sum_congr rfl fun a ha => by change z a * H a b = _; rw [he b hb a ha]; ring)
        _ ≤ _ := by simpa only [hw] using bound (fun a => z a * θ a)
 
-/-- Full-cutoff estimate (13), with the large exponent on the row length. -/
+/-- Full-cutoff estimate [(13)](../../../../docs/gl-sieve/report.md#eq-13 "Report, §5"), with the large exponent on the row length. -/
 theorem kummerTransposedCutoff (S : Finset 𝓟) (recip : KummerReciprocity x B π S)
     {α η : ℝ} (hα : 1 ≤ α) (hη : 0 < η) :
     let s := ∏ v ∈ S, v.asIdeal

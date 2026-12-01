@@ -1,6 +1,6 @@
 import Masullo.QRH.MeanSquare.General.ErrorIdentification
 
-/-! # Row blocks of the direct and dual heads of (9) -/
+/-! # Row blocks of the direct and dual heads of [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4") -/
 
 noncomputable section
 open Classical NumberField Ideal Finset IsDedekindDomain HeightOneSpectrum
@@ -23,7 +23,7 @@ private lemma direct_headSum {s g : 𝓘} (hs : s ≠ 0) {K : ℝ} (hK : 0 ≤ K
   · simp only [hg,and_true,↓reduceIte,← sum_filter,directDivisors hs,sum_singleton,one_mul]
   · simp [hg]
 
-/-- Bounds for the two reduced matrices in (12a), indexed by the dyadic row and
+/-- Bounds for the two reduced matrices in [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"), indexed by the dyadic row and
 column-divisor scales. -/
 structure RowSieveBounds (s : 𝓘) (H : 𝓘 → 𝓘 → ℂ) (P : ℝ) where
   L : ℕ → ℕ → ℝ
@@ -133,7 +133,7 @@ theorem pairHeadError_eq_blocks (i : FixedGcdError) (Ψ : 𝓘 →*₀ ℂ) (p :
     · exact directHead_eq_blocks x B π S summ hP hK U hg hM hΞ w true Ψ p
 
 /-- After summation with the original coefficients, each error of the retained
-heads is exactly the sum of the arithmetic errors bounded in (12a). -/
+heads is exactly the sum of the arithmetic errors bounded in [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"). -/
 theorem sum_pairHeadError (i : FixedGcdError) (Ψ : 𝓘 × 𝓘 → 𝓘 →*₀ ℂ) :
     (∑ p ∈ coprimePairs s₀ P, w p.1*star (w p.2) * pairHeadError s₀ g P M K Ξ W J i (Ψ p) p) =
       ∑ j ∈ range (Nat.size ⌊K⌋₊), (D j).arithmeticError i (fun p => Ψ p) := by

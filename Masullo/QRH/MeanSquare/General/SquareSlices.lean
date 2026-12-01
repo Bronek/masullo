@@ -69,7 +69,7 @@ theorem squareHead_eq {s f : 𝓘} (hs : Squarefree s) (m : 𝓘)
     by_cases hm : IsCoprime v.val m <;> by_cases hf : IsCoprime v.val f <;> simp [hm,hf]
   · simp only [F, IsCoprime.mul_left_iff, hdm, false_and, ↓reduceIte, tsum_zero]
 
-/-- The integral, constant and secondary terms of a single head slice after (8).
+/-- The integral, constant and secondary terms of a single head slice after [(8)](../../../../docs/gl-sieve/report.md#eq-8 "Report, §4").
 The error is uniform in d and a and carries only the divisor count of mf. -/
 theorem squareSlice_truncation {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (summ : SquareWeightSummation k W H J) (i : Bool) (n : ℕ) :

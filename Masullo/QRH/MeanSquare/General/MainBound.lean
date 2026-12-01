@@ -61,8 +61,8 @@ theorem mainPairBound {P K L : ℝ} (hP : 0 ≤ P) (hL : 0 ≤ L)
            exact ⟨And.right, fun h => ⟨hdiv b hb r h,h⟩⟩
          rw [e]
 
-/-- Bound after (14) with both divisors of `g` still visible. The column factors `θ`
-may include `Φ(b)` and the uniformiser signs in (2). -/
+/-- Bound after [(14)](../../../../docs/gl-sieve/report.md#eq-14 "Report, §5") with both divisors of `g` still visible. The column factors `θ`
+may include `Φ(b)` and the uniformiser signs in [(2)](../../../../docs/gl-sieve/report.md#eq-2 "Report, §2"). -/
 theorem mainRemainder_le {P K M L T : ℝ} (hP : 0 ≤ P) (hK : 0 < K) (hM : 0 ≤ M)
     (hL : 0 ≤ L) (g : 𝓘) (hg : g ≠ 0)
     (bound : SieveBound (sieveIdeals s K) (sieveIdeals s (2*P)) H L)

@@ -68,7 +68,7 @@ private lemma joinFactors_bijective {s : 𝓘} (hs : Squarefree s) :
     change gcd l s*a*v^2 = j
     rw [← ha, mul_comm, h]
 
-/-- The unique decomposition used on both sides of (9). -/
+/-- The unique decomposition used on both sides of [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4"). -/
 def squareFactorsEquiv {s : 𝓘} (hs : Squarefree s) : SquareFactors s ≃ NZ :=
   Equiv.ofBijective _ (joinFactors_bijective hs)
 

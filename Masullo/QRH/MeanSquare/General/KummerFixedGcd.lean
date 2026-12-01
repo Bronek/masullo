@@ -124,7 +124,7 @@ def kummerFixedGcdData {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ} (hs : Squa
   θ h b := goodIdealCharacter x B π b h
   phase _ _ := (goodIdealCharacter_entries x B π s₀).norm_le _ _
 
-/-- The corrected (12a) on the five arithmetic sums for the Kummer matrix. The
+/-- The corrected [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4") on the five arithmetic sums for the Kummer matrix. The
 only input about the two small matrices is their respective sieve bounds in Q.
 The constant from the kernels depends on the field, bad set and fixed transforms. -/
 theorem kummerFixedGcdEstimate (ht : KummerTameConductor S x B.local)

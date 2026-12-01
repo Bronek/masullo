@@ -45,8 +45,8 @@ variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 local notation "s₀" => badRadical S
 local notation "β" => fun a b => goodIdealCharacter x B π b a
 
-/-- The bound for the actual pair integrals in (9), before using the divisor
-bound and the transposed cutoff (13). -/
+/-- The bound for the actual pair integrals in [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4"), before using the divisor
+bound and the transposed cutoff [(13)](../../../../docs/gl-sieve/report.md#eq-13 "Report, §5"). -/
 theorem sum_pairIntegral_le (ht : KummerTameConductor S x B.local)
     {g : 𝓘} (hg : Squarefree g) (hgs : IsCoprime g s₀) {P M K L T : ℝ}
     (hP : 0 ≤ P) (hM : 0 < M) (hK : 0 < K) (hL : 0 ≤ L)

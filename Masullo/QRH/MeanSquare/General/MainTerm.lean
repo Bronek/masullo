@@ -1,6 +1,6 @@
 import Masullo.QRH.MeanSquare.General.DivisorSeparation
 
-/-! # Cancellation of the two half-moments at fixed gcd, equation (14) -/
+/-! # Cancellation of the two half-moments at fixed gcd, equation [(14)](../../../../docs/gl-sieve/report.md#eq-14 "Report, §5") -/
 
 noncomputable section
 
@@ -136,7 +136,7 @@ lemma norm_eulerPhi_le {x : 𝓘} (hx : Squarefree x) : ‖eulerPhi x‖ ≤ 1 :
   constructor <;> linarith
 
 open Classical in
-/-- Report (14). Splitting `a = h d`, the bracket is minus the rows with `N h ≤ K < N(h d)`. -/
+/-- In [(14)](../../../../docs/gl-sieve/report.md#eq-14 "Report, §5"), splitting `a = h d` expresses the bracket as minus the rows with `N h ≤ K < N(h d)`. -/
 theorem bracket_eq {g : 𝓘} (hgs : Squarefree g) (hgc : IsCoprime g s) (K : ℝ) (hK : 0 ≤ K) (χ : 𝓘 →*₀ ℂ)
     (hχ : ∀ p ∈ (normalizedFactors g).toFinset, χ p ^ 2 = 1) :
     (∑ e ∈ idealDivisors g, mu e * halfChar χ e) *

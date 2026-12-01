@@ -42,7 +42,7 @@ variable (π : ∀ v : HeightOneSpectrum (𝓞 k), (v.adicCompletion k)ˣ)
 variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 local notation "s₀" => badRadical S
 
-/-- A compactly supported majorant bounds (9) at every K. For P < 1 the
+/-- A compactly supported majorant bounds [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4") at every K. For P < 1 the
 shell has at most one element, giving the diagonal estimate O(M). -/
 theorem fixedGcd_primalBound {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) :
     ∃ C ≥ (0:ℝ), ∀ {M : ℝ}, 1 ≤ M → ∀ (N K : ℝ) (g : 𝓘)

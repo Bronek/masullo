@@ -18,7 +18,7 @@ variable (π : ∀ v : HeightOneSpectrum (𝓞 k), (v.adicCompletion k)ˣ)
 variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 local notation "s₀" => badRadical S
 
-/-- Equation (16) for the Kummer comparison at every input shell exponent
+/-- Equation [(16)](../../../../docs/gl-sieve/report.md#eq-16 "Report, §5") for the Kummer comparison at every input shell exponent
 between 1 and 2. The sums over gcds and profiles are taken before the supremum
 over coefficients. -/
 theorem kummerTheoremFourThree {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
@@ -30,8 +30,8 @@ theorem kummerTheoremFourThree {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {H : �
   fourThree_of_propositionFiveTwo x B π S ht hW hα hα₂ hE
     (kummerPropositionFiveTwo x B π S hW fe summ ht ray recip hα.le hE)
 
-/-- Inequality (1) for the primitive Kummer comparison, with both cutoffs real.
-The improvement step in the iteration is the proved fixed-gcd estimate (15). -/
+/-- Inequality [(1)](../../../../docs/gl-sieve/report.md#eq-1 "Report, §1") for the primitive Kummer comparison, with both cutoffs real.
+The improvement step in the iteration is the proved fixed-gcd estimate [(15)](../../../../docs/gl-sieve/report.md#eq-15 "Report, §5"). -/
 theorem kummerFamilySieve {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (fe : QuadraticHeckeSummation k W H) (summ : SquareWeightSummation k W H J)
     (ht : KummerTameConductor S x B.local) (ray : KummerRayRealisation x B π S)
@@ -51,13 +51,13 @@ theorem comparisonPrimeParameter_spec {c : 𝓘} (hc : c ≠ 0) :
     PrimeParameters (comparisonBadPlaces hc) (comparisonPrimeParameter hc) :=
   (exists_primeParameters hc).choose_spec.choose_spec
 
-/-- Inequality (1) for every Definition 1 family at a nonzero modulus of a number
+/-- Inequality [(1)](../../../../docs/gl-sieve/report.md#eq-1 "Report, §1") for every Definition 1 family at a nonzero modulus of a number
 field. The cited Kummer conductor, ray character and reciprocity results apply to
 any `S` and `x` satisfying the two conditions in `comparisonPrimeParameter_spec hc`.
 In this application `B` gives the local Hilbert symbols, and `π v` is a uniformiser
 of the completion at each finite place `v`.
-For every `W` satisfying `IsSieveWeight W`, the archimedean appendix gives kernels
-`H` and `J` satisfying both summation hypotheses. This applies to the weight chosen here.
+For every `W` satisfying `IsSieveWeight W`, the archimedean appendix constructs kernels
+`H` and `J` satisfying both summation hypotheses in [(A2)](../../../../docs/gl-sieve/archimedean.md#eq-a2 "Archimedean, §1") and [(A3)](../../../../docs/gl-sieve/archimedean.md#eq-a3 "Archimedean, §1")–[(A6)](../../../../docs/gl-sieve/archimedean.md#eq-a6 "Archimedean, §1"). This applies to the weight chosen here.
 It suffices that there exist `B`, `π`, `H` and `J` satisfying the hypotheses together,
 since the conclusion `Comparison.FamilySieve c χ` is independent of all four.
 The constant can depend on the family. The two ray class hypotheses occur only

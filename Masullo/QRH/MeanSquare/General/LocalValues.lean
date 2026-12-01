@@ -92,7 +92,7 @@ when each local square-class group is finite. -/
 theorem finiteLocalProfiles {ι : Type*} (S : Finset ι) (V : ι → Type*) [∀ i, Finite (V i)] :
     Finite ((p : S) → V p) := Pi.finite
 
-/-- Formula (2), for local components of a pair of quadratic characters. On the
+/-- Formula [(2)](../../../../docs/gl-sieve/report.md#eq-2 "Report, §2"), for local components of a pair of quadratic characters. On the
 bad set the product is unramified. Outside it at least one factor is unramified.
 Every common-ramification cancellation at a bad prime uses the uniformiser signs. -/
 theorem badPrimeSeparation {A : 𝓘 → Type*} [∀ p, CommGroup (A p)]

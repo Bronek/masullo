@@ -8,9 +8,8 @@ open Classical NumberField Ideal Finset
 
 namespace Masullo.QRH.MeanSquare.General
 
-/-- The part of the Mellin estimate (A6) used by the finite error sums. The input
-is `J(exp y)` and its first two derivatives. See the supplied general report,
-archimedean appendix (A5)–(A6), derived there using Stirling's formula. -/
+/-- The part of the Mellin estimate [(A6)](../../../../docs/gl-sieve/archimedean.md#eq-a6 "Archimedean, §1") used by the finite error sums. The input
+is `J(exp y)` and its first two derivatives. Section 1 of the archimedean appendix derives [(A5)](../../../../docs/gl-sieve/archimedean.md#eq-a5 "Archimedean, §1")–[(A6)](../../../../docs/gl-sieve/archimedean.md#eq-a6 "Archimedean, §1") using Stirling's formula. -/
 def LogKernelBound (J : ℝ → ℂ) (r : ℕ) (C : ℝ) : Prop :=
   let F := fun y => J (Real.exp y)
   ContDiff ℝ 2 F ∧ ∀ y : ℝ,
@@ -48,7 +47,7 @@ variable (Q : ErrorBlock s H)
 def secondaryIndices (K : Type) [Field K] [NumberField K] (L : ℝ) : Finset (Ideal (𝓞 K)) :=
   (idealsLe K L).erase 0
 
-/-- `C₁` in §4, before multiplying by the two logarithmic column phases. -/
+/-- `C₁` in the proof of [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"), before multiplying by the two logarithmic column phases. -/
 def secondaryScale (M E x : ℝ) (a d j : 𝓘) :=
   (absNorm j : ℝ) * Q.P * √(E/(M*(x*absNorm a))) / absNorm d
 
@@ -80,7 +79,7 @@ lemma secondaryScale_lower {M E x S Ξ : ℝ} (hM : 0 < M) (hE : 0 < E) (hx : 0 
          mul_le_mul (le_mul_of_one_le_left hP.le hNj) hs (by positivity) (by positivity)
 
 /-- Back on the original column shell the logarithmic argument is exactly
-`N(j) √(E N(bc)/(M N(a₁a))) / N(d)`, the argument of `J₁` in (11). -/
+`N(j) √(E N(bc)/(M N(a₁a))) / N(d)`, the argument of `J₁` in [(11)](../../../../docs/gl-sieve/report.md#eq-11 "Report, §4"). -/
 theorem secondaryScale_on_shell {M E x : ℝ} (hM : 0 < M) (hE : 0 < E) (hx : 0 < x)
     {a b c d j : 𝓘} (ha : a ≠ 0) (hd : d ≠ 0) (hj : j ≠ 0)
     (hb : b ∈ shell s Q.P) (hc : c ∈ shell s Q.P) :

@@ -93,7 +93,7 @@ def restricted (R : DivisorRange) (u : ℝ) (q : ℕ) (c : 𝓘 → 𝓘 → ℂ
     ∑ d ∈ idealDivisors (p.1*p.2), mu d *
       (if R.contains (u*absNorm d) then c a d / (absNorm d : ℂ)^q else 0)
 
-/-- Restricted divisor sum in (12a). The majorant only runs over dyadic pairs
+/-- Restricted divisor sum in [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"). The majorant only runs over dyadic pairs
 meeting the exact divisor range. In particular an empty range allows `W = 0`. -/
 theorem restricted_le (hH : MultiplicativeEntries s H)
     (R : DivisorRange) {u : ℝ} (hu : 0 < u) (q : ℕ) (c : 𝓘 → 𝓘 → ℂ)

@@ -40,7 +40,7 @@ variable (x : Ideal (𝓞 k) → kˣ) (B : SquarePairings k)
 variable (π : ∀ v : HeightOneSpectrum (𝓞 k), (v.adicCompletion k)ˣ)
 variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 
-/-- The unrestricted kernel before subtracting the small squarefree part in (9).
+/-- The unrestricted kernel before subtracting the small squarefree part in [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4").
 The dual scale and leading factor retain the norm of the specific divisor of
 `sg`. The absolute bound is uniform even when that divisor meets the conductor. -/
 theorem kummerPairSummation {W H : ℝ → ℂ} (fe : QuadraticHeckeSummation k W H)

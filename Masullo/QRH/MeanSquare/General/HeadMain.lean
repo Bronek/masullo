@@ -55,7 +55,7 @@ private lemma poisson_sqrt {M E F : ℝ} (hM : 0 < M) (hE : 0 < E) (hF : 0 < F) 
   simp [h₁,h₂,mul_comm]
 
 /-- The difference of the dual and direct integrals is precisely the bracket
-on the left of (14), including its common residue and Euler factors. -/
+on the left of [(14)](../../../../docs/gl-sieve/report.md#eq-14 "Report, §5"), including its common residue and Euler factors. -/
 theorem integralHead_difference {s g f : 𝓘} (hs : Squarefree s) (hg : Squarefree g) (hf : Squarefree f)
     (hgs : IsCoprime g s) (hgf : IsCoprime (s*g) f) (Ψ : 𝓘 →*₀ ℂ)
     (hΨ : ∀ p ∈ (normalizedFactors s).toFinset, Ψ p^2 = 1)

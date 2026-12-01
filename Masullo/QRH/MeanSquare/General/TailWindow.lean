@@ -1,6 +1,6 @@
 import Masullo.QRH.MeanSquare.General.GcdExpansion
 
-/-! # Uniform separation of the first dual tail in the cutoff window (10) -/
+/-! # Uniform separation of the first dual tail in the cutoff window [(10)](../../../../docs/gl-sieve/report.md#eq-10 "Report, §4") -/
 
 noncomputable section
 open Classical NumberField Ideal Finset Filter
@@ -18,7 +18,7 @@ theorem shellProduct_bounds {s : 𝓘} {P : ℝ} (hP : 0 ≤ P) {p : 𝓘 × �
   simp only [map_mul,Nat.cast_mul,sq]
   exact ⟨mul_le_mul la.le lb.le hP (by positivity),mul_le_mul ua ub (by positivity) (by positivity)⟩
 
-/-- Above a field-dependent threshold in (10), K/X exceeds R^t uniformly for
+/-- Above a field-dependent threshold in [(10)](../../../../docs/gl-sieve/report.md#eq-10 "Report, §4"), K/X exceeds R^t uniformly for
 every coprime column pair and every divisor of sg. Here 2t ≤ ν. -/
 theorem dualTail_window (s : 𝓘) {ν t : ℝ} (ht : 0 < t) (htν : 2*t ≤ ν) :
     ∃ R₀ : ℝ, ∀ {M N K : ℝ}, 1 ≤ M → 1 ≤ N → R₀ ≤ 2*M*N → N^2/M*(M*N)^ν ≤ K →

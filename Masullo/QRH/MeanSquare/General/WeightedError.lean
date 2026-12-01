@@ -142,7 +142,7 @@ private lemma sum_blocks_le {ι : Type*} (A : Finset ι) (n : ℕ) (f : ι → �
     _ = _ := by simp [sq, mul_assoc]
 
 open Classical in
-/-- Weighted divisor sum in (12a), for any row and divisor weight independent of the
+/-- Weighted divisor sum in [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"), for any row and divisor weight independent of the
 two columns. An admissible upper bound `Wt` for the weighted geometric means may be
 taken over just the dyadic pairs where the weight is supported. -/
 theorem weightedError (hH : MultiplicativeEntries s H)

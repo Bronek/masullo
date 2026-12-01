@@ -1,7 +1,7 @@
 import Masullo.QRH.MeanSquare.General.KummerSummation
 import Masullo.QRH.MeanSquare.General.SquareSlices
 
-/-! # The direct and dual heads of the reduced-pair kernel in (9) -/
+/-! # The direct and dual heads of the reduced-pair kernel in [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4") -/
 
 noncomputable section
 
@@ -57,7 +57,7 @@ variable (x : Ideal (𝓞 k) → kˣ) (B : SquarePairings k)
 variable (π : ∀ v : HeightOneSpectrum (𝓞 k), (v.adicCompletion k)ˣ)
 variable (S : Finset (HeightOneSpectrum (𝓞 k)))
 
-/-- The kernel of (9) at a supported reduced pair equals the dual heads plus
+/-- The kernel of [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4") at a supported reduced pair equals the dual heads plus
 the first dual tails minus the direct head. Each dual scale retains N(e). -/
 theorem kummerCutoffIdentity {W H : ℝ → ℂ} (fe : QuadraticHeckeSummation k W H)
     (ht : KummerTameConductor S x B.local) (ray : KummerRayRealisation x B π S)
@@ -103,7 +103,7 @@ theorem kummerCutoffIdentity {W H : ℝ → ℂ} (fe : QuadraticHeckeSummation k
   change M*absNorm j.val/((absNorm e : ℝ)*F) = (absNorm j.val : ℝ)/((absNorm e : ℝ)*F/M)
   field_simp
 
-/-- Rapid decay in (8) for H(x²) gives rapid decay for H at every integer order. -/
+/-- Rapid decay in [(8)](../../../../docs/gl-sieve/report.md#eq-8 "Report, §4") for H(x²) gives rapid decay for H at every integer order. -/
 theorem rapid_dualWeight {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (summ : SquareWeightSummation k W H J) : RapidAtInfinity H := by
   intro n

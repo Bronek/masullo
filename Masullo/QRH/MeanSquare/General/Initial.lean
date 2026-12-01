@@ -18,7 +18,7 @@ local notation "s₀" => badRadical S
 local notation "β" => fun a b => goodIdealCharacter x B π b a
 
 /-- The base of the exponent iteration. Splitting into local profiles ensures
-that every distinct pair uses (7) at exactly the reduced conductor. -/
+that every distinct pair uses [(7)](../../../../docs/gl-sieve/report.md#eq-7 "Report, §4") at exactly the reduced conductor. -/
 theorem kummerInitialExponent {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {H : ℝ → ℂ}
     (fe : QuadraticHeckeSummation k W H) (ht : KummerTameConductor S x B.local)
     (ray : KummerRayRealisation x B π S) : ShellExponent s₀ β 2 := by

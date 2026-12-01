@@ -85,7 +85,7 @@ local notation "β" => fun a b => goodIdealCharacter x B π b a
 
 def kummerProfile (b : 𝓘) (v : S) := kummerClass x b v.val
 
-/-- The local sum in (9), including the original coefficients at class u. -/
+/-- The local sum in [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4"), including the original coefficients at class u. -/
 def fixedGcdSum (W : ℝ → ℂ) (M N K : ℝ) (g : 𝓘)
     (u : (v : S) → Units.ModPow (v.val.adicCompletion k) 2) (z : 𝓘 → ℂ) : ℂ :=
   let w := reducedCoeff s₀ N (kummerProfile x S) g u z
@@ -93,7 +93,7 @@ def fixedGcdSum (W : ℝ → ℂ) (M N K : ℝ) (g : 𝓘)
     largePart (squarefree_badRadical S) K (fun a => if IsCoprime a (s₀*g) then
       kummerIdealCharacter x B π (p.1*p.2) a * W (absNorm a/M) else 0)
 
-/-- The smoothed square in one class equals the sum of the actual kernels (9). -/
+/-- The smoothed square in one class equals the sum of the actual kernels [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4"). -/
 theorem smoothedClass_eq_gcdSum (ht : KummerTameConductor S x B.local)
     {W : 𝓢(ℝ,ℂ)} (hW : IsSieveWeight W) {M N : ℝ} (hM : 0 < M) (hN : 0 ≤ N)
     (K : ℝ) (u : (v : S) → Units.ModPow (v.val.adicCompletion k) 2) (z : 𝓘 → ℂ) :

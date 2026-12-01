@@ -1,6 +1,6 @@
 import Masullo.QRH.MeanSquare.General.SecondaryKernel
 
-/-! # The five finite errors at fixed gcd, in separated form (12a) -/
+/-! # The five finite errors at fixed gcd, in separated form [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4") -/
 
 noncomputable section
 
@@ -91,7 +91,7 @@ def outerScale (i : FixedGcdError) (e : 𝓘) : ℝ :=
   | .dualConstant => D.M / (Q.P*absNorm e)
   | .directExcess | .directSecondary => √(D.M/Q.B) / absNorm e
 
-/-- `ω_i` of the table preceding (12a). -/
+/-- `ω_i` of the table preceding [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"). -/
 def weight (i : FixedGcdError) (e : 𝓘) (u v : ℕ) : ℝ :=
   D.outerScale i e * (if i = .dualConstant then √(divisorScale u v) else (√(divisorScale u v))⁻¹)
 
@@ -111,7 +111,7 @@ def v (e a₁ : 𝓘) (b : 𝓘) := D.w b * D.θ (e*a₁) b
 
 def v' (e a₁ : 𝓘) (b : 𝓘) := star (D.w b) * D.θ (e*a₁) b
 
-/-- After (2) and divisor allocation, `e` denotes the dual divisor of `sg` or the direct
+/-- After [(2)](../../../../docs/gl-sieve/report.md#eq-2 "Report, §2") and divisor allocation, `e` denotes the dual divisor of `sg` or the direct
 divisor `d₀`. The latter carries its own Möbius sign outside the remaining divisor sum. -/
 def piece (i : FixedGcdError) (e a₁ : 𝓘) : ℂ :=
   let E := (absNorm e : ℝ)
@@ -275,7 +275,7 @@ theorem piece_le (hH : MultiplicativeEntries s H) (i : FixedGcdError) {e a₁ : 
     linear_combination Q.cost * (√(D.M/Q.B)/(absNorm e : ℝ)) *
       ((secondaryIndices k D.Lsec).card * (D.C*D.logLoss)) * W' * hconj
 
-/-- (12a) for the five separated finite errors. The dyadic maximum is expressed
+/-- [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4") for the five separated finite errors. The dyadic maximum is expressed
 by an arbitrary nonnegative majorant on its exact range; zero works for an empty
 range. The two finite cardinalities count the outer divisor and bad-prime part. -/
 theorem fixedGcdErrors_le (hH : MultiplicativeEntries s H) (i : FixedGcdError)
@@ -296,7 +296,7 @@ theorem fixedGcdErrors_le (hH : MultiplicativeEntries s H) (i : FixedGcdError)
        _ = _ := by simp [mul_assoc]
 
 include D in
-/-- The two squarefree-part counts in (12a). -/
+/-- The two squarefree-part counts in [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"). -/
 lemma card_firstDivisors (i : FixedGcdError) :
     (firstDivisors (s := s) i).card =
       if i.dual then 2^(UniqueFactorizationMonoid.normalizedFactors s).toFinset.card else 1 := by
@@ -366,7 +366,7 @@ lemma kernelCost_le (i : FixedGcdError) {R : ℝ} (hR : 1 ≤ R) (hΞR : D.Ξ �
          _ = (1*k₀) * ((secondaryIndices k D.Lsec).card * (1+Real.log R)^D.r) := by ring
          _ ≤ _ := mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right (le_max_left _ _) hk₀).trans hk₃) (by positivity)
 
-/-- The simultaneous fixed-gcd estimate (12a) with all five weights and range tests,
+/-- The simultaneous fixed-gcd estimate [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4") with all five weights and range tests,
 the secondary ideal count and the power of `1+log R`. The only occurrence of the
 matrix norm is its geometric mean in the maximum majorised by `W`. -/
 theorem fixedGcdEstimate (hH : MultiplicativeEntries s H) (i : FixedGcdError)

@@ -77,8 +77,8 @@ lemma reduced_profile {N : ℝ} (hN : 0 ≤ N) {g b c : 𝓘} (hg : g ≠ 0) (hb
   have eq := congrFun ((reduced_support x S hN hw).2.trans (reduced_support x S hN hv).2.symm) ⟨v,hvS⟩
   exact mul_left_cancel ((kummerClass_mul x hg hb v).symm.trans (eq.trans (kummerClass_mul x hg hc v)))
 
-/-- Expansion of (9) on a full gcd fibre. The errors are the five arithmetic
-sums of (12a), and the right side counts every truncation remainder with its
+/-- Expansion of [(9)](../../../../docs/gl-sieve/report.md#eq-9 "Report, §4") on a full gcd fibre. The errors are the five arithmetic
+sums of [(12a)](../../../../docs/gl-sieve/report.md#eq-12a "Report, §4"), and the right side counts every truncation remainder with its
 original coefficient. -/
 theorem fixedGcdExpansion {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (fe : QuadraticHeckeSummation k W H) (summ : SquareWeightSummation k W H J)

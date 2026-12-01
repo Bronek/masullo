@@ -56,7 +56,7 @@ def cutSquareTerm (A c : ℂ) (J : ℝ → ℂ) (a V Y Z L : ℝ) : ℂ :=
 private lemma norm_ge_one (a : 𝓘₊) : 1 ≤ (absNorm a.val : ℝ) := by
   exact_mod_cast Nat.one_le_iff_ne_zero.mpr (absNorm_eq_zero_iff.not.mpr a.property)
 
-/-- Truncation of (8) at one divisor. Every positive integral power saving in Ξ
+/-- Truncation of [(8)](../../../../docs/gl-sieve/report.md#eq-8 "Report, §4") at one divisor. Every positive integral power saving in Ξ
 is available uniformly in the scales and in the choice of divisor. -/
 theorem squareTerm_remainder {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (hs : SquareWeightSummation k W H J) (i : Bool) (n : ℕ) :
@@ -116,7 +116,7 @@ theorem squareTerm_remainder {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     exact ((le_mul_of_one_le_left (norm_nonneg _) hu₁).trans ht).trans
       ((div_le_div_of_nonneg_left hA (by positivity) (pow_le_pow_left₀ hΞ₀.le harg _)).trans hA')
 
-/-- Equation (11) truncated in the three divisor ranges. The count of divisors is
+/-- Equation [(11)](../../../../docs/gl-sieve/report.md#eq-11 "Report, §4") truncated in the three divisor ranges. The count of divisors is
 explicit, and the implicit tail constant is independent of the ideal. -/
 theorem coprimeSquareTruncation {W H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (hs : SquareWeightSummation k W H J) (i : Bool) (n : ℕ) :
