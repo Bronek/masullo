@@ -277,12 +277,18 @@ nonzero modulus and applies the previously proved transfer. It additionally uses
 `Comparison.SquarefreeConductorQuotients` and `Comparison.UnramifiedTwistEvaluation`
 from the ray class results of Milne cited above. The Lean constant depends on the family
 through the representatives and their conductors in `familySieve_acrossModuli`.
-`General.numberFieldFamilySieve_linear` gives the bound with factor $C_{k,c,\varepsilon}L$
-by applying target reciprocity to a starred index and a coprime prime of recurrent colour.
+
+`General.numberFieldFamilySieve_linear` assumes full GL Definition 1 for primitive quadratic
+ray characters of trivial infinite type. It derives `Comparison.RecurrentComparison` from
+that family hypothesis and applies `General.numberFieldFamilySieve_recurrent` to obtain the
+factor $C_{k,c,\varepsilon}L$. Here $L$ counts distinct sign rows on recurrent colours.
+On paper, §3 obtains the comparison data using the two recurrent-prime conditions of §1.
+That deduction from conditions 1–2 remains unformalised.
+[Recurrent-prime hypotheses, §1](docs/gl-sieve/report.md#sec-1) ·
 [Uniform estimate, §1, (L1)–(L2)](docs/gl-sieve/linear.md#eq-l1) ·
-[Prime columns, §3, (L3)](docs/gl-sieve/linear.md#eq-l3). Here $L$ counts the distinct
-reciprocity sign rows on colours occurring at infinitely many prime ideals. The transfer uses
-`Comparison.FiniteQuadraticTwists` and `Comparison.UnramifiedTwistEvaluation`.
+[Prime columns, §3, (L3)](docs/gl-sieve/linear.md#eq-l3)
+
+The transfer uses `Comparison.FiniteQuadraticTwists` and `Comparison.UnramifiedTwistEvaluation`.
 The Kummer sieve at half the requested exponent and the ideal divisor bound control
 the rows at the conductor of each twist.
 [General sieve](Masullo/QRH/MeanSquare/General/Sieve.lean) ·

@@ -209,11 +209,12 @@ and all real cutoffs M, N ≥ 1. [Field specialisations](Masullo/QRH/MeanSquare/
 ## The quadratic large sieve over a number field
 
 For each number field k, nonzero modulus c and ε > 0, `General.numberFieldFamilySieve_linear`
-gives one constant C for every Definition 1 family χ at c, under the named inputs in CREDITS.
+gives one constant C for every family χ at c satisfying full GL Definition 1, under the named
+inputs in CREDITS. The predicate `IsQuadraticHeckeFamily` requires trivial infinite type.
 Each input requires a deduction from the cited printed results; these deductions are unformalised.
-By `Comparison.signRowCount_eq_recurrentRows`, L counts the distinct reciprocity sign rows
-on colours attained by infinitely many prime ideals outside c. For all real M, N ≥ 1
-and all complex coefficients z,
+Under the same family hypothesis, `Comparison.signRowCount_eq_recurrentRows` identifies L with
+the number of distinct reciprocity sign rows on colours attained by infinitely many prime ideals
+outside c. For all real M, N ≥ 1 and all complex coefficients z,
 
 $$
 \sum_{\mathrm N a\le M}^{*}\left|\sum_{\mathrm N b\le N}^{*}z_b\chi_b(a)\right|^2
@@ -226,8 +227,13 @@ the tame conductor, ray realisation, Kummer reciprocity and the short-interval
 prime ideal count. The linear transfer uses the finite list of quadratic twists unramified
 outside the fixed bad places and the ideal evaluation rule. Once the bad-prime part of the
 row is fixed, each column contributes to at most as many row parts as it has divisors.
-The ideal divisor bound absorbs this cost at ε/2. The comparison tests target reciprocity
-only between a starred index and a coprime prime of recurrent colour.
+The ideal divisor bound absorbs this cost at ε/2.
+
+The proof on paper uses reciprocity only between a starred index and a coprime prime of
+recurrent colour, and tests product conductors only on distinct primes of the same recurrent
+colour. In Lean, `General.numberFieldFamilySieve_recurrent` takes `Comparison.RecurrentComparison`
+as a hypothesis. The deduction of the comparison data from conditions 1–2 of §1 remains
+unformalised. [Recurrent-prime hypotheses, §1](docs/gl-sieve/report.md#sec-1) ·
 [Uniform estimate, §1, (L1)–(L2)](docs/gl-sieve/linear.md#eq-l1) ·
 [Twisted row identity, §5, (L5)](docs/gl-sieve/linear.md#eq-l5)
 

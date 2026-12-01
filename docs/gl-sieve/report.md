@@ -1,6 +1,6 @@
 # A quadratic large sieve for abstract Hecke families
 
-The theorem below bounds the family dependence by the number of distinct reciprocity sign rows. The Lean theorem `General.numberFieldFamilySieve_linear` gives the same linear dependence under its stated analytic and arithmetic hypotheses. [Formal statement and hypotheses](../../README.md#the-quadratic-large-sieve-over-a-number-field)
+The proof in §3 bounds the family dependence by the number of distinct reciprocity sign rows using conditions 1–2 of §1. In Lean, `General.numberFieldFamilySieve_linear` and `Comparison.signRowCount_eq_recurrentRows` assume full Goldmakher–Louvel Definition 1 for primitive quadratic ray characters of trivial infinite type. This includes a multiplicative class map to a finite group, reciprocity for every coprime starred pair, and the product-conductor axiom for every such pair of equal class. Under the stated analytic and arithmetic inputs, `General.numberFieldFamilySieve_recurrent` accepts the comparison data `Comparison.RecurrentComparison` directly. The passage from conditions 1–2 to the comparison used in §3 has been proved only on paper. [Formal statements and hypotheses](../../README.md#the-quadratic-large-sieve-over-a-number-field)
 
 Throughout these notes GL denotes L. Goldmakher and B. Louvel, *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2. [GL, §§1–7](https://arxiv.org/pdf/1112.1642v2)
 
