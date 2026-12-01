@@ -56,6 +56,8 @@ field. The cited Kummer conductor, ray character and reciprocity results apply t
 any `S` and `x` satisfying the two conditions in `comparisonPrimeParameter_spec hc`.
 In this application `B` gives the local Hilbert symbols, and `π v` is a uniformiser
 of the completion at each finite place `v`.
+For every `W` satisfying `IsSieveWeight W`, the archimedean appendix gives kernels
+`H` and `J` satisfying both summation hypotheses. This applies to the weight chosen here.
 The constant can depend on the family. The two ray class hypotheses occur only
 in transferring the comparison estimate across moduli. -/
 theorem numberFieldFamilySieve {c : 𝓘} (hc : c ≠ 0)
