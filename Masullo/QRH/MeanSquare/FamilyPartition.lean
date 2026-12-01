@@ -12,35 +12,6 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "I" => Ideal (𝓞 K)
 local notation "Char" => I →*₀ ℂ
 
-theorem eventually_recurrent {α G : Type} [Finite G] (cl : α → G) :
-    ∀ᶠ q in cofinite, ∃ᶠ l in cofinite, cl l = cl q := by
-  have h : ∀ᶠ q in cofinite, ∀ i, cl q = i → ∃ᶠ l in cofinite, cl l = i := by
-    apply eventually_all.mpr
-    intro i
-    by_cases hi : ∃ᶠ l in cofinite, cl l = i
-    · exact Eventually.of_forall fun _ _ => hi
-    · filter_upwards [not_frequently.mp hi] with q hq using fun he => (hq he).elim
-  filter_upwards [h] with q hq using hq _ rfl
-
-private theorem eventually_prime_support (eval : UnramifiedTwistEvaluation K) {c : I} (hc : c ≠ 0)
-    {χ : I → Char} {f : I → I} (hχ : IsQuadraticHeckeFamily c χ f) :
-    ∀ᶠ q : PrimeIndex K in cofinite, ∀ p : PrimeIndex K, Good c p.val →
-      (χ q.val p.val = 0 ↔ ¬ IsCoprime p.val q.val) := by
-  obtain ⟨G, _, _, cl, sg, _, _, _, law⟩ := hχ.2
-  filter_upwards [eventually_recurrent (fun q : PrimeIndex K => cl q.val), PrimeIndex.eventually_isCoprime hc]
-    with q hrec hq
-  exact recurrent_prime_support eval hc hχ cl sg
-    (fun a b ha hb => law a b ha.1 ha.2 hb.1 hb.2) q ⟨q.property.irreducible.squarefree,hq⟩ hrec
-
-private theorem transpose_sq {c : I} (hc : c ≠ 0) {χ : I → Char} {f : I → I}
-    (hχ : IsQuadraticHeckeFamily c χ f) {b : I} (hb : Good c b) :
-    ∀ᶠ q : PrimeIndex K in cofinite, χ q.val b ^ 2 = 1 := by
-  obtain ⟨G, _, _, cl, sg, _, _, hs, hr⟩ := hχ.2
-  filter_upwards [PrimeIndex.eventually_isCoprime hc, PrimeIndex.eventually_isCoprime hb.1.ne_zero,
-    PrimeIndex.eventually_isCoprime (hχ.1 _ hb.1 hb.2).1.1.1] with q hqc hqb hqf
-  have e := (hχ.1 _ hb.1 hb.2).2 q.val q.property.ne_zero hqf
-  rwa [(hr _ _ hb.1 hb.2 q.property.irreducible.squarefree hqc hqb.symm).1, mul_pow, hs, mul_one] at e
-
 /-- Target information used by the linear transfer. Reciprocity is needed only
 at almost every prime, through the finite sign rows and the transpose values
 in [§4, (L4)](../../../docs/gl-sieve/linear.md#eq-l4). -/
@@ -51,11 +22,20 @@ structure RecurrentComparison (c : I) (χ : I → Char) (f : I → I) : Prop whe
   transpose : ∀ b, Good c b → ∀ᶠ q : PrimeIndex K in cofinite, χ q.val b ^ 2 = 1
   rows : (signRow χ '' {b | Good c b}).Finite
 
+/-- Conditions 1–2 of [§1](../../../docs/gl-sieve/report.md#sec-1) supply the
+prime support, transpose values and finite sign rows used by the partition. -/
+theorem NarrowFamily.recurrentComparison (eval : UnramifiedTwistEvaluation K) {c : I} (hc : c ≠ 0)
+    {χ : I → Char} {f : I → I} {G : Type} [Finite G] {cl : I → G} {sign : G → G → ℂ}
+    (h : NarrowFamily c χ f cl sign) : RecurrentComparison c χ f := by
+  refine ⟨h.columns, ?_, fun _ hb => (h.eventual_values hc hb).mono fun _ hq => hq.1, h.signRows_finite hc⟩
+  filter_upwards [eventually_good_recurrent hc cl] with q hq
+  exact fun p hp => h.prime_support eval hc hq.1 hq.2 hp
+
 theorem recurrentComparison_of_quadratic (eval : UnramifiedTwistEvaluation K) {c : I} (hc : c ≠ 0)
     {χ : I → Char} {f : I → I} (family : IsQuadraticHeckeFamily c χ f) :
-    RecurrentComparison c χ f :=
-  ⟨family.1, eventually_prime_support eval hc family, fun _ => transpose_sq hc family,
-    signRows_finite hc family⟩
+    RecurrentComparison c χ f := by
+  obtain ⟨G, _, cl, sign, h⟩ := narrowFamily_of_quadratic family
+  exact h.recurrentComparison eval hc
 
 /-- The fixed divisor and the quotient of the two columns as a prime germ. -/
 def twistKey (s : I) (χ β : I → Char) (b : I) : I × PrimeGerm K :=
@@ -101,7 +81,7 @@ theorem card_twistKeys_recurrent {c s : I} (hc : c ≠ 0) (hs : s ≠ 0)
   let parts := (divisors s) ×ˢ rows ×ˢ models ×ˢ (univ : Finset V)
   have hθ : ∀ᶠ q : PrimeIndex K in cofinite, ∃ θ ∈ T, ∀ a, Good (c*s) a →
       χ q.val a = ((θ a : ℤ) : ℂ) * β q.val a := by
-    filter_upwards [hχ.support, eventually_prime_support eval hs hβ,
+    filter_upwards [hχ.support, (recurrentComparison_of_quadratic eval hs hβ).support,
       PrimeIndex.eventually_isCoprime hc,PrimeIndex.eventually_isCoprime hs] with q h₁ h₂ hqc hqs
     have sf := q.property.irreducible.squarefree
     exact hT _ _ _ _ (hχ.columns _ sf hqc).1 (hβ.1 _ sf hqs).1 (hχ.columns.values_sq ⟨sf,hqc⟩)
