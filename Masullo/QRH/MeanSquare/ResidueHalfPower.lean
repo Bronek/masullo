@@ -83,9 +83,11 @@ def reduceUnit (p : PrimeIndex K) : (LocalIntegers p)ˣ →* ResidueUnits p :=
   Units.map (IsLocalRing.residue (LocalIntegers p)).toMonoidHom
 
 /-- Sharifi, Theorem 9.3.8, p. 197, specialised to a unit in the second
-argument. The cyclic residue group has order Np−1, divisible by n since
-μₙ lies in K and p is away from n. The embedding identifies the values with
-complex roots of unity. The order of the resulting character is proved below. -/
+argument. This specialisation requires μₙ ⊂ K. Away from n these roots
+reduce injectively into the residue units, so n divides their order Np−1.
+Requiring this divisibility at every p outside S forces every prime over n
+into S, since its residue characteristic divides Np. The embedding ι
+identifies the character values with complex roots of unity. -/
 def TameUnitFormula (A : RayData K X) : Prop :=
   ∀ p ∉ D.S, n ∣ Nat.card (ResidueUnits p) ∧
     ∃ ι : ResidueUnits p →* Circle, Function.Injective ι ∧ ∀ t : Kˣ,
