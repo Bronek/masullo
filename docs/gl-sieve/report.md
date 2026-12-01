@@ -1,6 +1,6 @@
 # A quadratic large sieve for abstract Hecke families
 
-The theorem below bounds the family dependence by the number of distinct reciprocity sign rows. The Lean theorem gives a family-dependent constant under eight hypotheses. [Formal statement and hypotheses](../../README.md#the-quadratic-large-sieve-over-a-number-field)
+The theorem below bounds the family dependence by the number of distinct reciprocity sign rows. The Lean theorem `General.numberFieldFamilySieve_linear` gives the same linear dependence under its stated analytic and arithmetic hypotheses. [Formal statement and hypotheses](../../README.md#the-quadratic-large-sieve-over-a-number-field)
 
 Throughout these notes GL denotes L. Goldmakher and B. Louvel, *A quadratic large sieve inequality over number fields*, arXiv:1112.1642v2. [GL, §§1–7](https://arxiv.org/pdf/1112.1642v2)
 
@@ -8,7 +8,12 @@ Throughout these notes GL denotes L. Goldmakher and B. Louvel, *A quadratic larg
 
 ## 1. The replacement theorem
 
-**Theorem.** Let $k$ be any number field, $\mathfrak c$ a nonzero integral ideal, and $(\chi_b,[\cdot],C)$ a quadratic Hecke family in the sense of Goldmakher–Louvel (GL), Definition 1. In axiom (3) take the primitive character inducing the product, as in GL §§2 and 6.1. Write $n$ for absolute ideal norm. Both stars below mean squarefree nonzero integral ideals prime to $\mathfrak c$, including the unit ideal. Then for $M,N\ge1,\ \varepsilon>0$,
+**Theorem.** Let $k$ be a number field and $\mathfrak c$ a nonzero integral ideal. A star denotes a squarefree nonzero integral ideal prime to $\mathfrak c$, including the unit. For each starred $b$ let $\chi_b$ be a primitive Hecke character of order dividing two, extended by zero at ideals meeting its conductor. Fix a colouring $[\cdot]$ of the starred ideals by a finite set $G$. A colour is *recurrent* if infinitely many prime ideals outside $\mathfrak c$ have that colour. Assume the following two conditions.
+
+1. There is a sign function $C$ on pairs of colours such that $\chi_b(q)=C([b],[q])\chi_q(b)$ for every starred $b$ and every prime $q\nmid b\mathfrak c$ of recurrent colour. This equality includes zero values.
+2. For distinct primes $q,q'\nmid\mathfrak c$ of the same recurrent colour the primitive character inducing $\chi_q\chi_{q'}$ has conductor $qq'$.
+
+Write $n$ for the absolute ideal norm. Then for $M,N\ge1,\ \varepsilon>0$,
 
 <a name="eq-1"></a>
 
@@ -18,11 +23,11 @@ $$
                  \sum_{n(b)\le N}^{*}|z_b|^2 .                                    \tag{1}
 $$
 
-One may take $L=|\operatorname{im}[\cdot]|$, in particular $L\le |G|$. A sharper choice is the number of distinct functions $u\mapsto C([b],u)$ on the colours $u$ occurring at infinitely many prime ideals, as $b$ ranges over starred columns. A *colour* means a value of the given class map. There is no class number or signature restriction. All constants apart from the displayed $L$ are independent of the family, its exceptional primes and its conductors. [GL, §1, Definition 1 and Theorem 1.1](https://arxiv.org/pdf/1112.1642v2) · [Published article](https://doi.org/10.1017/S0305004112000370)
+Take $L$ to be the number of distinct functions $u\mapsto C([b],u)$ on recurrent colours, as $b$ ranges over the starred indices. Thus $L\le |\operatorname{im}[\cdot]|\le |G|$. There is no class number or signature restriction. All constants apart from the displayed $L$ are independent of the family, its exceptional primes and its conductors. [GL, §1, Definition 1 and Theorem 1.1](https://arxiv.org/pdf/1112.1642v2) · [Published article](https://doi.org/10.1017/S0305004112000370)
 
 Thus the abstract definition implies the fixed-family theorem. The statement that fails is uniformity over all reciprocity laws at fixed $k,\mathfrak c$. In the rational example with $\mathfrak c=(4)$, delete the primes up to $X$ from each character index and record their parity and residue data in the class. The matrix up to $M=N=X$ consists entirely of ones. There are $\sim4X/\pi^2$ odd squarefree integers up to $X$, so the required constant is $\gg X^{1-2\varepsilon}$. Some family parameter must enter the uniform estimate. Optimal growth in $L$ is open here. [Rank-one construction in Lean](../../Masullo/QRH/MeanSquare/RationalRankOne.lean)
 
-**What the proof uses.** For the given family only two tests beyond being quadratic Hecke characters are used. Reciprocity must hold when one index is prime and the indices are coprime, including equality of their zero patterns. The primitive product must have conductor $pp'$ for *distinct prime indices of the same recurrent colour*. With these two tests and a finite colouring, the transfer in §3 needs neither the composite-index conductor axioms nor multiplicativity of the target's class map. The comparison family's class map $\ell$ is multiplicative, a property used in (9). Trivial infinite type can also be omitted for the given quadratic characters. The analytic proof below uses one auxiliary family with trivial infinite type, exact tame conductor and multiplicative Kummer parameters. Every abstract family is compared to this one after a bounded number of partitions. For the four residue-symbol families in §6, a simpler uniform statement also holds. For a fixed excluded set containing the dyadic primes, any assignment with exact conductor $b$ away from that set on squarefree indices $b$ prime to it satisfies the sieve with a constant depending only on the field, the excluded primes and the exponent. The conductor-ordered corollary in §3 proves this directly.
+**What the proof uses.** Every quadratic family in GL Definition 1 satisfies the two conditions above, taking the primitive character inducing a product as in GL §§2 and 6.1. The proof of (3) uses reciprocity with an auxiliary prime of the same recurrent colour. The partition in (4)–(5) uses it with a recurrent prime outside the fixed set $S$ of §2. The target colouring need not be multiplicative. The comparison family's class map $\ell$ is multiplicative, a property used in (9). Trivial infinite type can also be omitted for the given quadratic characters. The analytic proof below uses one auxiliary family with trivial infinite type, exact tame conductor and multiplicative Kummer parameters. Every abstract family is compared to this one after a bounded number of partitions. For the four residue-symbol families in §6, a simpler uniform statement also holds. For a fixed excluded set containing the dyadic primes, any assignment with exact conductor $b$ away from that set on squarefree indices $b$ prime to it satisfies the sieve with a constant depending only on the field, the excluded primes and the exponent. The conductor-ordered corollary in §3 proves this directly.
 
 <a name="sec-2"></a>
 
@@ -55,7 +60,7 @@ Outside $S$ there is at most one ramified factor at each prime, so the usual zer
 
 For now suppose the matrix $\beta_b(a)$ on squarefree good rows and columns satisfies (1) with a constant depending only on $k,S,\varepsilon$. Sections 4–5 prove this assertion independently of the abstract-family theorem.
 
-**Prime columns.** Call a prime outside $\mathfrak c$ recurrent if infinitely many primes outside $\mathfrak c$ have its colour. All but finitely many are recurrent. Fix a recurrent prime $q\notin S$, and any $p\nmid\mathfrak c$, including $p=q$. Choose $q'\ne p,q$ of the colour of $q$ outside the conductor of $\chi_p$. Since $\chi_p(q')\ne0$, reciprocity forces $\chi_{q'}(p)\ne0$. The primitive product of $\chi_q,\chi_{q'}$ has conductor $qq'$. Twisting by a character unramified at $p$ leaves the conductor exponent there unchanged. Hence $f(\chi_q)$ outside $\mathfrak c$ is exactly $q$. In particular $\chi_q$ is unramified at every prime of $S$ that could divide a starred index. Uniqueness of the quadratic inertia character at an odd prime gives
+**Prime columns.** Call a prime outside $\mathfrak c$ recurrent if infinitely many primes outside $\mathfrak c$ have its colour. All but finitely many are recurrent. Fix a recurrent prime $q\notin S$, and any $p\nmid\mathfrak c$, including $p=q$. Choose $q'\ne p,q$ of the colour of $q$ outside $S$ and the conductor of $\chi_p$. Since $\chi_p(q')\ne0$, reciprocity forces $\chi_{q'}(p)\ne0$. The primitive product of $\chi_q,\chi_{q'}$ has conductor $qq'$. Twisting by a character unramified at $p$ leaves the conductor exponent there unchanged. Hence $f(\chi_q)$ outside $\mathfrak c$ is exactly $q$. In particular $\chi_q$ is unramified at every prime of $S$ that could divide a starred index. Uniqueness of the quadratic inertia character at an odd prime gives
 
 <a name="eq-3"></a>
 
