@@ -4,10 +4,10 @@ import Masullo.QRH.MeanSquare.SieveGcd
 /-!
 # The edge cases of the local fixed-gcd sum
 
-`gl-note/repair/lemma72-corrected.md`, §§3–4. When `N / N g < 1` only the diagonal pair `b = c = g`
+The edge cases follow [§5, (15)](../../../docs/gl-sieve/report.md#eq-15). When `N / N g < 1` only the diagonal pair `b = c = g`
 survives and the local sum is `O(M)` times `localNormSq`. When `K < 1` every good row counts, and
 for `N / N g ≥ 1` the row sum of each pair is the complete sum of the reduced pair character,
-bounded by (5) after Möbius inversion of the conditions "prime to `6`" and "prime to `g`".
+bounded by [§4, (7)](../../../docs/gl-sieve/report.md#eq-7) after Möbius inversion of the conditions "prime to `6`" and "prime to `g`".
 -/
 
 noncomputable section
@@ -325,7 +325,7 @@ private lemma exists_norm_rowSum_le {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) 
     _ = _ := by ring
 
 open Classical in
-/-- `K < 1` with `P ≥ 1`: the complete row sum, by (5) for the reduced pair character. -/
+/-- `K < 1` with `P ≥ 1`: the complete row sum, by [§4, (7)](../../../docs/gl-sieve/report.md#eq-7) for the reduced pair character. -/
 theorem norm_localSum_le_of_K_lt_one {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) {η : ℝ}
     (hη : 0 < η) :
     ∃ C ≥ (0 : ℝ), ∀ M N K : ℝ, 1 ≤ M → 1 ≤ N → K < 1 →

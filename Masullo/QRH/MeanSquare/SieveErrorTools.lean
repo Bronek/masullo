@@ -1,13 +1,13 @@
 import Masullo.QRH.MeanSquare.SieveSeparation
 
 /-!
-# Elementary tools for the error estimate (12)
+# Elementary estimates for the five errors
 
-`gl-note/repair/lemma72-corrected.md`, §§4–5:
+Summing [§4, (12)](../../../docs/gl-sieve/report.md#eq-12) with the transposed bound in [§5, (13)](../../../docs/gl-sieve/report.md#eq-13) uses four estimates.
 
 * the number of row blocks `size ⌊K⌋` is `O_ε(K^ε)` (`exists_size_floor_le`), and the block sum
   `Σ_B B^c` is `O_c(K^c)` for `c > 0` (`exists_sum_blocks_rpow_le`);
-* the optimisation `q H_D ≤ 3 m P + 2 A y` of §5 for `q = min(m √D, A/√D)` and
+* the optimisation `q H_D ≤ 3 m P + 2 A y` for `q = min(m √D, A/√D)` and
   `H_D² ≤ (2P/D₁ + y)(2P/D₂ + y)` (`mul_sqrt_le`);
 * a divisor of a coprime product splits uniquely (`sum_idealDivisors_mul_coprime`);
 * ideals of norm in `[1, X]` fall into the dyadic blocks `divisorBlock (2^i)`,
@@ -86,7 +86,7 @@ theorem exists_sum_blocks_rpow_le {c : ℝ} (hc : 0 < c) :
     _ ≤ q * K ^ c := by gcongr
     _ = q / (q - 1) * K ^ c * (q - 1) := by field_simp
 
-/-- §5: `q √((x₁ + y)(x₂ + y)) ≤ 3 m P + 2 A y` for `q ≤ min(m √D, A/√D)`, `x_i = 2P/D_i`. -/
+/-- In the optimisation following [§5, (13)](../../../docs/gl-sieve/report.md#eq-13), `q √((x₁ + y)(x₂ + y)) ≤ 3 m P + 2 A y` for `q ≤ min(m √D, A/√D)`, `x_i = 2P/D_i`. -/
 theorem mul_sqrt_le {q m A P y D₁ D₂ : ℝ} (hq : 0 ≤ q) (hm : 0 ≤ m) (hA : 0 ≤ A) (hP : 0 ≤ P)
     (hy : 0 ≤ y) (hD₁ : 1 ≤ D₁) (hD₂ : 1 ≤ D₂) (hqm : q ≤ m * √(D₁ * D₂))
     (hqA : q ≤ A / √(D₁ * D₂)) :

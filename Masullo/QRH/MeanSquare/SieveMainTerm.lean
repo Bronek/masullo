@@ -3,16 +3,16 @@ import Masullo.QRH.MeanSquare.SieveSlice
 import Masullo.QRH.MeanSquare.SieveLocal
 
 /-!
-# The main terms: (13)–(15)
+# Cancellation and estimation of the main terms
 
-`gl-note/repair/lemma72-corrected.md`, §5. Summed over the row blocks, the dual main term
+After summing the row blocks in [§5, (14)](../../../docs/gl-sieve/report.md#eq-14), the dual main term
 `T` and the direct main term `T'` of a reduced pair `(b, c)` are Euler products times a row sum
 of `ψ(a) = Ψ(a) N(a)^{-1/2}`, `Ψ = χ_{bc}` (`sum_mainDual_eq`, `sum_mainDirect_eq`). The two
 weights have the same zero mode (`zeroMode_dualWeight`), and `Ψ(p)² = 1` at the primes of
 `s g` turns the dual Euler factors at `s` into those of the direct side. What remains is the
-difference (13), which equals (14) (`bracket_eq`). On a reduced pair its kernel separates in
+difference on the left of (14), which equals its crossing sum on the right (`bracket_eq`). On a reduced pair its kernel separates in
 `b` and `c` (`sum_mainDiff_eq`). Möbius over `r ∣ (b, c)` and the full-cutoff bound on the rows
-`h` with `N h ≤ K < N(h d)` give (15) (`sum_norm_pairForm_le`, `mainBound`).
+`h` with `N h ≤ K < N(h d)` give the [main-term bound after (14)](../../../docs/gl-sieve/report.md#eq-14) (`sum_norm_pairForm_le`, `mainBound`).
 -/
 
 noncomputable section
@@ -249,10 +249,10 @@ lemma pairCharacter_sq_of_mem {quad : DeloupTuraevTheorem1} {b c j : Ideal 𝓔}
     (prime_of_normalized_factor p (Multiset.mem_toFinset.mp hp)).ne_zero
     (hj.of_isCoprime_of_dvd_left (dvd_of_mem_normalizedFactors (Multiset.mem_toFinset.mp hp)))
 
-/-! ### The bracket (13) -/
+/-! ### The difference of Euler products -/
 
 open Classical in
-/-- (13) = (14): splitting `a = h d`, the bracket is minus the rows with `N h ≤ K < N(h d)`. -/
+/-- Splitting `a = h d` in [§5, (14)](../../../docs/gl-sieve/report.md#eq-14) leaves the negative sum over rows with `N h ≤ K < N(h d)`. -/
 theorem bracket_eq {g : Ideal 𝓔} (hg : Starred g) (K : ℝ) (χ : Ideal 𝓔 →*₀ ℂ)
     (hχ : ∀ p ∈ (normalizedFactors g).toFinset, χ p ^ 2 = 1) :
     (∑ e ∈ idealDivisors g, mu e * halfChar χ e) *
@@ -304,7 +304,7 @@ lemma starred_of_mem_sieveIdeals' {X : ℝ} {a : Ideal 𝓔} (ha : a ∈ sieveId
     (span_singleton_dvd_span_singleton_iff_dvd.mpr ⟨12, by norm_num⟩)⟩, hsq⟩
 
 open Classical in
-/-- (14) times the common factor: `Σ_B (T - T')` for a reduced pair `(b, c)` prime to `g`. -/
+/-- Restoring the common factor in [§5, (14)](../../../docs/gl-sieve/report.md#eq-14) gives `Σ_B (T - T')` for a reduced pair `(b, c)` prime to `g`. -/
 theorem sum_mainDiff_eq (quad : DeloupTuraevTheorem1) (W : 𝓢(ℝ, ℂ)) {M K : ℝ} (N δ : ℝ)
     {g b c : Ideal 𝓔} (hM : 0 < M) (hK : 1 ≤ K) (h : IsReducedPair b c) (hg : Starred g)
     (hbg : IsCoprime b g) (hcg : IsCoprime c g) :
@@ -375,7 +375,7 @@ theorem sum_mainDiff_eq (quad : DeloupTuraevTheorem1) (W : 𝓢(ℝ, ℂ)) {M K 
       ∑ a ∈ sieveIdeals (span {72}) K, halfChar Ψ a) * hEA +
     (zeroMode (directWeight W) * (√M : ℝ) * (eulerPhi b * eulerPhi c) * eulerPhi sixRad) * hbr
 
-/-! ### The bound (15) -/
+/-! ### The estimate for the crossing sum -/
 
 lemma absNorm_le_of_dvd {r b : Ideal 𝓔} (hb : b ≠ ⊥) (h : r ∣ b) : absNorm r ≤ absNorm b :=
   Nat.le_of_dvd (Nat.pos_of_ne_zero (by rwa [Ne, absNorm_eq_zero_iff]))
@@ -453,7 +453,7 @@ lemma norm_mu_le (e : Ideal 𝓔) : ‖mu e‖ ≤ 1 := by
   unfold mu
   exact norm_idealMoebius_le e
 
-/-- (15): the main differences summed over the blocks. -/
+/-- The [main-term bound after (14)](../../../docs/gl-sieve/report.md#eq-14) over all row blocks. -/
 theorem mainBound (quad : DeloupTuraevTheorem1) (W : 𝓢(ℝ, ℂ)) : MainBound W := by
   classical
   intro η hη
@@ -573,7 +573,7 @@ theorem mainBound (quad : DeloupTuraevTheorem1) (W : 𝓢(ℝ, ℂ)) : MainBound
           localNormSq N g u z * (√M * (√K)⁻¹) * Lb K (2 * P) := by ring
     _ = _ := by rw [hQ, hsq]
 
-/-- (16) for a sieve weight from the two remaining inputs; `SieveEdgeCases` settles the two
+/-- The fixed-gcd estimate [§5, (15)](../../../docs/gl-sieve/report.md#eq-15) for a sieve weight. `SieveEdgeCases` settles the two
 edge cases and `mainBound` the main terms. -/
 theorem localGcdEstimate_of_main (quad : DeloupTuraevTheorem1) {α : ℝ} (hα : 1 ≤ α)
     (hE : ShellExponent α) {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) (hsub : ExplicitFormula W)

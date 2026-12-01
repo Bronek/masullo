@@ -6,12 +6,12 @@ import Masullo.QRH.MeanSquare.Majorant
 /-!
 # The initial estimate `(E₂)` for the Eisenstein family
 
-Goldmakher–Louvel, §4, initial estimate, in the corrected form of
-`gl-note/repair/lemma72-corrected.md`, §§1–2. Majorize the rows of the shell `(M, 2M]` by
+For GL, arXiv:1112.1642v2, §4, Lemma 4.2, use the Eisenstein product
+identity [(E1)](../../../docs/gl-sieve/examples.md#eq-e1) and the smoothed estimate in [§4, (7)](../../../docs/gl-sieve/report.md#eq-7). Majorise the rows of the shell `(M, 2M]` by
 all elements `y` prime to `λ`, weighted by `P(N y / 2M)` for the band-limited majorant `P`.
 Opening the square leaves, for each pair of columns `b, c`, the weighted sum of
 `χ_b χ_c`. On the diagonal it is `O(M)`. Off the diagonal, with `j = b + c`, `b = j b'` and
-`c = j c'`, identity (3) turns it into a sum of the primitive character `χ_{b'c'}` over
+`c = j c'`, the product identity turns it into a sum of the primitive character `χ_{b'c'}` over
 elements prime to `jλ`; Möbius inversion over the divisors of `jλ` and the bound for smoothed
 sums of primitive ray characters give `O(N^{1+η})`. With `O(N)` columns this is
 `(E₂)`: the bound `(MN)^η (M + N²)`.
@@ -96,7 +96,7 @@ private lemma AwayFromSix.coprime_lambda {n : Ideal 𝓔} (hn : AwayFromSix n) :
   hn.coprime_three.of_isCoprime_of_dvd_right lambdaIdeal_dvd_three
 
 open Classical in
-/-- Identity (3) of the corrected Lemma 7.2 restricted to ideals prime to `λ`. -/
+/-- The product identity [(E1)](../../../docs/gl-sieve/examples.md#eq-e1) restricted to ideals prime to `λ`. -/
 lemma quadraticIdealCharacter_mul_common_lambda {j b c : Ideal 𝓔} (hj : AwayFromSix j)
     (hb : AwayFromSix b) (hc : AwayFromSix c) (a : Ideal 𝓔) :
     quadraticIdealCharacter (hj.mul hb) a * quadraticIdealCharacter (hj.mul hc) a *

@@ -6,9 +6,9 @@ import Masullo.QRH.MeanSquare.SieveTheoremFourThree
 /-!
 # Theorem 4.3 of Goldmakher–Louvel
 
-`gl-note/repair/lemma72-corrected.md`: the explicit formula (§3), the error estimate (12) and
-the main-term bound (15) give the local estimate (16) for every sieve weight, and (16) gives
-Theorem 4.3 and hence `EisensteinGoldmakherLouvel`. The only input is
+Expanding [§4, (9)](../../../docs/gl-sieve/report.md#eq-9), summing the errors of [§4, (12)](../../../docs/gl-sieve/report.md#eq-12) and using the
+[main-term bound after (14)](../../../docs/gl-sieve/report.md#eq-14) gives the local estimate of [§5, (15)](../../../docs/gl-sieve/report.md#eq-15) for every sieve weight.
+Summing the gcds gives Theorem 4.3 in [§5, (16)](../../../docs/gl-sieve/report.md#eq-16) and hence `EisensteinGoldmakherLouvel`. The only input is
 `DeloupTuraevTheorem1`.
 -/
 
@@ -16,7 +16,7 @@ open scoped SchwartzMap
 
 namespace Masullo.QRH.MeanSquare
 
-/-- (16) for every sieve weight. -/
+/-- The fixed-gcd estimate in [§5, (15)](../../../docs/gl-sieve/report.md#eq-15) for every sieve weight. -/
 theorem localGcdEstimate (quad : DeloupTuraevTheorem1) {α : ℝ} (hα : 1 ≤ α)
     (hE : ShellExponent α) {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) : LocalGcdEstimate α W :=
   localGcdEstimate_of_main quad hα hE hW

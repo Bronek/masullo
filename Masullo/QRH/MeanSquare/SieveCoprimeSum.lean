@@ -4,7 +4,7 @@ import Masullo.QRH.MeanSquare.General.IdealTail
 /-!
 # Coprime ideal sums with cutoffs
 
-`gl-note/repair/lemma72-corrected.md`, §3: formula (9) (Möbius over `d ∣ m`) followed by (4) at
+Möbius inversion over `d ∣ m` in [§4, (11)](../../../docs/gl-sieve/report.md#eq-11) is followed by Poisson summation [(E2)](../../../docs/gl-sieve/examples.md#eq-e2) at
 scale `V / N d`, with the transformed sum cut to `Y < N d ≤ Z` and `N j ≤ L`. The remainder is
 `≪ S ^ (-H)` per divisor, for every `H`.
 -/
@@ -23,7 +23,7 @@ open Classical in
 def coprimeSum (f : 𝓢(ℝ, ℂ)) (m : Ideal 𝓔) (V : ℝ) : ℂ :=
   ∑' v : {v : Ideal 𝓔 // v ≠ ⊥}, if IsCoprime v.1 m then f (absNorm v.1 / V) else 0
 
-/-- Möbius over `d ∣ m`, then (4) at scale `V / N d` for `N d ≤ Z`, keeping the transformed sum
+/-- Möbius over `d ∣ m`, then [(E2)](../../../docs/gl-sieve/examples.md#eq-e2) at scale `V / N d` for `N d ≤ Z`, keeping the transformed sum
 only for `Y < N d ≤ Z` and `N j ≤ L`. -/
 def cutExpansion (f : 𝓢(ℝ, ℂ)) (m : Ideal 𝓔) (V Y Z L : ℝ) : ℂ :=
   ∑ d ∈ idealDivisors m, mu d *
@@ -117,7 +117,7 @@ lemma norm_absNorm_mul {r w : Ideal 𝓔} :
   rw [map_mul, Nat.cast_mul]
 
 open Classical in
-/-- Formula (9): the sum over multiples of `r` is the sum at scale `V / N r`. -/
+/-- In [§4, (11)](../../../docs/gl-sieve/report.md#eq-11) the sum over multiples of `r` is the sum at scale `V / N r`. -/
 lemma tsum_ite_dvd_eq {r : Ideal 𝓔} (hr : r ≠ ⊥) (f : 𝓢(ℝ, ℂ)) {V : ℝ} :
     ∑' v : {v : Ideal 𝓔 // v ≠ ⊥}, (if r ∣ v.1 then f (absNorm v.1 / V) else 0) =
       ∑' w : {v : Ideal 𝓔 // v ≠ ⊥}, f (absNorm w.1 / (V / absNorm r)) := by

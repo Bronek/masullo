@@ -5,9 +5,8 @@ import Masullo.QRH.MeanSquare.Family
 
 For good ideals `j, b, c`, the product `χ_{jb} χ_{jc}` agrees on every ideal with `χ_{bc}`
 times the indicator of being prime to `j`, and also to the prime `λ` above three when both
-`jb` and `jc` carry the ramified correction. This is identity (3) of the corrected
-Lemma 7.2 (`gl-note/repair/lemma72-corrected.md`, §1), used in the initial estimate of
-Goldmakher–Louvel, §4, after enlarging the rows to all ideals.
+`jb` and `jc` carry the ramified correction. This is the product identity [(E1)](../../../docs/gl-sieve/examples.md#eq-e1) used after enlarging
+the rows in the initial estimate of GL, arXiv:1112.1642v2, §4, Lemma 4.2.
 -/
 
 noncomputable section
@@ -55,8 +54,8 @@ private lemma sq_lambdaSign (x : 𝓔) :
     simp [this]
 
 open Classical in
-/-- Identity (3) of the corrected Lemma 7.2: `χ_{jb}(a) χ_{jc}(a) = χ_{bc}(a)` on ideals `a`
-prime to `j`, and to `λ` when both `jb` and `jc` are odd on `-1`; the product vanishes on
+/-- By [(E1)](../../../docs/gl-sieve/examples.md#eq-e1), `χ_{jb}(a) χ_{jc}(a) = χ_{bc}(a)` on ideals `a`
+prime to `j`, and to `λ` when both `jb` and `jc` are odd on `-1`. The product vanishes on
 the other ideals. No coprimality between `j`, `b` and `c` is assumed. -/
 theorem quadraticIdealCharacter_mul_common {j b c : Ideal 𝓔} (hj : AwayFromSix j)
     (hb : AwayFromSix b) (hc : AwayFromSix c) (a : Ideal 𝓔) :

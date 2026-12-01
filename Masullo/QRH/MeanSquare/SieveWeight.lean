@@ -3,10 +3,10 @@ import Masullo.QRH.MeanSquare.TransferKernel
 /-!
 # Weights for the fixed-gcd expansion
 
-The row weight `W ∈ C_c^∞((1/2, 5/2))` of `gl-note/repair/lemma72-corrected.md`, §2, and the two
-square weights of §3, (9): `directWeight W x = W(x²)` on the direct side and
+The row weight in [§4, (7)](../../../docs/gl-sieve/report.md#eq-7) produces the two square weights in
+[§1, (A3)](../../../docs/gl-sieve/archimedean.md#eq-a3). These are `directWeight W x = W(x²)` on the direct side and
 `dualWeight W x = 𝒯W(x²) = gaoZhaoTransform W x` on the dual side. With
-`𝒯h(v) = gaoZhaoTransform h (√v)` (`sqTransform`), the ordinary Poisson formula (4) has the
+`𝒯h(v) = gaoZhaoTransform h (√v)` (`sqTransform`), the ordinary Poisson formula [(E2)](../../../docs/gl-sieve/examples.md#eq-e2) has the
 zero-frequency constant `zeroMode f = gaoZhaoTransform f 0 / |𝓔ˣ|`.
 -/
 
@@ -100,7 +100,7 @@ theorem dualWeight_apply (W : 𝓢(ℝ, ℂ)) (t : ℝ) : dualWeight W t = gaoZh
 /-- The transform `𝒯 f (v) = gaoZhaoTransform f (√v)` of the norm variable. -/
 def sqTransform (f : 𝓢(ℝ, ℂ)) (v : ℝ) : ℂ := gaoZhaoTransform f (√v)
 
-/-- The zero-frequency constant `c₀ ∫₀^∞ f` of the ordinary Poisson formula (4). -/
+/-- The zero-frequency constant `c₀ ∫₀^∞ f` of the ordinary Poisson formula [(E2)](../../../docs/gl-sieve/examples.md#eq-e2). -/
 def zeroMode (f : 𝓢(ℝ, ℂ)) : ℂ := gaoZhaoTransform f 0 / Nat.card 𝓔ˣ
 
 end Masullo.QRH.MeanSquare

@@ -5,14 +5,14 @@ import Masullo.QRH.MeanSquare.Divisors
 /-!
 # Theorem 4.3 from the local fixed-gcd estimate
 
-`gl-note/repair/lemma72-corrected.md`, §4: the local estimate (16) gives
-`TheoremFourThreeStep`. Fix `α ∈ (1, 2]`, `ε > 0`, `M, N ≥ 1`, and put `R = MN`, `ν = ε/4`.
+Summing the fixed-gcd estimate [§5, (15)](../../../docs/gl-sieve/report.md#eq-15) gives [§5, (16)](../../../docs/gl-sieve/report.md#eq-16)
+(`TheoremFourThreeStep`). Fix `α ∈ (1, 2]`, `ε > 0`, `M, N ≥ 1`, and put `R = MN`, `ν = ε/4`.
 
 * If `M < N R^ν`, then `(E_α)` suffices, since `N^α = N^(2α-1) M^(1-α) (M/N)^(α-1)`.
-* Otherwise put `K = N² R^ν / M`, which lies in the window (8). Majorize the rows of the shell
+* Otherwise put `K = N² R^ν / M`, which lies in [GL’s cut-off window at (10)](../../../docs/gl-sieve/report.md#eq-10). Majorise the rows of the shell
   by the weighted rows of norm at most `3M` with `s(a) > K`, split the columns into classes,
-  open the square in each class and group the pairs of columns by their gcd. Estimate (16)
-  bounds each group, and (17), `Σ_g Σ_u Z_{g,u}² ≪ N^ν ‖z‖²`, sums them.
+  open the square in each class and group the pairs of columns by their gcd. The fixed-gcd estimate
+  bounds each group, and the [gcd sum following (15)](../../../docs/gl-sieve/report.md#eq-15), `Σ_g Σ_u Z_{g,u}² ≪ N^ν ‖z‖²`, sums them.
 -/
 
 noncomputable section
@@ -99,7 +99,7 @@ theorem norm_sq_le_card_mul_sum_classes (N : ℝ) (z : Ideal 𝓔 → ℂ) (a : 
         simpa using sq_sum_le_card_mul_sum_sq (s := Finset.univ)
           (f := fun u : QuadraticFamilyClass => ‖∑ b ∈ classCols N u, z b * familyEntry a b‖)
 
-/-- (17): every `b` has at most `τ(b) ≪ N^η` gcds `g ∣ b`. -/
+/-- In the [gcd sum following (15)](../../../docs/gl-sieve/report.md#eq-15), each `b` has at most `τ(b) ≪ N^η` gcds `g ∣ b`. -/
 theorem sum_localNormSq_le {η : ℝ} (hη : 0 < η) : ∃ C ≥ (0 : ℝ), ∀ N : ℝ, 1 ≤ N →
     ∀ z : Ideal 𝓔 → ℂ, ∑ g ∈ gcdSet N, ∑ u : QuadraticFamilyClass, localNormSq N g u z ≤
       C * N ^ η * ∑ b ∈ sieveShell N, ‖z b‖ ^ 2 := by

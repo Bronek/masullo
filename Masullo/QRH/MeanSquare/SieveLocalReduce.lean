@@ -3,7 +3,7 @@ import Masullo.QRH.MeanSquare.SieveErrors
 /-!
 # The local sum as a reduced pair form
 
-`gl-note/repair/lemma72-corrected.md`, §3. Dividing out the gcd `g` of a column pair turns the
+In [§4, (9)](../../../docs/gl-sieve/report.md#eq-9), dividing out the gcd `g` of a column pair turns the
 local sum `localSum` (original column indices, rows `a` with `s(a) > K`) into the bilinear form
 `pairForm` on coprime reduced indices. Its kernel is the complete row sum over `(a, s g) = 1`
 with character `χ_{bc}`, minus the short row sum over `s(a) ≤ K`.

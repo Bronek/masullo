@@ -4,8 +4,8 @@ import Masullo.QRH.MeanSquare.SieveFourierSeparation
 /-!
 # The divisor-separated pair sum with a divisor weight
 
-`gl-note/repair/lemma72-corrected.md`, §4 ("Divisor separation"), in the form used by the five
-errors: at each row `a`, a pair sum over coprime `b, c` of the shell `(P, 2P]` carrying a
+The proof of [§4, (12a)](../../../docs/gl-sieve/report.md#eq-12a) separates the divisor sum for each of the five errors.
+At each row `a`, the pair sum runs over coprime `b, c` of the shell `(P, 2P]` carrying a
 divisor sum `Σ_{d ∣ b c} μ(d) τ(a, d)`. The divisor `d = d₁ d₂` splits with `d₁ ∣ b`, `d₂ ∣ c`,
 the norms fall into dyadic blocks `2^i, 2^k ≤ 2P`, and each pair of blocks is bounded by
 `exists_divisor_separation`. A uniform bound `t i k` for `τ` on the blocks `(i, k)` enters only

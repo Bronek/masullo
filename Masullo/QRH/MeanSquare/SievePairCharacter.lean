@@ -5,10 +5,10 @@ import Masullo.QRH.MeanSquare.SievePoissonExact
 /-!
 # The character of a reduced pair
 
-`gl-note/repair/lemma72-corrected.md`, §3. For coprime starred columns `b, c` of one class,
-the product of the two quadratic residue characters is the primitive character
+For coprime starred columns `b, c` of one class, the Eisenstein formula following
+[(E1)](../../../docs/gl-sieve/examples.md#eq-e1) identifies the product of the two quadratic residue characters with the primitive character
 `Ψ = χ_{bc}` of conductor `b c` (`quadraticConductor_pair`, `pairCharacter_span`), and its
-Gauss sum in the normalisation of (5) is `√N(bc)` (`rayGauss_pair`): the generator of `b c` is
+Gauss sum in the normalisation of [(E3)](../../../docs/gl-sieve/examples.md#eq-e3) is `√N(bc)` (`rayGauss_pair`): the generator of `b c` is
 a square unit modulo four, so the root number is `+1`.
 -/
 
@@ -48,7 +48,7 @@ theorem quadraticConductor_pair (quad : DeloupTuraevTheorem1) {b c : Ideal 𝓔}
     (h : IsReducedPair b c) : quadraticConductor (b * c) = b * c := by
   rw [quadraticConductor, ite_eq_left (h.sextic_neg_one quad)]
 
-/-- Identity (2): `Ψ((y)) = Q_b(y) Q_c(y)` for every `y ≠ 0`, including `y` meeting `6`. -/
+/-- The Eisenstein evaluation following [(E1)](../../../docs/gl-sieve/examples.md#eq-e1) gives `Ψ((y)) = Q_b(y) Q_c(y)` for every `y ≠ 0`, including `y` meeting `6`. -/
 theorem pairCharacter_span (quad : DeloupTuraevTheorem1) {b c : Ideal 𝓔} (h : IsReducedPair b c)
     {y : 𝓔} (hy : y ≠ 0) :
     eisensteinQuadraticCharacter (b * c) (span {y}) =
@@ -80,7 +80,7 @@ lemma quadraticRayValue_one (quad : DeloupTuraevTheorem1) :
     fun x hx => absurd (Subsingleton.elim x 0) hx]
   simp
 
-/-- Root number `+1`: the Gauss sum of `Ψ` in the normalisation of (5) is `√N(bc)`. -/
+/-- Root number `+1`: the Gauss sum of `Ψ` in the normalisation of [(E3)](../../../docs/gl-sieve/examples.md#eq-e3) is `√N(bc)`. -/
 theorem rayGauss_pair (quad : DeloupTuraevTheorem1) {b c : Ideal 𝓔} (h : IsReducedPair b c)
     (hbc : b * c ≠ ⊤) :
     rayGauss (b * c) (eisensteinQuadraticCharacter (b * c)) = √(absNorm (b * c) : ℝ) := by

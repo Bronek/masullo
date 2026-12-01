@@ -3,10 +3,10 @@ import Masullo.QRH.MeanSquare.SieveWeight
 /-!
 # The common main-term constant
 
-The two main terms of the fixed-gcd expansion (`gl-note/repair/lemma72-corrected.md`, §5,
-GL 257–258) cancel because `∫₀^∞ 𝒯W(x²) dx = ∫₀^∞ W(x²) dx`. With `F(z) = W(|z|²)` on `ℂ`,
+The direct and dual main terms in [§5, (14)](../../../docs/gl-sieve/report.md#eq-14) have the same scalar factor because `∫₀^∞ 𝒯W(x²) dx = ∫₀^∞ W(x²) dx`. With `F(z) = W(|z|²)` on `ℂ`,
 `𝒯W(x²) = gaoZhaoTransform W x` is the slice `(2/√3) 𝓕F((2/√3) x)` of the planar Fourier
-transform. Integrating the slice over the real line integrates `F` over the imaginary axis:
+transform. The Mellin form of the equal half-moments follows from [§1, (A3)](../../../docs/gl-sieve/archimedean.md#eq-a3).
+Integrating the slice over the real line integrates `F` over the imaginary axis:
 by Fubini `s ↦ 𝓕F(s)` is the one-dimensional transform of `p(x) = ∫ F(x + iy) dy`, and
 Fourier inversion at zero gives `∫ 𝓕p = p(0) = ∫ W(y²) dy`.
 

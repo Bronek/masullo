@@ -5,8 +5,8 @@ import Masullo.QRH.MeanSquare.SieveIteration
 # Row enlargement for the Eisenstein family
 
 This file proves `RowEnlargement`, after Heath-Brown, *A mean value estimate for real character
-sums*, Acta Arith. 72 (1995), as written out in
-`gl-note/repair/lemma72-corrected.md`, §2. Let `B₁` be the least bound for the rows of norm in
+sums*, Acta Arith. 72 (1995), §3, Lemma 9. See the row enlargement after
+[§5, (16)](../../../docs/gl-sieve/report.md#eq-16) for the number-field argument. Let `B₁` be the least bound for the rows of norm in
 `(X, 2X]`. Split these rows at `3X/2`. For rows in `(X, 3X/2]` take prime ideals `P` of norm in
 `(T, 4T/3]`, for rows in `(3X/2, 2X]` of norm in `(2T/3, 8T/9]`; then `N(Pa) ∈ (TX, 2TX]`.
 For a fixed `P`, the identity `z_b χ_b(a) = (z_b χ_b(P)) χ_b(Pa) + 1_{P ∣ b} z_b χ_b(a)` moves

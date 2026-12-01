@@ -69,8 +69,8 @@ theorem ShellExponent.mono {α β : ℝ} (hαβ : α ≤ β) (h : ShellExponent 
   refine ⟨C, hC, fun M N hM hN => (hb M N hM hN).mono ?_⟩
   gcongr
 
-/-- Goldmakher–Louvel, §4, (6) in the hand proof: `(E_α)` on dyadic shells gives the bound
-on the full cutoffs `N(a) ≤ M`, `N(b) ≤ N`, with a larger loss `(MN)^η`. -/
+/-- Dyadic subdivision as in the proof of [§5, (13)](../../../docs/gl-sieve/report.md#eq-13) takes `(E_α)` on dyadic shells to the bound
+on the full cut-offs `N(a) ≤ M`, `N(b) ≤ N`, with a larger loss `(MN)^η`. -/
 theorem fullCutoff_of_shellExponent {α : ℝ} (hα : 1 ≤ α) (h : ShellExponent α) {η : ℝ}
     (hη : 0 < η) : ∃ C : ℝ, 0 ≤ C ∧ ∀ M N : ℝ, 1 ≤ M → 1 ≤ N →
       SieveBound (sieveIdeals (span {72}) M) (sieveIdeals (span {72}) N) familyEntry

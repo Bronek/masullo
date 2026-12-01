@@ -5,9 +5,9 @@ import Masullo.QRH.MeanSquare.SieveSquareDecomp
 /-!
 # The dual expansion of the complete row sum
 
-`gl-note/repair/lemma72-corrected.md`, §3. Möbius over `e ∣ s g` and the exact Poisson formula (5)
+In [§4, (9)](../../../docs/gl-sieve/report.md#eq-9), Möbius over `e ∣ s g` and the exact Poisson formula [(E3)](../../../docs/gl-sieve/examples.md#eq-e3)
 for `Ψ = χ_{bc}` turn the complete row sum into a sum over `j = a₁ a₂ v²`. Cutting at
-`N a₂ ≤ K` and applying (9) with (4) at scale `V = √(N(bc) / (X N(a₁ a₂)))` gives the dual terms
+`N a₂ ≤ K` and applying [§4, (11)](../../../docs/gl-sieve/report.md#eq-11) with [(E2)](../../../docs/gl-sieve/examples.md#eq-e2) at scale `V = √(N(bc) / (X N(a₁ a₂)))` gives the dual terms
 of the blocks, up to `O(R⁻¹)` (`dualExpansion`).
 -/
 
@@ -62,7 +62,7 @@ lemma SupportedPair.one_le_norm_prod (h : SupportedPair N g b c) (hP : 1 ≤ N /
   have := (h.norm_prod_bounds hP).1
   nlinarith
 
-/-- The hypotheses of the exact Poisson formula (5) for the pair character. -/
+/-- The hypotheses of the exact Poisson formula [(E3)](../../../docs/gl-sieve/examples.md#eq-e3) for the pair character. -/
 lemma pair_poisson_hyps (quad : DeloupTuraevTheorem1) {b c : Ideal 𝓔} (h : IsReducedPair b c)
     (hbc : b * c ≠ ⊤) :
     IsRayCharacter (b * c) (eisensteinQuadraticCharacter (b * c)) ∧
@@ -320,7 +320,7 @@ lemma pair_term_eq (quad : DeloupTuraevTheorem1) (W : 𝓢(ℝ, ℂ)) {b c : Ide
 
 
 open Classical in
-/-- (5) for `Ψ = χ_{bc}`, split at `a₂ ∈ A`: the head is the dual sum, the tail is kept. -/
+/-- Poisson summation [(E3)](../../../docs/gl-sieve/examples.md#eq-e3) for `Ψ = χ_{bc}`, split at `a₂ ∈ A`: the head is the dual sum, the tail is kept. -/
 theorem tsum_poisson_dual (quad : DeloupTuraevTheorem1) (W : 𝓢(ℝ, ℂ)) {b c : Ideal 𝓔}
     (h : IsReducedPair b c) (hbc : b * c ≠ ⊤) {X : ℝ} (hX : 0 < X) (A : Finset (Ideal 𝓔))
     (hA : ∀ a ∈ A, Starred a) :
@@ -805,7 +805,7 @@ end tail
 
 section params
 
-/-- The cutoff conditions of (9) at the block scales: `V₀ / 5 ≤ V ≤ 2 V₀`. -/
+/-- The cut-off conditions following [§4, (11)](../../../docs/gl-sieve/report.md#eq-11) at the block scales: `V₀ / 5 ≤ V ≤ 2 V₀`. -/
 lemma dual_params {P F B M Ne Na S V V₀ : ℝ} (hP : 0 < P) (hF1 : P ^ 2 < F)
     (hF2 : F ≤ 4 * P ^ 2) (hB : 1 ≤ B) (hNa1 : B ≤ Na) (hNa2 : Na ≤ 24 * B) (hNe : 1 ≤ Ne)
     (hM : 0 < M) (hS : 1 ≤ S) (hV : V = √(Ne * F / M / Na))
@@ -1055,7 +1055,7 @@ theorem exists_norm_mainSum_le (W : 𝓢(ℝ, ℂ)) {δ ν : ℝ} (hδ : 0 < δ)
 
 end params
 
-/-- §3, dual side: the complete row sum is `Σ_B (T - E₁ - E₂ + E₃)` up to `O(R⁻¹)`. -/
+/-- Dual expansion of [§4, (9)](../../../docs/gl-sieve/report.md#eq-9). On this side the complete row sum is `Σ_B (T - E₁ - E₂ + E₃)` up to `O(R⁻¹)`. -/
 theorem dualExpansion (quad : DeloupTuraevTheorem1) {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) :
     DualExpansion W := by
   intro δ ν hδ hδ' hν

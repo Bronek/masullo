@@ -5,13 +5,13 @@ import Masullo.QRH.MeanSquare.DualKernel
 /-!
 # Fourier separation of the transformed kernel `E₃`
 
-In the middle dual error `E₃` of `gl-note/repair/lemma72-corrected.md`, §4, the transformed
+In the middle dual error `E₃` of [§4, (12a)](../../../docs/gl-sieve/report.md#eq-12a), the transformed
 weight `𝒯f(C · n(b) n(c))` couples the two columns. With `x = n(b)/P` and `x' = n(c)/P` in
 `[1, 2]`, the kernel is `ψ(-(log x + log x'))` for the cut dual kernel `ψ = cutDualKernel f χ a`
 at the shift `a = (log C)/2`, where `χ` is a fixed cut equal to one on `[-log 4, 0]`. The `L¹`
 norms of `ψ` and `ψ''` are bounded uniformly in the shift (`exists_cutDualKernel_bounds`), so
 Fourier inversion writes the kernel as `∫ 𝓕ψ(t) x^{-2πit} x'^{-2πit} dt` with
-`|𝓕ψ(t)| ≤ A (1 + t²)⁻¹` uniformly in `C`.
+`|𝓕ψ(t)| ≤ A (1 + t²)⁻¹` uniformly in `C`. See [§2 of the archimedean estimates](../../../docs/gl-sieve/archimedean.md#fixed-gcd) for the signature-dependent bound.
 
 `exists_sqTransform_separated` bounds a family of such bilinear forms by mean squares of the
 separated linear forms with phases `x^{iτ}`, uniformly in the scales `C ρ > 0`.

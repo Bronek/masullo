@@ -4,15 +4,14 @@ import Masullo.QRH.MeanSquare.DualTail
 /-!
 # Divisor sums, coprime pairs and reduced coefficients
 
-Tools shared by the main-term and error estimates of `gl-note/repair/lemma72-corrected.md`,
-§§4–5:
+The error estimate in [§4, (12a)](../../../docs/gl-sieve/report.md#eq-12a) and the main-term identity in [§5, (14)](../../../docs/gl-sieve/report.md#eq-14) use the following divisor calculations.
 
 * divisor sums of a multiplicative function over a squarefree ideal as Euler products
   (`sum_idealDivisors_eq_prod`, `sum_idealDivisors_mu_eq_prod`), and the splitting of the
   Euler product over a coprime product (`prod_normalizedFactors_mul`);
 * the Möbius detection of coprimality over any finite set of candidate divisors
   (`sum_mu_dvd_dvd`), and the resulting bound for a bilinear sum over coprime pairs
-  (`norm_sum_coprime_le`): the `d' = 1` case of the divisor separation in §4;
+  (`norm_sum_coprime_le`): the `d' = 1` case of the divisor separation in [§4, (12a)](../../../docs/gl-sieve/report.md#eq-12a);
 * the support of the reduced coefficients (`reducedCoeff_ne_zero`,
   `isReducedPair_of_reducedCoeff`) and their energy (`sum_reducedCoeff_sq_le`);
 * the row blocks partition the starred rows of norm at most `K` (`sum_range_rows`);

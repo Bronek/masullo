@@ -3,9 +3,9 @@ import Masullo.QRH.MeanSquare.SieveMainTerm
 /-!
 # The divisor separation
 
-`gl-note/repair/lemma72-corrected.md`, §4, "Divisor separation": for coprime reduced columns
-`b, c` and a divisor `d' = d₁ d₂` with `d₁ ∣ b`, `d₂ ∣ c` in dyadic blocks `D_i ≤ N d_i < 2 D_i`,
-the pair sum at each starred row `a`, summed in absolute value over the rows and the two divisor
+For the divisor separation in [§4, (12a)](../../../docs/gl-sieve/report.md#eq-12a), take coprime reduced columns
+`b, c` and a divisor `d' = d₁ d₂` with `d₁ ∣ b`, `d₂ ∣ c` in dyadic blocks `D_i ≤ N d_i < 2 D_i`.
+The pair sum at each starred row `a`, summed in absolute value over the rows and the two divisor
 blocks, costs `R^η √D H_D ‖v‖ ‖v'‖` with `H_D = [𝓛(2B, 2P/D₁) 𝓛(2B, 2P/D₂)]^{1/2}`
 (`norm_divisor_separation_le`). The proof is Möbius over `r ∣ (b, c)`, Cauchy–Schwarz over
 `(a, r, d₁, d₂)`, the substitution `b = d₁ x` with `χ_b(a) = χ_{d₁}(a) χ_x(a)`, and the
@@ -258,7 +258,7 @@ private lemma card_divisorBlock_le {K D : ℝ} (hK : ∀ x : ℝ, 1 ≤ x → ((
     _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)
 
 open Classical in
-/-- The divisor separation of §4. -/
+/-- Divisor separation in the proof of [§4, (12a)](../../../docs/gl-sieve/report.md#eq-12a). -/
 theorem exists_divisor_separation {η : ℝ} (hη : 0 < η) : ∃ C ≥ (0 : ℝ),
     ∀ Lb : ℝ → ℝ → ℝ, IsCutoffBound Lb →
     ∀ B P D₁ D₂ : ℝ, 1 ≤ B → 1 ≤ D₁ → D₁ ≤ 2 * P → 1 ≤ D₂ → D₂ ≤ 2 * P →

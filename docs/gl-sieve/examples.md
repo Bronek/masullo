@@ -29,3 +29,37 @@ There is a distinction about signs in constructing an example for arbitrary $k$.
 ## Eisenstein characters at $(72)$
 
 With $\omega^2+\omega+1=0$, $S=\{(2),\lambda\}$, $\lambda=(\omega-1)$, write $Q_b(x)=(x/b)_2$, $r_b=1_{Nb\equiv3\bmod4}$ and let $\sigma$ be the quadratic sign modulo $\lambda$, extended by zero. The ideal character is $\chi_b((x))=Q_b(x)\sigma(x)^{r_b}$. Its conductor is $b\lambda^{r_b}$. Each odd good prime of squarefree $b$ gives its nontrivial quadratic residue character on the residue field. The additional prime $\lambda$ gives the nontrivial sign precisely for $r_b=1$. The Chinese remainder theorem supplies a nonsquare at any one conductor prime and 1 at the others, proving primitivity. For coprime indices $b,c$ with equal classes of the primary generators modulo 4 one has $r_b=r_c$, hence conductor $bc$ for their primitive product. On good rows the residue symbol gives the reciprocity sign through the dyadic Hilbert symbol. For $b=(1+6\omega)$ and $c=(1-6\omega)$ the norms are 31 and 43. At the two primes the residues of $\omega-1$ are 4 and 35 respectively, both squares. Thus the primitive product is 1 at $\lambda$, where each individual ideal character is zero. Thus all four families have exact conductor away from the excluded finite set. [Eisenstein family in Lean](../../Masullo/QRH/MeanSquare/Family.lean) · [Local separation, §2, (2)](report.md#eq-2)
+
+### The product on all ideals and the two Poisson formulae
+
+Extend the symbol formula for $\chi_b((y))$ above to every good index $b$, retaining its zero values at primes dividing $b$. For good $j,b,c$, evaluation on $(y)$ then gives
+$Q_{jb}(y)Q_{jc}(y)=Q_j(y)^2Q_{bc}(y)$. The square is the indicator of $(y)$ being prime to $j$. At $\lambda$, the exponents of the two signs satisfy $r_{jb}+r_{jc}=r_{bc}+2r_{jb}r_{jc}$. Hence on every nonzero integral ideal $a$,
+
+<a name="eq-e1"></a>
+
+$$
+ \chi_{jb}(a)\chi_{jc}(a)=
+ \mathbf1_{(a,j\lambda^{r_{jb}r_{jc}})=1}\,\chi_{bc}(a). \tag{E1}
+$$
+
+In particular, for coprime starred $b,c$ of the same class, the primitive product $\Psi=\chi_{bc}$ has $\Psi((y))=Q_b(y)Q_c(y)$ for every $y\ne0$. This is the Eisenstein evaluation used in the fixed-gcd sum. [Local separation, §2, (2)](report.md#eq-2) · [Product on all ideals](../../Masullo/QRH/MeanSquare/SieveCharacters.lean)
+
+For a Schwartz weight $w$ on the norm variable, put $F_w(z)=w(|z|^2)$ and $\mathcal T w(v)=(2/\sqrt3)\widehat F_w(2\sqrt{v}/\sqrt3)$, using the planar Fourier transform with phase $e^{-2\pi i x\cdot\xi}$. The Eisenstein lattice has covolume $\sqrt3/2$, and each nonzero ideal has six generators. Ordinary lattice Poisson summation, with the zero vector removed and $X>0$, gives
+
+<a name="eq-e2"></a>
+
+$$
+ \sum_a w(n(a)/X)=\frac{X}{6}\mathcal T w(0)-\frac{w(0)}6
+                    +X\sum_j\mathcal T w(Xn(j)). \tag{E2}
+$$
+
+Both sums range over nonzero integral ideals. For a nonprincipal primitive quadratic ray character $\Psi$ of conductor norm $F$, Poisson summation in residue classes modulo the conductor gives the corresponding Gauss sum $G(\Psi)$. At frequencies prime to the conductor the finite Fourier coefficient is $\Psi(j)G(\Psi)$, and at the other frequencies it vanishes. Thus
+
+<a name="eq-e3"></a>
+
+$$
+ \sum_a \Psi(a)w(n(a)/X)=\frac{XG(\Psi)}F
+          \sum_j\Psi(j)\mathcal T w(Xn(j)/F). \tag{E3}
+$$
+
+For the nonprincipal reduced pair above, $G(\Psi)=\sqrt F$. This gives the normalisation and the uniform $O_w(\sqrt F)$ estimate used in the fixed-gcd proof. [Quadratic summation, §4, (7)](report.md#eq-7) · [Ideal Poisson formulae](../../Masullo/QRH/MeanSquare/SievePoissonExact.lean) · [Gauss sum of a reduced pair](../../Masullo/QRH/MeanSquare/SievePairCharacter.lean)

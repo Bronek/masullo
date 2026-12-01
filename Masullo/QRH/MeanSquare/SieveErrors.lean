@@ -1,9 +1,9 @@
 import Masullo.QRH.MeanSquare.SieveErrorCore
 
 /-!
-# The five errors (12)
+# The five errors at fixed gcd
 
-`gl-note/repair/lemma72-corrected.md`, §§4–5. On a reduced pair `(b, c)` each error kernel is a
+In [§4, (12a)](../../../docs/gl-sieve/report.md#eq-12a), on a reduced pair `(b, c)` each error kernel is a
 sum over outer indices of `α(b) α'(c) χ_b(a) χ_c(a) Σ_{d ∣ b c} μ(d) τ(a, d)`
 (`norm_pairForm_le_sum`): on the dual side `Ψ(e) Ψ(a₁ a₂) = Q_b(y) Q_c(y) χ_b(a₂) χ_c(a₂)` for a
 generator `y` of `e a₁` (`dualChar_eq`), on the direct side `d ∣ s g b c` splits off its
@@ -216,7 +216,7 @@ end BlockData
 
 /-! ### The weights -/
 
-/-- §5: the cutoff bound `C (X Y)^ρ (Y + X^α)` at rows `2B` and columns `2P/D_i`, against a
+/-- Apply the cut-off bound `C (X Y)^ρ (Y + X^α)` from [§5, (13)](../../../docs/gl-sieve/report.md#eq-13) at rows `2B` and columns `2P/D_i`, against a
 weight `q ≤ min(m √D, A/√D)`. -/
 theorem cutoff_weight_le {Ct ρ α q m A B P D₁ D₂ : ℝ} (hCt : 0 ≤ Ct) (hρ : 0 ≤ ρ) (hq : 0 ≤ q)
     (hm : 0 ≤ m) (hA : 0 ≤ A) (hB : 1 ≤ B) (hP : 1 ≤ P) (hD₁ : 1 ≤ D₁) (hD₂ : 1 ≤ D₂)
@@ -354,7 +354,7 @@ lemma errOne_weight {z M B P E S Dd : ℝ} (hz : 0 ≤ z) (hM : 0 < M) (hB : 1 �
 
 /-! ### Summing the blocks -/
 
-/-- The per-block form of (10)–(12) for the error `E_{j+1}`, with the loss `S⁶` explicit. -/
+/-- The per-block estimate corresponding to [§4, (12)](../../../docs/gl-sieve/report.md#eq-12) for the error `E_{j+1}`, with the loss `S⁶` explicit. -/
 def BlockErrorBound (α : ℝ) (W : 𝓢(ℝ, ℂ)) (j : Fin 5) : Prop :=
   ∀ ρ : ℝ, 0 < ρ → ∃ C ≥ (0 : ℝ), ∀ δ : ℝ, 0 < δ → ∀ M N K : ℝ, 1 ≤ M → 1 ≤ N → 1 ≤ K →
     K ≤ M → ∀ (g : Ideal 𝓔) (u : QuadraticFamilyClass) (z : Ideal 𝓔 → ℂ), 1 ≤ N / absNorm g →
@@ -367,7 +367,7 @@ lemma two_pow_le_of_lt_size {K : ℝ} (hK : 1 ≤ K) {i : ℕ} (hi : i < Nat.siz
     (2 : ℝ) ^ i ≤ K :=
   (pow_le_pow_right₀ one_le_two (by omega)).trans (two_pow_size_floor_le hK)
 
-/-- (12) from the per-block bounds. -/
+/-- The [sum of the errors after (13)](../../../docs/gl-sieve/report.md#eq-13) follows from the per-block bounds. -/
 theorem errorBound_of_blocks {α : ℝ} (hα : 1 / 2 < α) {W : 𝓢(ℝ, ℂ)}
     (h : ∀ j, BlockErrorBound α W j) : ErrorBound α W := by
   intro ρ hρ

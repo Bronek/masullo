@@ -4,11 +4,11 @@ import Masullo.QRH.MeanSquare.FamilyReciprocity
 /-!
 # The local fixed-gcd sum
 
-`gl-note/repair/lemma72-corrected.md`, §§3–4. Write a good row as `a = a₁ a₂ v²` with `a₂`
+In [§4, (9)](../../../docs/gl-sieve/report.md#eq-9) write a good row as `a = a₁ a₂ v²` with `a₂`
 squarefree and prime to six, and `s(a) = N a₂` (`sqfreeNorm`). For a pair of columns `b, c` of
 one class with `b + c = g`, the local sum `Σ₃(M, N, K, g, u, z)` (`localSum`) runs over the
-rows of norm at most `3M` with `s(a) > K`, weighted by `W(N a / M)`. Estimate (16) of the note
-(`LocalGcdEstimate`) bounds it uniformly in `M, N, K, g, u, z` inside the window (8).
+rows of norm at most `3M` with `s(a) > K`, weighted by `W(N a / M)`. The fixed-gcd estimate in [§5, (15)](../../../docs/gl-sieve/report.md#eq-15)
+(`LocalGcdEstimate`) bounds it uniformly in `M, N, K, g, u, z` inside [GL’s cut-off window at (10)](../../../docs/gl-sieve/report.md#eq-10).
 -/
 
 noncomputable section
@@ -67,11 +67,11 @@ def localSum (W : 𝓢(ℝ, ℂ)) (M N K : ℝ) (g : Ideal 𝓔) (u : QuadraticF
     ∑ a ∈ gcdRows M K, W (absNorm a / M) * (familyEntry a p.1 * familyEntry a p.2)
 
 open Classical in
-/-- `Z_{g,u}²` of (7). -/
+/-- The squared norm of the [reduced coefficients before (9)](../../../docs/gl-sieve/report.md#eq-9). -/
 def localNormSq (N : ℝ) (g : Ideal 𝓔) (u : QuadraticFamilyClass) (z : Ideal 𝓔 → ℂ) : ℝ :=
   ∑ b ∈ (sieveShell N).filter (fun b => g ∣ b ∧ familyClass b = u), ‖z b‖ ^ 2
 
-/-- (16): the local Proposition 5.2, uniform in `M, N, K, g, u, z` inside the window (8). -/
+/-- The fixed-gcd form of Proposition 5.2 in [§5, (15)](../../../docs/gl-sieve/report.md#eq-15), uniform in `M, N, K, g, u, z` inside [GL’s cut-off window at (10)](../../../docs/gl-sieve/report.md#eq-10). -/
 def LocalGcdEstimate (α : ℝ) (W : 𝓢(ℝ, ℂ)) : Prop :=
   ∀ ν ρ : ℝ, 0 < ν → 0 < ρ → ∃ C : ℝ, 0 ≤ C ∧
     ∀ M N K : ℝ, 1 ≤ M → 1 ≤ N → 0 < K →

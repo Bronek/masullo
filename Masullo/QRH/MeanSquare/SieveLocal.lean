@@ -4,18 +4,17 @@ import Masullo.QRH.MeanSquare.SieveTheoremFourThree
 import Masullo.QRH.MeanSquare.SieveTransposed
 
 /-!
-# Assembly of the local fixed-gcd estimate (16)
+# Assembly of the local fixed-gcd estimate
 
-`gl-note/repair/lemma72-corrected.md`, §5. The estimate (16) (`LocalGcdEstimate`) follows from
-five inputs, stated here as propositions:
+The estimate [§5, (15)](../../../docs/gl-sieve/report.md#eq-15) (`LocalGcdEstimate`) uses five bounds.
 
-* `ExplicitFormula`: §3, `Σ₃ = Σ_B (T - T' - E₁ - E₂ + E₃ + E₄ - E₅) + O(Z²)` in the window (8);
-* `ErrorBound`: (12), the five errors summed over the blocks;
-* `MainBound`: (15), the main differences summed over the blocks, for any full-cutoff bound;
-* `DiagonalBound`: the case `P < 1`, where only `b = c = g` occurs;
-* `CompleteBound`: the case `K < 1`, where the complete row sum is bounded by (5).
+* `ExplicitFormula` expands [§4, (9)](../../../docs/gl-sieve/report.md#eq-9) as `Σ₃ = Σ_B (T - T' - E₁ - E₂ + E₃ + E₄ - E₅) + O(Z²)` in [GL’s cut-off window at (10)](../../../docs/gl-sieve/report.md#eq-10).
+* `ErrorBound` gives the [sum of the errors after (13)](../../../docs/gl-sieve/report.md#eq-13).
+* `MainBound` gives the [main-term bound after (14)](../../../docs/gl-sieve/report.md#eq-14) for any full cut-off bound.
+* `DiagonalBound` treats `P < 1`, where only `b = c = g` occurs.
+* `CompleteBound` treats `K < 1` using the complete row sum bound in [§4, (7)](../../../docs/gl-sieve/report.md#eq-7).
 
-Stage F (`transposedFullCutoff`) supplies the full-cutoff bound for `MainBound`.
+`transposedFullCutoff` supplies the full-cutoff bound for `MainBound`.
 -/
 
 noncomputable section
@@ -27,7 +26,7 @@ namespace Masullo.QRH.MeanSquare
 
 local notation "𝓔" => 𝓞 (CyclotomicField 3 ℚ)
 
-/-- §3: the explicit formula in the window (8), with remainder `O(Z²)`. -/
+/-- The expansion of [§4, (9)](../../../docs/gl-sieve/report.md#eq-9) in [GL’s cut-off window at (10)](../../../docs/gl-sieve/report.md#eq-10), with remainder `O(Z²)`. -/
 def ExplicitFormula (W : 𝓢(ℝ, ℂ)) : Prop :=
   ∀ δ ν : ℝ, 0 < δ → δ < 1 / 10 → 0 < ν → ∃ C ≥ (0 : ℝ), ∀ M N K : ℝ, 1 ≤ M → 1 ≤ N → 1 ≤ K →
     N ^ 2 / M * (M * N) ^ ν ≤ K → K ≤ M * (M * N) ^ (-ν) →
@@ -35,7 +34,7 @@ def ExplicitFormula (W : 𝓢(ℝ, ℂ)) : Prop :=
       ‖localSum W M N K g u z - ∑ i ∈ range (Nat.size ⌊K⌋₊),
           pairForm N g u z (block W M N K δ g i).blockKernel‖ ≤ C * localNormSq N g u z
 
-/-- (12): the five errors summed over the blocks. -/
+/-- The [sum of the errors after (13)](../../../docs/gl-sieve/report.md#eq-13) over all row blocks. -/
 def ErrorBound (α : ℝ) (W : 𝓢(ℝ, ℂ)) : Prop :=
   ∀ ρ : ℝ, 0 < ρ → ∃ δ : ℝ, 0 < δ ∧ δ < 1 / 10 ∧ ∃ C ≥ (0 : ℝ), ∀ M N K : ℝ, 1 ≤ M → 1 ≤ N →
     1 ≤ K → K ≤ M → ∀ (g : Ideal 𝓔) (u : QuadraticFamilyClass) (z : Ideal 𝓔 → ℂ),
@@ -44,7 +43,7 @@ def ErrorBound (α : ℝ) (W : 𝓢(ℝ, ℂ)) : Prop :=
           ‖pairForm N g u z ((block W M N K δ g i).err j)‖ ≤
         C * (2 * M * N) ^ ρ * localNormSq N g u z * (M + N / absNorm g + √M * K ^ (α - 1 / 2))
 
-/-- (13)–(15): the main differences summed over the blocks. -/
+/-- Summing the main differences gives the [main-term bound after (14)](../../../docs/gl-sieve/report.md#eq-14). -/
 def MainBound (W : 𝓢(ℝ, ℂ)) : Prop :=
   ∀ η : ℝ, 0 < η → ∃ C ≥ (0 : ℝ), ∀ Lb : ℝ → ℝ → ℝ, IsCutoffBound Lb →
     ∀ M N K δ : ℝ, 1 ≤ M → 1 ≤ N → 1 ≤ K → K ≤ M →
@@ -69,7 +68,7 @@ lemma sqrt_div_mul_rpow {M K α : ℝ} (hK : 0 < K) :
   rw [Real.sqrt_div' _ hK.le, Real.rpow_sub hK, Real.sqrt_eq_rpow K]
   ring
 
-/-- (16) from its five inputs. -/
+/-- The fixed-gcd estimate [§5, (15)](../../../docs/gl-sieve/report.md#eq-15) from its five inputs. -/
 theorem localGcdEstimate_of_pieces (quad : DeloupTuraevTheorem1) {α : ℝ} (hα : 1 ≤ α)
     (hE : ShellExponent α) {W : 𝓢(ℝ, ℂ)} (hsub : ExplicitFormula W) (herr : ErrorBound α W)
     (hmain : MainBound W) (hlt : DiagonalBound W) (hK : CompleteBound W) :

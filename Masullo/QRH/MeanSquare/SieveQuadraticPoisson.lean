@@ -11,7 +11,7 @@ twisted Gauss sums of `y ↦ χ((y))` have norm at most `√N f` and vanish at f
 a prime with `f` (`norm_twistedGauss_ray_le`). With a weight `P` whose radial transform
 vanishes outside `(-1, 1)`, Poisson summation then gives
 `|∑_y P(N y / X) χ((y))| ≤ C √N f` uniformly in `X > 0` (`exists_norm_tsum_ray_le`). This is
-the bound form of (5) in the corrected Lemma 7.2 (`gl-note/repair/lemma72-corrected.md`, §2),
+the smoothed bound of [§4, (7)](../../../docs/gl-sieve/report.md#eq-7),
 used for the initial estimate of Goldmakher–Louvel, §4. The trivial character gives
 `∑_y P(N y / X) = O(X)` for `X ≥ 1` (`exists_norm_tsum_le_of_band`).
 -/
@@ -193,8 +193,8 @@ private lemma transform_eq_zero {P : 𝓢(ℝ, ℂ)} (hP : IsBandLimited P) {r :
     gaoZhaoTransform P (√r) = 0 :=
   hP _ (by rw [abs_of_nonneg (Real.sqrt_nonneg _)]; exact Real.one_le_sqrt.mpr hr)
 
-/-- Bound form of the smoothed Poisson formula (5) of the corrected Lemma 7.2: for a ray
-character modulo `f ≠ 1` passing the prime tests, `|∑_y P(N y / X) χ((y))| ≤ C √N f` for
+/-- The smoothed bound in [§4, (7)](../../../docs/gl-sieve/report.md#eq-7) for a ray
+character modulo `f ≠ 1` passing the prime tests gives `|∑_y P(N y / X) χ((y))| ≤ C √N f` for
 every `X > 0`. The dual sum has no zero frequency and only `O(N f / X)` nonzero frequencies,
 each with Gauss sum of norm at most `√N f`. -/
 theorem exists_norm_tsum_ray_le {P : 𝓢(ℝ, ℂ)} (hP : IsBandLimited P) :

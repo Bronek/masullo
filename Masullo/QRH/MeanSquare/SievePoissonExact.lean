@@ -4,16 +4,16 @@ import Masullo.QRH.MeanSquare.SieveQuadraticPoisson
 /-!
 # Exact Poisson formulas on ideals
 
-`gl-note/repair/lemma72-corrected.md`, §2, (4) and (5), in exact form on nonzero ideals.
+The Eisenstein Poisson formulae [(E2)](../../../docs/gl-sieve/examples.md#eq-e2) and [(E3)](../../../docs/gl-sieve/examples.md#eq-e3) sum over nonzero ideals.
 Both come from `hasSum_twisted_poisson`: the element sum over `𝓔` is the ideal sum counted
 `|𝓔ˣ|` times, plus the term at zero.
 
-* (4): `Σ_a f(N a / V) = V · zeroMode f - f(0)/|𝓔ˣ| + V Σ_j 𝒯f(V N j)`
+* The untwisted formula gives `Σ_a f(N a / V) = V · zeroMode f - f(0)/|𝓔ˣ| + V Σ_j 𝒯f(V N j)`
   (`hasSum_ideal_poisson`).
-* (5): for a real ray character `χ` modulo `f ≠ 1` passing the prime tests,
+* For a real ray character `χ` modulo `f ≠ 1` passing the prime tests,
   `Σ_a χ(a) W(N a / X) = (X / N f) G Σ_j χ(j) 𝒯W(X N j / N f)` with the Gauss sum
   `G = rayGauss f χ` (`hasSum_ray_poisson`).
-* The bound form of (5): `|Σ_a χ(a) W(N a / X)| ≤ C √N f` uniformly in `X > 0`, for any
+* The smoothed estimate gives `|Σ_a χ(a) W(N a / X)| ≤ C √N f` uniformly in `X > 0`, for any
   Schwartz weight (`exists_norm_ray_sum_le`), from the dyadic count
   `Σ_{k ≠ 0} |𝒯W(w N k)| ≪_W 1 / w` (`exists_sum_norm_transform_le`).
 -/
@@ -111,7 +111,7 @@ lemma hasSum_ne_zero_iff {G : 𝓔 → ℂ} {T : ℂ} :
     Finset.sum_singleton, add_sub_cancel_right]
   exact e.hasSum_iff (f := fun y : {y : 𝓔 // y ≠ 0} => G y.1)
 
-/-! ### The untwisted formula (4) -/
+/-! ### The untwisted formula -/
 
 lemma twistedGauss_top (k : 𝓔) : twistedGauss (fun _ => (1 : ℂ)) ⊤ 1 k = 1 := by
   rw [twistedGauss, finsum_eq_single _ 0 fun x hx => absurd (Subsingleton.elim x 0) hx, map_one,
@@ -121,7 +121,7 @@ lemma normSq_eisEmbedding (y : 𝓔) :
     Complex.normSq (eisEmbedding y) = (absNorm (span {y}) : ℝ) := by
   rw [← elementNorm_eq_normSq, elementNorm]
 
-/-- (4) on nonzero ideals: `Σ_a f(N a / V) = V · zeroMode f - f(0)/|𝓔ˣ| + V Σ_j 𝒯f(V N j)`. -/
+/-- The untwisted formula [(E2)](../../../docs/gl-sieve/examples.md#eq-e2) gives `Σ_a f(N a / V) = V · zeroMode f - f(0)/|𝓔ˣ| + V Σ_j 𝒯f(V N j)`. -/
 theorem hasSum_ideal_poisson (f : 𝓢(ℝ, ℂ)) {V : ℝ} (hV : 0 < V) :
     HasSum (fun a : {a : Ideal 𝓔 // a ≠ ⊥} => f (absNorm a.1 / V))
       (V * zeroMode f - f 0 / Nat.card 𝓔ˣ +
@@ -150,7 +150,7 @@ theorem hasSum_ideal_poisson (f : 𝓢(ℝ, ℂ)) {V : ℝ} (hV : 0 < V) :
   field_simp
   ring
 
-/-! ### The twisted formula (5) -/
+/-! ### The twisted formula -/
 
 /-- The Gauss sum at frequency one in the additive character of `hasSum_twisted_poisson`. -/
 def rayGauss (f : Ideal 𝓔) (χ : Ideal 𝓔 →*₀ ℂ) : ℂ :=
@@ -188,7 +188,7 @@ theorem twistedGauss_ray_eq_mul (hχ : IsRayCharacter f χ) (ht : RayPrimeTests 
       AddChar.mulShift_one, ← h, ← mul_assoc, ← sq, hk2, one_mul]
   · rw [twistedGauss_ray_eq_zero hχ ht hf hk, hχ.eq_zero (fun h => hk h.symm), zero_mul]
 
-/-- (5), exact, for a real ray character passing the prime tests, with its Gauss sum. -/
+/-- The exact formula [(E3)](../../../docs/gl-sieve/examples.md#eq-e3) for a real ray character passing the prime tests, with its Gauss sum. -/
 theorem hasSum_ray_poisson (W : 𝓢(ℝ, ℂ)) (hχ : IsRayCharacter f χ) (ht : RayPrimeTests f χ)
     (hf : f ≠ ⊤) (hsq : ∀ a, IsCoprime a f → χ a ^ 2 = 1) {X : ℝ} (hX : 0 < X) :
     HasSum (fun a : {a : Ideal 𝓔 // a ≠ ⊥} => χ a.1 * W (absNorm a.1 / X))
@@ -239,7 +239,7 @@ theorem hasSum_ray_poisson (W : 𝓢(ℝ, ℂ)) (hχ : IsRayCharacter f χ) (ht 
 
 end Ray
 
-/-! ### The bound form of (5) -/
+/-! ### The smoothed character bound -/
 
 /-- One dyadic step: a quantity bounded by `B₀` and by `B₄ / s²` is at most a geometric sum of
 the indicators `s ≤ 2^m`. -/
@@ -335,7 +335,7 @@ theorem exists_sum_norm_transform_le (P : 𝓢(ℝ, ℂ)) :
     _ ≤ D * (A / w) * 2 := by gcongr; exact sum_geometric_two_le _
     _ = 2 * D * A / w := by ring
 
-/-- Bound form of (5), uniformly in `X > 0`, for any Schwartz weight. -/
+/-- The bound in [§4, (7)](../../../docs/gl-sieve/report.md#eq-7), uniformly in `X > 0`, for any Schwartz weight. -/
 theorem exists_norm_ray_sum_le (W : 𝓢(ℝ, ℂ)) :
     ∃ C ≥ (0 : ℝ), ∀ (f : Ideal 𝓔) (χ : Ideal 𝓔 →*₀ ℂ), IsRayCharacter f χ →
       RayPrimeTests f χ → f ≠ ⊤ → (∀ a, IsCoprime a f → χ a ^ 2 = 1) → ∀ X : ℝ, 0 < X →

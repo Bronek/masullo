@@ -2,10 +2,10 @@ import Masullo.QRH.MeanSquare.SieveGcd
 import Masullo.QRH.MeanSquare.ReflectionSieve
 
 /-!
-# The transposed full-cutoff bound (stage F)
+# The transposed full-cutoff bound
 
-`(E_α)` puts the exponent on the columns. Lemma 7.2 of `gl-note/repair/lemma72-corrected.md`
-needs it on the rows. Start from the full-cutoff bound `fullCutoff_of_shellExponent`, restrict
+`(E_α)` puts the exponent on the columns. The fixed-gcd errors need the transposed estimate of
+[§5, (13)](../../../docs/gl-sieve/report.md#eq-13). Start from the full-cutoff bound `fullCutoff_of_shellExponent`, restrict
 the rows to one class, apply quadratic reciprocity there (`reciprocal_sieve`), transpose, and
 recombine the classes.
 -/

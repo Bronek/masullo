@@ -5,12 +5,12 @@ import Masullo.QRH.MeanSquare.Divisors
 /-!
 # Reduced pairs, row blocks and the five errors
 
-`gl-note/repair/lemma72-corrected.md`, §3. For a gcd `g` and class `u`, the reduced
+In the fixed-gcd sum of [§4, (9)](../../../docs/gl-sieve/report.md#eq-9), for a gcd `g` and class `u`, the reduced
 coefficients `w_b = z_{g b}` (`reducedCoeff`) live on the reduced shell `(P, 2P]`,
 `P = N / N g`, and a kernel `κ(b, c)` on coprime reduced pairs gives the bilinear form
 `pairForm`. The rows with `s(a) ≤ K` split into dyadic blocks `B = 2^i` (`BlockData`). In each
-block the dual side (Poisson (5) after Möbius over `e ∣ s g`) and the direct side (the short sum
-on `(a, s g) = 1`) expand by (9) and (4) into the two main terms `T, T'` and the five errors
+block the dual side (Poisson [(E3)](../../../docs/gl-sieve/examples.md#eq-e3) after Möbius over `e ∣ s g`) and the direct side (the short sum
+on `(a, s g) = 1`) expand by [§4, (11)](../../../docs/gl-sieve/report.md#eq-11) and [(E2)](../../../docs/gl-sieve/examples.md#eq-e2) into the two main terms `T, T'` and the five errors
 `E₁, …, E₅`, with the cutoffs `Y = V₀/(5S)`, `Z = 2 V₀ S`, `L = 100 S²`, `S = (2MN)^δ`.
 `blockKernel = T - T' - E₁ - E₂ + E₃ + E₄ - E₅`.
 -/
@@ -28,7 +28,7 @@ local notation "𝓔" => 𝓞 (CyclotomicField 3 ℚ)
 def sixRad : Ideal 𝓔 := span {(2 : 𝓔)} * lambdaIdeal
 
 open Classical in
-/-- `w_b` of (7) on reduced indices `b`, with `g b` the original column. -/
+/-- The [reduced coefficients before (9)](../../../docs/gl-sieve/report.md#eq-9) have original column index `g b`. -/
 def reducedCoeff (N : ℝ) (g : Ideal 𝓔) (u : QuadraticFamilyClass) (z : Ideal 𝓔 → ℂ)
     (b : Ideal 𝓔) : ℂ :=
   if IsCoprime b g ∧ g * b ∈ sieveShell N ∧ familyClass (g * b) = u then z (g * b) else 0
@@ -207,7 +207,7 @@ def IsCutoffBound (Lb : ℝ → ℝ → ℝ) : Prop :=
   ∀ X Y : ℝ, 1 ≤ X → 1 ≤ Y → 0 ≤ Lb X Y ∧
     SieveBound (sieveIdeals (span {72}) X) (sieveIdeals (span {72}) Y) familyEntry (Lb X Y)
 
-/-- `m` of (10). -/
+/-- The factor `m_i` in the minimum of [§4, (12)](../../../docs/gl-sieve/report.md#eq-12). -/
 def errWeight (j : Fin 5) (M P : ℝ) : ℝ := if j.val < 3 then M / P else 1
 
 end Masullo.QRH.MeanSquare

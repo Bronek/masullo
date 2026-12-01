@@ -1,9 +1,9 @@
 import Masullo.QRH.MeanSquare.SieveLocalReduce
 
 /-!
-# The explicit formula (§3)
+# Expansion of the fixed-gcd sum
 
-`localSum_eq_pairForm` writes `Σ₃` as the pair form of the complete minus the short row sum.
+In [§4, (9)](../../../docs/gl-sieve/report.md#eq-9), `localSum_eq_pairForm` writes `Σ₃` as the pair form of the complete minus the short row sum.
 On each supported reduced pair the complete sum expands into the dual terms `T - E₁ - E₂ + E₃`
 (`DualExpansion`) and the short sum into the direct terms `T' - E₄ + E₅` (`DirectExpansion`),
 each up to `O(R⁻¹)` with `R = 2MN`. Summing a remainder of size `ε` over the pairs costs
@@ -19,7 +19,7 @@ namespace Masullo.QRH.MeanSquare
 
 local notation "𝓔" => 𝓞 (CyclotomicField 3 ℚ)
 
-/-- The hypotheses on a reduced pair `(b, c)` supported by the coefficients of (7). -/
+/-- The hypotheses on a reduced pair `(b, c)` supported by the [reduced coefficients before (9)](../../../docs/gl-sieve/report.md#eq-9). -/
 structure SupportedPair (N : ℝ) (g b c : Ideal 𝓔) : Prop where
   pair : IsReducedPair b c
   starred : Starred g
@@ -28,11 +28,11 @@ structure SupportedPair (N : ℝ) (g b c : Ideal 𝓔) : Prop where
   memLeft : b ∈ sieveShell (N / absNorm g)
   memRight : c ∈ sieveShell (N / absNorm g)
 
-/-- The window (8) with `1 ≤ M, N, K`. -/
+/-- The narrower upper cut-off of GL Proposition 5.2, described at [§4, (10)](../../../docs/gl-sieve/report.md#eq-10), with `1 ≤ M, N, K`. -/
 def InWindow (ν M N K : ℝ) : Prop :=
   1 ≤ M ∧ 1 ≤ N ∧ 1 ≤ K ∧ N ^ 2 / M * (M * N) ^ ν ≤ K ∧ K ≤ M * (M * N) ^ (-ν)
 
-/-- §3, dual side: the complete row sum is `Σ_B (T - E₁ - E₂ + E₃)` up to `O(R⁻¹)`. -/
+/-- Dual terms in [§4, (9)](../../../docs/gl-sieve/report.md#eq-9). On this side the complete row sum is `Σ_B (T - E₁ - E₂ + E₃)` up to `O(R⁻¹)`. -/
 def DualExpansion (W : 𝓢(ℝ, ℂ)) : Prop :=
   ∀ δ ν : ℝ, 0 < δ → δ < 1 / 10 → 0 < ν → ∃ C ≥ (0 : ℝ), ∀ M N K : ℝ, InWindow ν M N K →
     ∀ g b c : Ideal 𝓔, 1 ≤ N / absNorm g → SupportedPair N g b c →
@@ -41,7 +41,7 @@ def DualExpansion (W : 𝓢(ℝ, ℂ)) : Prop :=
             (block W M N K δ g i).errTwo b c + (block W M N K δ g i).errThree b c)‖ ≤
         C / (2 * M * N)
 
-/-- §3, direct side: the short row sum is `Σ_B (T' - E₄ + E₅)` up to `O(R⁻¹)`. -/
+/-- Direct terms in [§4, (11)](../../../docs/gl-sieve/report.md#eq-11). On this side the short row sum is `Σ_B (T' - E₄ + E₅)` up to `O(R⁻¹)`. -/
 def DirectExpansion (W : 𝓢(ℝ, ℂ)) : Prop :=
   ∀ δ ν : ℝ, 0 < δ → δ < 1 / 10 → 0 < ν → ∃ C ≥ (0 : ℝ), ∀ M N K : ℝ, InWindow ν M N K →
     ∀ g b c : Ideal 𝓔, 1 ≤ N / absNorm g → SupportedPair N g b c →

@@ -247,7 +247,7 @@ lemma norm_le_of_mem_sieveShell {X : ℝ} {a : Ideal 𝓔} (h : a ∈ sieveShell
   unfold sieveShell at h
   exact (mem_sieveIdeals'.mp (Finset.mem_filter.mp h).1).1
 
-/-- §3, direct side: the short row sum is `Σ_B (T' - E₄ + E₅)` up to `O(R⁻¹)`. -/
+/-- Direct expansion of [§4, (11)](../../../docs/gl-sieve/report.md#eq-11) for the fixed-gcd sum. On this side the short row sum is `Σ_B (T' - E₄ + E₅)` up to `O(R⁻¹)`. -/
 theorem directExpansion (quad : DeloupTuraevTheorem1) {W : 𝓢(ℝ, ℂ)} (hW : IsSieveWeight W) :
     DirectExpansion W := by
   classical
