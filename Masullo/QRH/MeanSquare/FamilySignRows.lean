@@ -99,11 +99,12 @@ theorem signRows_finite {c : I} {χ : I → Char} {f : I → I} (hc : c ≠ 0)
   rintro _ ⟨b, hb, rfl⟩
   exact ⟨cl b, (signRow_eq hc hχ cl sg hs (fun b q hb hq hp => (hr b q hb.1 hb.2 hq.1 hq.2 hp).1) hb).symm⟩
 
-/-- The fixed-modulus consequence of Milne, *Class Field Theory*, I §§1.7–1.9,
-V Theorem 1.7 and Propositions 4.6–4.7. Outside a set
-containing the dyadic places, equal quadratic ramification supports give equal inertia.
-The quotient then belongs to the finite group of quadratic ray characters ramified
-only at the chosen places. Its values on ideals prime to s are signs. -/
+/-- For every nonzero modulus `s`, equal ramification supports away from `s` give
+equal quadratic inertia away from `2s`. The possible quotients factor through one
+finite ray class group. Their values on fixed uniformisers give the sign functions
+on good ideals. At a prime outside `s` where the quotient ramifies, both ideal
+characters vanish. See Milne, *Class Field Theory*, I §§1.7–1.9, V Theorem 1.7
+and Propositions 4.6–4.7. -/
 def FiniteQuadraticTwists (s : I) : Prop :=
   ∃ T : Finset (I → ℤˣ), ∀ (x y : Char) (f g : I),
     IsPrimitiveRayCharacter f x → IsPrimitiveRayCharacter g y →
