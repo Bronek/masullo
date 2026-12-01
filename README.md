@@ -194,8 +194,10 @@ For a fixed family, `Comparison.familySieve_acrossModuli` transfers the full-cut
 from one Definition 1 family to any other over the same number field. The two nonzero moduli may
 differ. The proof assumes that only finitely many character quotients occur at equal squarefree
 conductor and that twists satisfy the ideal evaluation rule away from their conductors.
-Its constant depends on finite sets of representatives for the two families. The sharper estimate
-linear in the number of distinct reciprocity sign functions remains unformalised.
+The Lean constant depends on the families through the chosen representatives and their
+conductors. Section 1 of the supplied report gives the sharper bound $C_{k,c,\varepsilon}L$,
+where $L$ counts the distinct reciprocity sign rows restricted to colours occurring at
+infinitely many prime ideals. This linear bound remains unformalised.
 [Arithmetic hypotheses](Masullo/QRH/MeanSquare/FamilyComparison.lean) ·
 [Transfer theorem](Masullo/QRH/MeanSquare/FamilySieveTransfer.lean)
 

@@ -255,7 +255,10 @@ before the improvement (16) and iteration.
 `General.numberFieldFamilySieve` selects the prime parameters for the given
 nonzero modulus and applies the previously proved transfer. It additionally uses
 `Comparison.SquarefreeConductorQuotients` and `Comparison.UnramifiedTwistEvaluation`
-from the ray class results of Milne cited above. The constant depends on the family.
-The sharper linear bound in terms of its reciprocity sign rows remains open.
+from the ray class results of Milne cited above. The Lean constant depends on the family
+through the representatives and their conductors in `familySieve_acrossModuli`. The
+bound $C_{k,c,\varepsilon}L$ from §1 of the supplied report remains unformalised.
+Here $L$ counts the distinct reciprocity sign rows on colours occurring at infinitely
+many prime ideals.
 [General sieve](Masullo/QRH/MeanSquare/General/Sieve.lean) ·
 [Transfer inputs](#quadratic-hecke-families)
