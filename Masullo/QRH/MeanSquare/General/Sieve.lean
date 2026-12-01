@@ -1,5 +1,6 @@
 import Masullo.QRH.MeanSquare.General.PropositionFiveTwo
 import Masullo.QRH.MeanSquare.General.PrimeParameters
+import Masullo.QRH.MeanSquare.FamilyTwistSieve
 
 /-! # The quadratic large sieve for Definition 1 families over a number field -/
 
@@ -76,5 +77,37 @@ theorem numberFieldFamilySieve {c : 𝓘} (hc : c ≠ 0)
   Comparison.familySieve_acrossModuli tame eval hc (squarefree_badRadical _).ne_zero family
     (kummerDefinitionOne _ B π _ ht recip ray)
     (kummerFamilySieve _ B π _ exists_sieveWeight.choose_spec fe summ ht ray recip primes)
+
+/-- One constant for all Definition 1 families over the given field and modulus,
+after multiplication by the number of distinct sign rows on recurrent colours.
+The Kummer parameters, local Hilbert symbols and uniformisers are fixed before
+the target family and its reciprocity law. -/
+theorem numberFieldFamilySieve_linear {c : 𝓘} (hc : c ≠ 0)
+    {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
+    (fe : QuadraticHeckeSummation k exists_sieveWeight.choose H)
+    (summ : SquareWeightSummation k exists_sieveWeight.choose H J)
+    (ht : KummerTameConductor (comparisonBadPlaces hc) (comparisonPrimeParameter hc) B.local)
+    (ray : KummerRayRealisation (comparisonPrimeParameter hc) B π (comparisonBadPlaces hc))
+    (recip : KummerReciprocity (comparisonPrimeParameter hc) B π (comparisonBadPlaces hc))
+    (primes : ShortIntervalPrimes (badRadical (comparisonBadPlaces hc)))
+    (twists : Comparison.FiniteQuadraticTwists (c * badRadical (comparisonBadPlaces hc)))
+    (eval : Comparison.UnramifiedTwistEvaluation k) {ε : ℝ} (hε : 0 < ε) :
+    ∃ C ≥ (0 : ℝ), ∀ (χ : 𝓘 → 𝓘 →*₀ ℂ) (f : 𝓘 → 𝓘), IsQuadraticHeckeFamily c χ f →
+      ∀ M N : ℝ, 1 ≤ M → 1 ≤ N →
+        SieveBound (sieveIdeals c M) (sieveIdeals c N) (fun a b => χ b a)
+          (C * Comparison.signRowCount c χ * (M*N)^ε * (M+N)) := by
+  apply Comparison.familySieve_linear hc (squarefree_badRadical _).ne_zero twists eval
+    (kummerDefinitionOne _ B π _ ht recip ray) _ _
+    (kummerFamilySieve _ B π _ exists_sieveWeight.choose_spec fe summ ht ray recip primes) hε
+  · intro t htg p hp hps hpt
+    rw [kummerIdealCharacter_eq_good _ B π _ ht htg.1 htg.2 (Or.inl hps)]
+    intro hz
+    have he := (goodIdealCharacter_prime (comparisonPrimeParameter hc) B π hp).2 hpt
+    simp [hz] at he
+  · intro r v a hg ha
+    rw [kummerIdealCharacter_eq_good _ B π _ ht hg.1 hg.2 (Or.inl ha),
+      kummerIdealCharacter_eq_good _ B π _ ht hg.1.of_mul_left hg.2.of_mul_left_left (Or.inl ha),
+      kummerIdealCharacter_eq_good _ B π _ ht hg.1.of_mul_right hg.2.of_mul_left_right (Or.inl ha)]
+    exact goodIdealCharacter_index_mul _ B π hg.1.of_mul_left.ne_zero hg.1.of_mul_right.ne_zero _
 
 end Masullo.QRH.MeanSquare.General

@@ -195,9 +195,7 @@ from one Definition 1 family to any other over the same number field. The two no
 differ. The proof assumes that only finitely many character quotients occur at equal squarefree
 conductor and that twists satisfy the ideal evaluation rule away from their conductors.
 The Lean constant depends on the families through the chosen representatives and their
-conductors. The proof in §3 of the sieve notes gives the sharper bound $C_{k,c,\varepsilon}L$,
-where $L$ counts the distinct reciprocity sign rows restricted to colours occurring at
-infinitely many prime ideals. This linear bound remains unformalised. [Sieve, §1, (1) and §3, (4)–(6)](docs/gl-sieve/report.md#eq-1)
+conductors. The linear bound $C_{k,c,\varepsilon}L$ is proved below. [Sieve, §1, (1) and §3, (4)–(6)](docs/gl-sieve/report.md#eq-1)
 [Arithmetic hypotheses](Masullo/QRH/MeanSquare/FamilyComparison.lean) ·
 [Transfer theorem](Masullo/QRH/MeanSquare/FamilySieveTransfer.lean)
 
@@ -210,25 +208,30 @@ and all real cutoffs M, N ≥ 1. [Field specialisations](Masullo/QRH/MeanSquare/
 
 ## The quadratic large sieve over a number field
 
-For every number field k, nonzero modulus c and Definition 1 family χ,
-`General.numberFieldFamilySieve` proves the family-dependent form of [(1)](docs/gl-sieve/report.md#eq-1 "Report, §1") under eight hypotheses. Each requires
-a deduction from the cited printed results. These deductions are unformalised.
-For every ε > 0 it gives a constant C depending on k, c, ε and the family such that,
-for all real M, N ≥ 1 and all complex coefficients z,
+For each number field k, nonzero modulus c and ε > 0, `General.numberFieldFamilySieve_linear`
+gives one constant C for every Definition 1 family χ at c, under the named inputs in CREDITS.
+Each input requires a deduction from the cited printed results; these deductions are unformalised.
+Let L count the family's distinct reciprocity sign rows restricted to colours attained by infinitely
+many prime ideals. For all real M, N ≥ 1 and all complex coefficients z,
 
 $$
 \sum_{\mathrm N a\le M}^{*}\left|\sum_{\mathrm N b\le N}^{*}z_b\chi_b(a)\right|^2
-\le C(MN)^\varepsilon(M+N)\sum_{\mathrm N b\le N}^{*}|z_b|^2 .
+\le C L (MN)^\varepsilon(M+N)\sum_{\mathrm N b\le N}^{*}|z_b|^2 .
 $$
 
 Both sums run over squarefree integral ideals prime to c. `General.kummerFamilySieve`
 gives the comparison estimate from the two summation formulas with their bounds,
 the tame conductor, ray realisation, Kummer reciprocity and the short-interval
-prime ideal count. The transfer to χ uses the two ray-character facts described above.
+prime ideal count. The linear transfer uses the finite list of quadratic twists unramified
+outside the fixed bad places and the ideal evaluation rule. Once the bad-prime part of the
+row is fixed, each column contributes to at most as many row parts as it has divisors.
+The ideal divisor bound absorbs this cost at ε/2.
 The unpublished archimedean appendix derives the uniform √F bound in
 `QuadraticHeckeSummation`, where F is the conductor norm. It also derives the whole
 of `SquareWeightSummation`, which replaces Goldmakher and Louvel's Lemma 3.1 for
-the direct and dual square weights. [Archimedean appendix, §1, (A1)–(A6)](docs/gl-sieve/archimedean.md#eq-a1)
+the direct and dual square weights. [Archimedean appendix, §1, (A1)–(A6)](docs/gl-sieve/archimedean.md#eq-a1) ·
+[Sign rows](Masullo/QRH/MeanSquare/FamilySignRows.lean) ·
+[Twisted blocks](Masullo/QRH/MeanSquare/FamilyTwistSieve.lean) ·
 [Headline theorems](Masullo/QRH/MeanSquare/General/Sieve.lean) ·
 [Sources and precise hypotheses](CREDITS.md#fixed-gcd-estimates-over-number-fields)
 

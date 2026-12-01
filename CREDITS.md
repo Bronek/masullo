@@ -273,9 +273,13 @@ before the improvement [(16)](docs/gl-sieve/report.md#eq-16 "Report, §5") and i
 nonzero modulus and applies the previously proved transfer. It additionally uses
 `Comparison.SquarefreeConductorQuotients` and `Comparison.UnramifiedTwistEvaluation`
 from the ray class results of Milne cited above. The Lean constant depends on the family
-through the representatives and their conductors in `familySieve_acrossModuli`. The
-bound $C_{k,c,\varepsilon}L$ in [§1, (1) of the sieve notes](docs/gl-sieve/report.md#eq-1) remains unformalised.
-Here $L$ counts the distinct reciprocity sign rows on colours occurring at infinitely
-many prime ideals.
+through the representatives and their conductors in `familySieve_acrossModuli`.
+For `General.numberFieldFamilySieve_linear`, Codex formalised the recurrent-prime
+argument of §3 of the supplied general report, giving the bound $C_{k,c,\varepsilon}L$ in
+[§1, (1) of the sieve notes](docs/gl-sieve/report.md#eq-1). Here $L$ counts the distinct
+reciprocity sign rows on colours occurring at infinitely many prime ideals. The transfer uses
+`Comparison.FiniteQuadraticTwists` and `Comparison.UnramifiedTwistEvaluation`.
+The Kummer sieve at half the requested exponent and the ideal divisor bound control
+the rows at the conductor of each twist.
 [General sieve](Masullo/QRH/MeanSquare/General/Sieve.lean) ·
 [Transfer inputs](#quadratic-hecke-families)
