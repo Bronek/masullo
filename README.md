@@ -211,8 +211,9 @@ and all real cutoffs M, N ≥ 1. [Field specialisations](Masullo/QRH/MeanSquare/
 For each number field k, nonzero modulus c and ε > 0, `General.numberFieldFamilySieve_linear`
 gives one constant C for every Definition 1 family χ at c, under the named inputs in CREDITS.
 Each input requires a deduction from the cited printed results; these deductions are unformalised.
-Let L count the family's distinct reciprocity sign rows restricted to colours attained by infinitely
-many prime ideals. For all real M, N ≥ 1 and all complex coefficients z,
+By `Comparison.signRowCount_eq_recurrentRows`, L counts the distinct reciprocity sign rows
+on colours attained by infinitely many prime ideals outside c. For all real M, N ≥ 1
+and all complex coefficients z,
 
 $$
 \sum_{\mathrm N a\le M}^{*}\left|\sum_{\mathrm N b\le N}^{*}z_b\chi_b(a)\right|^2

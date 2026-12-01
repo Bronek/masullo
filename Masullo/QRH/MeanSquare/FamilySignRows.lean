@@ -16,7 +16,8 @@ local notation "Char" => I →*₀ ℂ
 def signRow (χ : I → Char) (b : I) : PrimeGerm K :=
   Germ.ofFun fun q : PrimeIndex K => χ b q.val * χ q.val b
 
-/-- The number of distinct reciprocity sign rows on recurrent prime colours. -/
+/-- The number of distinct prime germs of starred columns. For a Definition 1 family,
+`signRowCount_eq_recurrentRows` identifies this with the number of sign rows on recurrent colours. -/
 def signRowCount (c : I) (χ : I → Char) : ℕ := ((signRow χ) '' {b | Good c b}).ncard
 
 theorem signRow_eq {χ : I → Char} {c : I} {f : I → I} (hc : c ≠ 0)
@@ -35,8 +36,7 @@ theorem signRow_eq {χ : I → Char} {c : I} {f : I → I} (hc : c ≠ 0)
   rw [mul_pow, hs, mul_one] at hsq
   linear_combination sg (cl b) (cl q.val) * hsq
 
-/-- Equal germs are exactly equal rows on colours attained by infinitely many primes.
-Removing primes dividing a fixed nonzero modulus preserves recurrence. -/
+/-- Equal germs are exactly equal rows on colours attained by infinitely many primes. -/
 theorem signGerms_eq_iff {G : Type} [Finite G] (cl : PrimeIndex K → G) (u v : G → ℂ) :
     (Germ.ofFun (fun q => u (cl q)) : PrimeGerm K) = Germ.ofFun (fun q => v (cl q)) ↔
       ∀ i, (∃ᶠ q in cofinite, cl q = i) → u i = v i := by
@@ -54,16 +54,43 @@ theorem signGerms_eq_iff {G : Type} [Finite G] (cl : PrimeIndex K → G) (u v : 
       · filter_upwards [not_frequently.mp hi] with q hq using fun he => (hq he).elim
     filter_upwards [hall] with q hq using hq _ rfl
 
+/-- Colours attained by infinitely many primes outside the modulus. -/
+def recurrentColours {G : Type} (c : I) (cl : I → G) : Set G :=
+  {i | {q : PrimeIndex K | cl q.val = i ∧ IsCoprime q.val c}.Infinite}
+
+/-- Discarding primes dividing a nonzero modulus preserves recurrence. -/
+theorem mem_recurrentColours_iff {G : Type} {c : I} (hc : c ≠ 0) (cl : I → G) (i : G) :
+    i ∈ recurrentColours c cl ↔ ∃ᶠ q : PrimeIndex K in cofinite, cl q.val = i := by
+  change Set.Infinite _ ↔ _
+  rw [← frequently_cofinite_iff_infinite]
+  exact ⟨fun h => h.mono fun _ hq => hq.1, fun h => h.and_eventually (eventually_coprime hc)⟩
+
+/-- Count the distinct rows of any witnessing reciprocity law on the recurrent colours. -/
+theorem signRowCount_eq_recurrentRows {c : I} {χ : I → Char} {f : I → I} (hc : c ≠ 0)
+    (hχ : IsQuadraticHeckeFamily c χ f) {G : Type} [Finite G] (cl : I → G) (sg : G → G → ℂ)
+    (hs : ∀ i j, sg i j ^ 2 = 1)
+    (hr : ∀ b q, Good c b → Good c q → IsCoprime b q → χ b q = χ q b * sg (cl b) (cl q)) :
+    signRowCount c χ =
+      ((fun b (i : recurrentColours c cl) => sg (cl b) i.val) '' {b | Good c b}).ncard := by
+  simp only [signRowCount, Set.image_eq_range]
+  refine Set.ncard_congr' ((Setoid.quotientKerEquivRange _).symm.trans
+    ((Quotient.congrRight ?_).trans (Setoid.quotientKerEquivRange _)))
+  intro a b
+  change signRow χ a.val = signRow χ b.val ↔ _
+  rw [signRow_eq hc hχ cl sg hs hr a.property, signRow_eq hc hχ cl sg hs hr b.property,
+    signGerms_eq_iff (fun q => cl q.val)]
+  exact ⟨fun h => funext fun i => h i.val ((mem_recurrentColours_iff hc cl i.val).mp i.property),
+    fun h i hi => congrFun h ⟨i, (mem_recurrentColours_iff hc cl i).mpr hi⟩⟩
+
 theorem signRowCount_le_classImage {c : I} {χ : I → Char} {f : I → I} (hc : c ≠ 0)
     (hχ : IsQuadraticHeckeFamily c χ f) {G : Type} [Finite G] (cl : I → G) (sg : G → G → ℂ)
     (hs : ∀ i j, sg i j ^ 2 = 1)
     (hr : ∀ b q, Good c b → Good c q → IsCoprime b q → χ b q = χ q b * sg (cl b) (cl q)) :
     signRowCount c χ ≤ (cl '' {b | Good c b}).ncard := by
-  let row (i : G) : PrimeGerm K := Germ.ofFun fun q : PrimeIndex K => sg i (cl q.val)
-  have he : signRow χ '' {b | Good c b} = row '' (cl '' {b | Good c b}) := by
-    rw [Set.image_image]
-    exact Set.image_congr fun b hb => signRow_eq hc hχ cl sg hs hr hb
-  simpa only [signRowCount,he] using (Set.ncard_image_le (f := row) (s := cl '' {b | Good c b}))
+  rw [signRowCount_eq_recurrentRows hc hχ cl sg hs hr]
+  simpa only [Set.image_image] using
+    (Set.ncard_image_le (f := fun j (i : recurrentColours c cl) => sg j i.val)
+      (s := cl '' {b | Good c b}))
 
 theorem signRows_finite {c : I} {χ : I → Char} {f : I → I} (hc : c ≠ 0)
     (hχ : IsQuadraticHeckeFamily c χ f) : (signRow χ '' {b | Good c b}).Finite := by
