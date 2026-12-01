@@ -14,12 +14,13 @@ variable {X H : Type} [CommGroup X] [CommGroup H]
 
 /-- Derived cyclotomic Artin data over ℚ(i). Milne, *Algebraic Number Theory*,
 §8, (8.15) and Example 8.18, pp. 142–143. In ℚ(ζ₁₆)/ℚ(i) the
-Frobenius acts by the absolute norm modulo 16. Send 5 to i in ⟨5⟩; (2+i)
-has norm 5. Norms of generators congruent to one modulo 16 are one modulo
-16, giving the ray character and the indicated conductor divisor. -/
+Frobenius acts by the absolute norm modulo 16. The character sending 5 to i
+in ⟨5⟩ takes the value i at (2+i), whose norm is 5. Generators congruent to
+one modulo 16 have norm congruent to one modulo 16, so the character factors
+through the ray group at (16). -/
 def CyclotomicQuartic (A : RayData K X) (r : I → H) (ω : X) : Prop :=
   ω^4 = 1 ∧ A.cond ω ∣ span {(16 : 𝓞 K)} ∧
-  (∃ p : I, Prime p ∧ absNorm p = 5 ∧ (A.lift p ω : ℂ) = Complex.I) ∧
+  (∃ a : I, (A.lift a ω : ℂ) = Complex.I) ∧
   ∃ ρ : H →* Circle, (∀ i, ρ i ^ 4 = 1) ∧ ∀ a : I, a ≠ 0 →
     IsCoprime a (span {(16 : 𝓞 K)}) → A.lift a ω = ρ (r a)
 
@@ -70,12 +71,12 @@ theorem gaussianQuarticTwist [Finite H] {D : Data K X H 2} {A : RayData K X} {ω
     FailsQuarterSieve D.c (fun a _ => A.ideal (ω^2) a) ∧
     FailsQuarterSieve D.c (fun a b => A.ideal (F b) a ^ 2) := by
   dsimp only
-  obtain ⟨quartic,hd,⟨p,_,_,hp⟩,ρ,ρfour,ρeval⟩ := cycl
+  obtain ⟨quartic,hd,⟨a,ha⟩,ρ,ρfour,ρeval⟩ := cycl
   rw [← modulus] at hd ρeval
   have nontriv : ω^2 ≠ 1 := by
     intro he
-    have e := congrArg (fun x : X => (A.lift p x : ℂ)) he
-    norm_num [map_pow,hp] at e
+    have e := congrArg (fun x : X => (A.lift a x : ℂ)) he
+    norm_num [map_pow,ha] at e
   have law := orderFamilyLaw rep art tame prod (by decide : 1 < 2)
   have sq (b : I) : (D.column b * ω)^2 = ω^2 := by
     simp only [mul_pow,Data.column,← map_pow,Units.ModPow.pow_eq_one,map_one,one_mul]
