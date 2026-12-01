@@ -42,7 +42,7 @@ $$
  \mathbf1_{(a,j\lambda^{r_{jb}r_{jc}})=1}\,\chi_{bc}(a). \tag{E1}
 $$
 
-In particular, for coprime starred $b,c$ of the same class, the primitive product $\Psi=\chi_{bc}$ has $\Psi((y))=Q_b(y)Q_c(y)$ for every $y\ne0$. This is the Eisenstein evaluation used in the fixed-gcd sum. [Local separation, §2, (2)](report.md#eq-2) · [Product on all ideals](../../Masullo/QRH/MeanSquare/SieveCharacters.lean)
+For coprime starred $b,c$ of the same class, $r_{bc}=0$. By definition, the primitive product $\Psi=\chi_{bc}$ then satisfies $\Psi((y))=Q_{bc}(y)=Q_b(y)Q_c(y)$ for every $y\ne0$. This is the Eisenstein evaluation used in the fixed-gcd sum. [Local separation, §2, (2)](report.md#eq-2) · [Product on all ideals](../../Masullo/QRH/MeanSquare/SieveCharacters.lean)
 
 For a Schwartz weight $w$ on the norm variable, put $F_w(z)=w(|z|^2)$ and $\mathcal T w(v)=(2/\sqrt3)\widehat F_w(2\sqrt{v}/\sqrt3)$, using the planar Fourier transform with phase $e^{-2\pi i x\cdot\xi}$. The Eisenstein lattice has covolume $\sqrt3/2$, and each nonzero ideal has six generators. Ordinary lattice Poisson summation, with the zero vector removed and $X>0$, gives
 
@@ -62,4 +62,4 @@ $$
           \sum_j\Psi(j)\mathcal T w(Xn(j)/F). \tag{E3}
 $$
 
-For the nonprincipal reduced pair above, $G(\Psi)=\sqrt F$. This gives the normalisation and the uniform $O_w(\sqrt F)$ estimate used in the fixed-gcd proof. [Quadratic summation, §4, (7)](report.md#eq-7) · [Ideal Poisson formulae](../../Masullo/QRH/MeanSquare/SievePoissonExact.lean) · [Gauss sum of a reduced pair](../../Masullo/QRH/MeanSquare/SievePairCharacter.lean)
+For the nonprincipal reduced pair above, the Lean theorem `rayGauss_pair` gives $G(\Psi)=\sqrt F$ under the hypothesis `DeloupTuraevTheorem1`. This gives the normalisation and the uniform $O_w(\sqrt F)$ estimate used in the fixed-gcd proof. [Quadratic summation, §4, (7)](report.md#eq-7) · [Ideal Poisson formulae](../../Masullo/QRH/MeanSquare/SievePoissonExact.lean) · [Gauss sum of a reduced pair](../../Masullo/QRH/MeanSquare/SievePairCharacter.lean)
