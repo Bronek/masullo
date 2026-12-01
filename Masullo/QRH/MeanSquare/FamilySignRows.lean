@@ -151,6 +151,15 @@ theorem NarrowFamily.signRowCount_eq {c : I} (hc : c ≠ 0) {χ : I → Char} {f
       ((fun b (u : recurrentColours c cl) => sign (cl b) u.val) '' {b | Good c b}).ncard :=
   signRowCount_eq_of_germs hc cl sign fun _ => h.signRow_eq hc
 
+/-- The starred indices of each attained colour contribute a single reciprocity row. -/
+theorem NarrowFamily.signRowCount_le_classImage {c : I} (hc : c ≠ 0) {χ : I → Char} {f : I → I}
+    {G : Type} [Finite G] {cl : I → G} {sign : G → G → ℂ} (h : NarrowFamily c χ f cl sign) :
+    signRowCount c χ ≤ (cl '' {b | Good c b}).ncard := by
+  rw [h.signRowCount_eq hc]
+  simpa only [Set.image_image] using
+    (Set.ncard_image_le (f := fun u (v : recurrentColours c cl) => sign u v.val)
+      (s := cl '' {b | Good c b}))
+
 /-- Count the distinct rows of any witnessing reciprocity law on the recurrent colours. -/
 theorem signRowCount_eq_recurrentRows {c : I} {χ : I → Char} {f : I → I} (hc : c ≠ 0)
     (hχ : IsQuadraticHeckeFamily c χ f) {G : Type} [Finite G] (cl : I → G) (sg : G → G → ℂ)

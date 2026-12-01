@@ -211,11 +211,15 @@ and all real cutoffs M, N ≥ 1. [Field specialisations](Masullo/QRH/MeanSquare/
 For each number field k, nonzero modulus c and ε > 0, `General.numberFieldFamilySieve_narrow`
 gives one constant C for all families satisfying `Comparison.NarrowFamily`, under the named
 analytic and arithmetic inputs in CREDITS. Their deductions from the cited printed results
-remain unformalised. Fix a colouring of the squarefree ideals prime to c by a finite set. A colour is
-recurrent if infinitely many primes outside c have that colour. The family satisfies
-reciprocity, including zeros, between each such squarefree index and each coprime prime
-outside c of recurrent colour. For distinct primes q and q′ of the same recurrent colour outside c,
-the primitive product character has conductor qq′.
+remain unformalised.
+
+For each squarefree ideal b prime to c, let $\chi_b$ be a primitive quadratic character
+of order dividing two, extended by zero on ideals meeting its conductor. Fix a colouring
+of these indices by a finite set. A colour is recurrent if infinitely many primes outside
+c have that colour. For each prime q coprime to bc whose colour is recurrent, reciprocity
+gives $\chi_b(q)=s\chi_q(b)$, where the sign $s=\pm1$ depends only on the colours of b
+and q. This equality includes zeros. For distinct primes q and q′ outside c of
+the same recurrent colour, the primitive product character has conductor qq′.
 
 `Comparison.NarrowFamily.signRowCount_eq` identifies L with the number of distinct rows
 of reciprocity signs restricted to recurrent colours. For all real M, N ≥ 1 and all complex
@@ -235,11 +239,11 @@ row is fixed, each column contributes to at most as many row parts as it has div
 The ideal divisor bound absorbs this cost at ε/2.
 
 Lean's `QuadraticColumns` requires trivial infinite type. Its finite ray character
-is trivial on every principal ideal with a generator congruent to 1 modulo the conductor,
-regardless of the generator’s real signs. The paper allows arbitrary real signs for the
-target characters. `Comparison.NarrowFamily.recurrentComparison` derives the prime support,
-transpose values and finite sign rows used by the transfer. Full GL Definition 1 supplies
-the colouring and signs through `Comparison.narrowFamily_of_quadratic`, giving
+is trivial on every principal ideal with an integral generator congruent to 1 modulo
+the conductor, regardless of the generator’s real signs. The paper allows arbitrary real
+signs for the target characters. `Comparison.NarrowFamily.recurrentComparison` derives
+the prime support, transpose values and finite sign rows used by the transfer. Full GL
+Definition 1 supplies the colouring and signs through `Comparison.narrowFamily_of_quadratic`, giving
 `General.numberFieldFamilySieve_linear` as a corollary.
 [Recurrent-prime hypotheses, §1](docs/gl-sieve/report.md#sec-1) ·
 [Uniform estimate, §1, (L1)–(L2)](docs/gl-sieve/linear.md#eq-l1) ·
