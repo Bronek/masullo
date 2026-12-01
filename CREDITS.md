@@ -286,3 +286,48 @@ The Kummer sieve at half the requested exponent and the ideal divisor bound cont
 the rows at the conductor of each twist.
 [General sieve](Masullo/QRH/MeanSquare/General/Sieve.lean) ·
 [Transfer inputs](#quadratic-hecke-families)
+
+## Even-order Hecke families
+
+The fixed Gaussian counterexample and the corrected half-power criterion follow
+the supplied reports on GL Corollary 1.2. Claude Opus reviewed the mathematical
+notes. OpenAI Codex formalised the counterexample, the conductor and recurrent
+prime arguments, and the residue-symbol application. GL Definition 1 uses
+orders dividing n. Remark 3 concerns powering a family, and the half-power
+sieve is Corollary 1.2. [Goldmakher and Louvel, arXiv v2, §§1–2](https://arxiv.org/pdf/1112.1642v2#page=2)
+
+The untwisted example uses the Kummer character, conductor, reciprocity, and
+short-interval prime inputs described above. The exact-order variant uses the
+quadratic specialisation of the residue construction and one more input,
+`CyclotomicQuartic`. Milne’s (8.15) and Example 8.18 give the cyclotomic Frobenius as the norm
+modulo 16. The character sending 5 to i has value i at (2+i) and factors
+through the ray group at (16). The named hypothesis supplies these Artin
+data. Lean proves the order after twisting, cancellation in the quotient,
+the common primitive square, and the failure of the inequality in both power
+conventions. [Milne, *Algebraic Number Theory*, §8, pp. 142–143](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=145)
+
+Three hypotheses describe an abelian group of idèle characters of trivial
+infinite type in terms of its primitive ideal characters. `RayRealisation`
+supplies primitive realisation and uniqueness from values at almost all
+primes. `UnramifiedAgreement` identifies an ideal value with evaluation on an
+idèle lift away from its conductor. Both are consequences of Milne, *Class
+Field Theory*, V, Proposition 1.6, p. 150 and Propositions 4.6–4.7, pp.
+173–174. `ConductorByUnits` expresses the conductor exponent as the first
+unit filtration level killed by the local character, from V, Remarks 3.8
+and 3.28, pp. 158 and 165. The analytic and comparison inputs for the
+recurrent sieve are the same as for the linear quadratic sieve above.
+[Milne, ray groups](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=159) ·
+[Conductors](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=167) ·
+[Idèles and ideals](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=182)
+
+The residue application parameterises the missing ideal symbol and finite ray
+class group. The colours are the quotient of that group by its n-th powers.
+The following hypotheses are derived forms of the cited results.
+
+| Lean hypothesis | Source and use |
+| --- | --- |
+| `RayRepresentatives` | BGL v1, Appendix II, p. 20. The radicand has the class of the chosen representative at S. Its valuations off S are the index valuations modulo n. [BGL construction](https://arxiv.org/pdf/1112.1650v1#page=20) |
+| `KummerArtinRay` | Sharifi, *Algebraic Number Theory*, Definition 9.3.2 and Proposition 9.3.4, p. 195, Lemma 10.10.5, p. 256, with Milne’s ray realisation above. This input identifies the Kummer character on local units and supplies its primitive ray model. BGL’s choices give one Artin character since the ratio is trivial at S, unramified elsewhere, and the S-ideal class group is trivial. [Local symbol](https://www.math.ucla.edu/~sharifi/notes/algnum.pdf#page=195) · [Frobenius evaluation](https://www.math.ucla.edu/~sharifi/notes/algnum.pdf#page=256) |
+| `TameUnitFormula` | Sharifi, Theorem 9.3.8, p. 197, on local units. Reduction to the cyclic residue group gives the inverse power with exponent (Np−1)/n, raised to the radicand valuation. Lean derives its exact order on an index prime. [Tame symbol](https://www.math.ucla.edu/~sharifi/notes/algnum.pdf#page=197) |
+| `HilbertProductFormula` | Sharifi, Lemma 10.10.7 and Theorem 10.10.8, p. 257. The input is the coprime-support specialisation after evaluating the good-place factors. Lean replaces the bad-place radicands by class representatives and proves reciprocity. [Product formula and reciprocity](https://www.math.ucla.edu/~sharifi/notes/algnum.pdf#page=257) |
+| `SymbolPowering` | Acting on the h-th power of an n-th root in Sharifi, Definition 9.3.2 and Proposition 9.3.4, p. 195, identifies the powered sign with the product of quadratic Hilbert symbols at S. Only this sign identification needs the additional symbol of degree two. [Action on radicals](https://www.math.ucla.edu/~sharifi/notes/algnum.pdf#page=195) |

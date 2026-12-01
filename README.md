@@ -298,6 +298,39 @@ the dual kernel suffice to separate its column dependence by finite differences.
   [Improvement step](Masullo/QRH/MeanSquare/General/FromProposition.lean) ·
   [Iteration](Masullo/QRH/MeanSquare/General/Iteration.lean)
 
+## Half-powers of even-order families
+
+Goldmakher and Louvel’s Remark 3 and Corollary 1.2 fail for a single fixed
+family over ℚ(i). A quadratic Kummer family satisfies Definition 1 at order
+four, and every primitive square is principal. On two disjoint intervals of
+prime ideals the pointwise squares also give a matrix of ones. At ε = 1/4
+the proposed inequality fails for every constant. At modulus (16), twisting
+a quadratic residue family by the quartic Artin character of ℚ(ζ₁₆)/ℚ(i) gives every column exact order
+four and the same nontrivial primitive square. These constructions use the
+named arithmetic inputs in CREDITS.
+[Gaussian counterexample](Masullo/QRH/MeanSquare/HalfPowerCounterexample.lean) ·
+[Quartic twist](Masullo/QRH/MeanSquare/GaussianQuarticTwist.lean)
+
+Let n = 2h and take coprime starred indices a and b of the same colour. Their
+primitive half-power quotient has conductor ab exactly when the inertia order of
+the original quotient has the full 2-part of n at every prime dividing ab. To get the sieve it
+suffices to test the inertia of each recurrent prime column at its own prime.
+Under this weaker test, `HalfPower.correctedCorollary` gives the quadratic large-sieve bound
+with one C for all target families and with L counting the powered sign rows
+on the recurrent colours. Under the quotient test, the powered characters
+satisfy quadratic Definition 1 when reciprocity also holds at entries restored
+by primitive induction.
+[Quotient conductor](Masullo/QRH/MeanSquare/HalfPowerLocal.lean) ·
+[Recurrent-prime sieve](Masullo/QRH/MeanSquare/HalfPowerSieve.lean)
+
+For the BGL power residue symbols over a totally imaginary field containing
+μₙ, `Residue.quadraticFamily` and `Residue.residueSieve` derive the family
+and sieve from the symbol and ray-class inputs. Lean proves that the primitive
+and pointwise half-powers agree on every starred row and that L is bounded
+by the ray class number.
+[Residue symbols](Masullo/QRH/MeanSquare/ResidueHalfPower.lean) ·
+[Inputs and sources](CREDITS.md#even-order-hecke-families)
+
 ## What is missing
 
 An unconditional argument that the trace at some width `a < 1/2` is Weil's functional. By the third

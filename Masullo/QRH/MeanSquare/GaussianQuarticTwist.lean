@@ -13,7 +13,7 @@ local notation "I" => Ideal (𝓞 K)
 variable {X H : Type} [CommGroup X] [CommGroup H]
 
 /-- Derived cyclotomic Artin data over ℚ(i). Milne, *Algebraic Number Theory*,
-§8, (8.15) and the cyclotomic example, pp. 142–143. In ℚ(ζ₁₆)/ℚ(i) the
+§8, (8.15) and Example 8.18, pp. 142–143. In ℚ(ζ₁₆)/ℚ(i) the
 Frobenius acts by the absolute norm modulo 16. Send 5 to i in ⟨5⟩; (2+i)
 has norm 5. Norms of generators congruent to one modulo 16 are one modulo
 16, giving the ray character and the indicated conductor divisor. -/

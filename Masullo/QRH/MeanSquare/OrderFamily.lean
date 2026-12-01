@@ -35,6 +35,8 @@ conductor may be restored when the conductor drops. -/
 def IsPrimitivePower (j : ℕ) (f : I) (χ : Char) (d : I) (ψ : Char) : Prop :=
   IsPrimitiveRayCharacter d ψ ∧ d ∣ f ∧ ∀ a, a ≠ 0 → IsCoprime a f → ψ a = χ a ^ j
 
+/-- At even order n = 2h, ψ is the family of primitive representatives
+inducing (χ b)^h on starred indices, with d recording their finite conductors. -/
 def IsPrimitiveHalfPower (h : ℕ) (c : I) (χ : I → Char) (f : I → I)
     (ψ : I → Char) (d : I → I) : Prop :=
   ∀ b, Good c b → IsPrimitivePower h (f b) (χ b) (d b) (ψ b)
