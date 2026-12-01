@@ -109,7 +109,8 @@ local notation "Gaussian" => CyclotomicField 4 ℚ
 
 /-- A single quadratic Kummer family over ℚ(i) meets Definition 1 at n = 4.
 Its primitive squares are principal and both conventions for the sieve fail.
-The modulus is the fixed radical of the supplied bad places. -/
+The modulus is the radical of the fixed bad places. The prime-row lower bound is
+[§2, (C2)](../../../docs/gl-sieve/cor12.md#eq-c2). -/
 theorem gaussianCounterexample (S : Finset (HeightOneSpectrum (𝓞 Gaussian)))
     (x : Ideal (𝓞 Gaussian) → Gaussianˣ) (B : SquarePairings Gaussian)
     (π : ∀ v : HeightOneSpectrum (𝓞 Gaussian), (v.adicCompletion Gaussian)ˣ)

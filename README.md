@@ -226,7 +226,11 @@ the tame conductor, ray realisation, Kummer reciprocity and the short-interval
 prime ideal count. The linear transfer uses the finite list of quadratic twists unramified
 outside the fixed bad places and the ideal evaluation rule. Once the bad-prime part of the
 row is fixed, each column contributes to at most as many row parts as it has divisors.
-The ideal divisor bound absorbs this cost at ε/2.
+The ideal divisor bound absorbs this cost at ε/2. The comparison tests target reciprocity
+only between a starred index and a coprime prime of recurrent colour.
+[Uniform estimate, §1, (L1)–(L2)](docs/gl-sieve/linear.md#eq-l1) ·
+[Twisted row identity, §5, (L5)](docs/gl-sieve/linear.md#eq-l5)
+
 The unpublished archimedean appendix derives the uniform √F bound in
 `QuadraticHeckeSummation`, where F is the conductor norm. It also derives the whole
 of `SquareWeightSummation`, which replaces Goldmakher and Louvel's Lemma 3.1 for
@@ -308,6 +312,7 @@ the proposed inequality fails for every constant. At modulus (16), twisting
 a quadratic residue family by the quartic Artin character of ℚ(ζ₁₆)/ℚ(i) gives every column exact order
 four and the same nontrivial primitive square. These constructions use the
 named arithmetic inputs in CREDITS.
+[Prime-row lower bound, §2, (C2)](docs/gl-sieve/cor12.md#eq-c2) ·
 [Gaussian counterexample](Masullo/QRH/MeanSquare/HalfPowerCounterexample.lean) ·
 [Quartic twist](Masullo/QRH/MeanSquare/GaussianQuarticTwist.lean)
 
@@ -321,6 +326,8 @@ families, and L counts the powered sign rows on the recurrent colours.
 Under the quotient test, the powered characters
 satisfy quadratic Definition 1 when reciprocity also holds at entries restored
 by primitive induction.
+[Quotient test, §1, (P)](docs/gl-sieve/local-axiom.md#eq-p) ·
+[Half-power bound, §3, (H3)](docs/gl-sieve/local-axiom.md#eq-h3) ·
 [Quotient conductor](Masullo/QRH/MeanSquare/HalfPowerLocal.lean) ·
 [Recurrent-prime sieve](Masullo/QRH/MeanSquare/HalfPowerSieve.lean)
 
@@ -333,6 +340,7 @@ short intervals, finiteness of the quadratic twists, and unramified twist
 evaluation. For this family, `Residue.primitive_eq_pointwise` gives equality
 on every starred row, so `Residue.residueSieve` also bounds the pointwise
 half-powers with the same C and L. Here L is at most the ray class number.
+[BGL conductor, §4, (H4)](docs/gl-sieve/local-axiom.md#eq-h4) ·
 [Residue symbols](Masullo/QRH/MeanSquare/ResidueHalfPower.lean) ·
 [Inputs and sources](CREDITS.md#even-order-hecke-families)
 

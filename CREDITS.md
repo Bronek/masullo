@@ -277,9 +277,10 @@ nonzero modulus and applies the previously proved transfer. It additionally uses
 `Comparison.SquarefreeConductorQuotients` and `Comparison.UnramifiedTwistEvaluation`
 from the ray class results of Milne cited above. The Lean constant depends on the family
 through the representatives and their conductors in `familySieve_acrossModuli`.
-For `General.numberFieldFamilySieve_linear`, Codex formalised the recurrent-prime
-argument of §3 of the supplied general report, giving the bound $C_{k,c,\varepsilon}L$ in
-[§1, (1) of the sieve notes](docs/gl-sieve/report.md#eq-1). Here $L$ counts the distinct
+`General.numberFieldFamilySieve_linear` gives the bound with factor $C_{k,c,\varepsilon}L$
+by applying target reciprocity to a starred index and a coprime prime of recurrent colour.
+[Uniform estimate, §1, (L1)–(L2)](docs/gl-sieve/linear.md#eq-l1) ·
+[Prime columns, §3, (L3)](docs/gl-sieve/linear.md#eq-l3). Here $L$ counts the distinct
 reciprocity sign rows on colours occurring at infinitely many prime ideals. The transfer uses
 `Comparison.FiniteQuadraticTwists` and `Comparison.UnramifiedTwistEvaluation`.
 The Kummer sieve at half the requested exponent and the ideal divisor bound control
@@ -289,12 +290,13 @@ the rows at the conductor of each twist.
 
 ## Even-order Hecke families
 
-The fixed Gaussian counterexample and the corrected half-power criterion follow
-the supplied reports on GL Corollary 1.2. Claude Opus reviewed the mathematical
-notes. OpenAI Codex formalised the counterexample, the conductor and recurrent
-prime arguments, and the residue-symbol application. GL Definition 1 uses
-orders dividing n. Remark 3 concerns powering a family, and the half-power
-sieve is Corollary 1.2. [Goldmakher and Louvel, arXiv v2, §§1–2](https://arxiv.org/pdf/1112.1642v2#page=2)
+GL Definition 1 allows orders dividing n. The Gaussian counterexample to Remark 3 and
+Corollary 1.2 persists when every column has order four. The quotient test (P) detects the
+exact powered conductor. It implies the recurrent-prime test (R), which suffices for
+the primitive half-power sieve. [Goldmakher and Louvel, arXiv:1112.1642v2, §1](https://arxiv.org/pdf/1112.1642v2#page=2) ·
+[Counterexample, §2, (C2)](docs/gl-sieve/cor12.md#eq-c2) ·
+[Quotient test, §1, (P)](docs/gl-sieve/local-axiom.md#eq-p) ·
+[Recurrent-prime sieve, §3, (H3)](docs/gl-sieve/local-axiom.md#eq-h3)
 
 The untwisted example uses the Kummer character, conductor, reciprocity, and
 short-interval prime inputs described above. The exact-order variant uses the
@@ -322,7 +324,11 @@ recurrent sieve are the same as for the linear quadratic sieve above.
 [Idèles and ideals](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=182)
 
 The residue application parameterises the missing ideal symbol and finite ray
-class group. The colours are the quotient of that group by its n-th powers.
+class group. The colours are the quotient of that group by its n-th powers. The half-power conductor
+and sign give the input to BGL Lemma 3.5 after (3.10).
+[Residue conductor, §4, (H4)](docs/gl-sieve/local-axiom.md#eq-h4) ·
+[BGL application, §4](docs/gl-sieve/cor12.md#sec-4)
+
 The following hypotheses are derived forms of the cited results.
 
 | Lean hypothesis | Source and use |

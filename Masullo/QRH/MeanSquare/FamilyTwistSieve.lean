@@ -14,7 +14,7 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "I" => Ideal (𝓞 K)
 local notation "Char" => I →*₀ ℂ
 
-/-- Count each column's energy only on row fibres on which it can be nonzero. -/
+/-- Count each column's energy on the row fibres allowed by [§5, (L5)](../../../docs/gl-sieve/linear.md#eq-l5). -/
 private theorem bound_supported_fibres {α γ ι : Type*} {rows : Finset α} {cols : Finset γ}
     {H : α → γ → ℂ} (R : Finset ι) (key : α → ι) (active : ι → γ → Prop)
     [DecidableEq ι] [∀ i, DecidablePred (active i)] [∀ b, DecidablePred (fun i => active i b)]

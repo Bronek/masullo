@@ -42,7 +42,8 @@ private theorem transpose_sq {c : I} (hc : c ≠ 0) {χ : I → Char} {f : I →
   rwa [(hr _ _ hb.1 hb.2 q.property.irreducible.squarefree hqc hqb.symm).1, mul_pow, hs, mul_one] at e
 
 /-- Target information used by the linear transfer. Reciprocity is needed only
-at almost every prime, through the finite sign rows and the transpose values. -/
+at almost every prime, through the finite sign rows and the transpose values
+in [§4, (L4)](../../../docs/gl-sieve/linear.md#eq-l4). -/
 structure RecurrentComparison (c : I) (χ : I → Char) (f : I → I) : Prop where
   columns : QuadraticColumns c χ f
   support : ∀ᶠ q : PrimeIndex K in cofinite, ∀ p : PrimeIndex K, Good c p.val →

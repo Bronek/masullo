@@ -11,7 +11,8 @@ local notation "I" => Ideal (𝓞 K)
 local notation "Char" => I →*₀ ℂ
 
 /-- The witnesses to Goldmakher–Louvel Definition 1, (1)–(3), pp. 193–194.
-The exact modulus in (3) is that of the primitive quotient (their §2). -/
+The exact modulus in (3) is that of the primitive quotient (arXiv:1112.1642v2, §2).
+Powering this quotient gives [§3, (C3)](../../../docs/gl-sieve/cor12.md#eq-c3). -/
 structure OrderFamilyLaw (n : ℕ) (c : I) (χ : I → Char) (f : I → I)
     {G : Type} [Group G] (cl : I → G) (sign : G → G → ℂ) : Prop where
   primitive : ∀ b, Good c b → IsPrimitiveRayCharacter (f b) (χ b)

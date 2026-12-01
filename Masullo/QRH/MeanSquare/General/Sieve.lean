@@ -79,7 +79,8 @@ theorem numberFieldFamilySieve {c : 𝓘} (hc : c ≠ 0)
     (kummerFamilySieve _ B π _ exists_sieveWeight.choose_spec fe summ ht ray recip primes)
 
 /-- The linear sieve for primitive quadratic columns with the prime support,
-transpose values and finite sign rows in `RecurrentComparison`. -/
+transpose values and finite sign rows in `RecurrentComparison`. The recurrent-prime
+argument establishes these data in [§§3–4, (L3)–(L4)](../../../../docs/gl-sieve/linear.md#eq-l3). -/
 theorem numberFieldFamilySieve_recurrent {c : 𝓘} (hc : c ≠ 0)
     {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
     (fe : QuadraticHeckeSummation k exists_sieveWeight.choose H)
@@ -109,7 +110,8 @@ theorem numberFieldFamilySieve_recurrent {c : 𝓘} (hc : c ≠ 0)
     exact goodIdealCharacter_index_mul _ B π hg.1.of_mul_left.ne_zero hg.1.of_mul_right.ne_zero _
 
 /-- One constant for all Definition 1 families over the given field and modulus,
-after multiplication by the number of distinct sign rows on recurrent colours.
+after multiplication by the number of distinct sign rows on recurrent colours,
+as in [§1, (L1)–(L2)](../../../../docs/gl-sieve/linear.md#eq-l1).
 The Kummer parameters, local Hilbert symbols and uniformisers are fixed before
 the target family and its reciprocity law. -/
 theorem numberFieldFamilySieve_linear {c : 𝓘} (hc : c ≠ 0)

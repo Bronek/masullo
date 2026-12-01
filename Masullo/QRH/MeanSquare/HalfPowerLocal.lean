@@ -137,7 +137,7 @@ theorem quotient_conductor (ray : RayRealisation A) (ag : UnramifiedAgreement A)
     with p hp hpa hpb hpq
   exact (hval _ p.property.ne_zero hp hpa hpb).trans (quotient_value ag _ _ p.property.ne_zero hpq hpa hpb).symm
 
-/-- The quotient test (P), §1 of the supplied local criterion. The valuation is
+/-- The quotient test [§1, (P)](../../../docs/gl-sieve/local-axiom.md#eq-p) for the powered conductor in [§3, (C3)](../../../docs/gl-sieve/cor12.md#eq-c3). The valuation is
 the exponent of 2 in the finite order of the quotient on all local units. -/
 def QuotientTest (h : ℕ) (A : RayData K X) (c : I) (F : I → X) {G : Type} (cl : I → G) : Prop :=
   ∀ a b, Good c a → Good c b → IsCoprime a b → cl a = cl b →

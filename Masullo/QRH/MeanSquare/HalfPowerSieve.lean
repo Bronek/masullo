@@ -29,8 +29,8 @@ theorem poweredColumns (ray : RayRealisation A) (ag : UnramifiedAgreement A)
   rw [ag _ a ha haf, ← Circle.coe_pow, ← map_pow, e, map_one, Circle.coe_one]
 
 /-- Direct application of Definition 1 when primitive induction also preserves
-the reciprocity law at restored entries. Section 2 of the local criterion
-explains why this last condition is independent of (P). -/
+the reciprocity law at restored entries. [The examples in §2, (H1)–(H2)](../../../docs/gl-sieve/local-axiom.md#eq-h1) show that
+this last condition is independent of (P). -/
 theorem quadratic_of_quotientTest [Finite G] (ray : RayRealisation A) (ag : UnramifiedAgreement A)
     (det : ConductorByUnits A) (hh : h ≠ 0) (law : OrderFamilyLaw (2*h) c χ f cl sign)
     (test : QuotientTest h A c F cl)
@@ -46,7 +46,7 @@ theorem quadratic_of_quotientTest [Finite G] (ray : RayRealisation A) (ag : Unra
     refine ⟨A.ideal (F a^h / F b^h), eq ▸ ray.1 _, fun t ht htq hta htb => ?_⟩
     exact quotient_value ag _ _ ht (eq ▸ htq) hta htb
 
-/-- Test (R) in §3 of the local criterion. Only the inertia of a recurrent
+/-- The recurrent-prime test [§1, (R)](../../../docs/gl-sieve/local-axiom.md#eq-r). Only the inertia of a recurrent
 prime's own column at that prime enters. -/
 def RecurrentPrimeTest (h : ℕ) (A : RayData K X) (c : I) (F : I → X) (cl : I → G) : Prop :=
   ∀ q : PrimeIndex K, IsCoprime q.val c → cl q.val ∈ recurrentColours c cl →
@@ -149,7 +149,7 @@ theorem comparison_of_recurrent [Finite G] (ray : RayRealisation A) (ag : Unrami
     rintro _ ⟨b,hb,rfl⟩
     exact ⟨cl b,(poweredSignRow ray ag det hc law hb).symm⟩
 
-/-- L in the corrected Corollary 1.2. -/
+/-- The powered row count in [§3, (H3)](../../../docs/gl-sieve/local-axiom.md#eq-h3). -/
 def poweredRowCount (c : I) (cl : I → G) (sign : G → G → ℂ) (h : ℕ) : ℕ :=
   ((fun b (i : recurrentColours c cl) => sign (cl b) i.val ^ h) '' {b | Good c b}).ncard
 
@@ -158,7 +158,8 @@ theorem signRowCount_halfPower [Finite G] (ray : RayRealisation A) (ag : Unramif
     signRowCount c ψ = poweredRowCount c cl sign h :=
   signRowCount_eq_of_germs («χ» := ψ) hc cl (fun i j => sign i j ^ h) fun _ hb => poweredSignRow ray ag det hc law hb
 
-/-- The corrected Corollary 1.2 under (R) bounds the primitive half-powers.
+/-- The corrected Corollary 1.2 bounds the primitive half-powers under (R) in
+[§3, (H3)](../../../docs/gl-sieve/local-axiom.md#eq-h3).
 The comparison data and ε determine C before the order, class group, characters,
 and sign rows of the target. For the residue family, `Residue.residueSieve`
 also bounds the pointwise half-powers by their agreement on starred rows. -/

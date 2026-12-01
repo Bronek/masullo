@@ -17,7 +17,8 @@ def signRow (χ : I → Char) (b : I) : PrimeGerm K :=
   Germ.ofFun fun q : PrimeIndex K => χ b q.val * χ q.val b
 
 /-- The number of distinct prime germs of starred columns. For a Definition 1 family,
-`signRowCount_eq_recurrentRows` identifies this with the number of sign rows on recurrent colours. -/
+`signRowCount_eq_recurrentRows` identifies this with the number of sign rows on recurrent colours in
+[§1, (L2)](../../../docs/gl-sieve/linear.md#eq-l2). -/
 def signRowCount (c : I) (χ : I → Char) : ℕ := ((signRow χ) '' {b | Good c b}).ncard
 
 theorem signRow_eq {χ : I → Char} {c : I} {f : I → I} (hc : c ≠ 0)

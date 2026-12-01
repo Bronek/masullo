@@ -4,7 +4,9 @@ import Mathlib.RingTheory.DedekindDomain.Factorization
 
 /-! # The BGL power residue symbol on squarefree ideals
 
-The supplied radicands are those of Appendix II of BGL v1. The inputs below
+The radicands come from BGL, arXiv:1112.1650v1, Appendix II. See
+[§4, (H4)](../../../docs/gl-sieve/local-axiom.md#eq-h4) for the conductor and
+[§4 of the corollary note](../../../docs/gl-sieve/cor12.md#sec-4) for their use in BGL Lemma 3.5 after (3.10). The inputs below
 are specialisations of the local and global symbol laws to these radicands.
 In particular neither a GL family law nor a conductor of a quotient is an input.
 -/

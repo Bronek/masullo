@@ -57,7 +57,8 @@ private theorem constant_not_quadratic {A : RayData K X} (ray : RayRealisation A
 
 /-- Over ℚ(i), twist a quadratic residue family by the norm character modulo 16.
 Every column has exact order four and the common primitive square is nontrivial.
-Both versions of Corollary 1.2 fail for the single fixed twisted family. -/
+Both versions of GL Corollary 1.2 fail for the single fixed twisted family
+by [§2, (C2)](../../../docs/gl-sieve/cor12.md#eq-c2). -/
 theorem gaussianQuarticTwist [Finite H] {D : Data K X H 2} {A : RayData K X} {ω : X}
     (modulus : D.c = span {(16 : 𝓞 K)}) (rep : RayRepresentatives D) (art : KummerArtinRay D A)
     (tame : TameUnitFormula D A) (prod : HilbertProductFormula D A)
