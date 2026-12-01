@@ -208,13 +208,18 @@ and all real cutoffs M, N ≥ 1. [Field specialisations](Masullo/QRH/MeanSquare/
 
 ## The quadratic large sieve over a number field
 
-For each number field k, nonzero modulus c and ε > 0, `General.numberFieldFamilySieve_linear`
-gives one constant C for every family χ at c satisfying full GL Definition 1, under the named
-inputs in CREDITS. The predicate `IsQuadraticHeckeFamily` requires trivial infinite type.
-Each input requires a deduction from the cited printed results; these deductions are unformalised.
-Under the same family hypothesis, `Comparison.signRowCount_eq_recurrentRows` identifies L with
-the number of distinct reciprocity sign rows on colours attained by infinitely many prime ideals
-outside c. For all real M, N ≥ 1 and all complex coefficients z,
+For each number field k, nonzero modulus c and ε > 0, `General.numberFieldFamilySieve_narrow`
+gives one constant C for all families satisfying `Comparison.NarrowFamily`, under the named
+analytic and arithmetic inputs in CREDITS. Their deductions from the cited printed results
+remain unformalised. Fix a colouring of the squarefree ideals prime to c by a finite set. A colour is
+recurrent if infinitely many primes outside c have that colour. The family satisfies
+reciprocity, including zeros, between each such squarefree index and each coprime prime
+outside c of recurrent colour. For distinct primes q and q′ of the same recurrent colour outside c,
+the primitive product character has conductor qq′.
+
+`Comparison.NarrowFamily.signRowCount_eq` identifies L with the number of distinct rows
+of reciprocity signs restricted to recurrent colours. For all real M, N ≥ 1 and all complex
+coefficients z,
 
 $$
 \sum_{\mathrm N a\le M}^{*}\left|\sum_{\mathrm N b\le N}^{*}z_b\chi_b(a)\right|^2
@@ -229,11 +234,14 @@ outside the fixed bad places and the ideal evaluation rule. Once the bad-prime p
 row is fixed, each column contributes to at most as many row parts as it has divisors.
 The ideal divisor bound absorbs this cost at ε/2.
 
-The proof on paper uses reciprocity only between a starred index and a coprime prime of
-recurrent colour, and tests product conductors only on distinct primes of the same recurrent
-colour. In Lean, `General.numberFieldFamilySieve_recurrent` takes `Comparison.RecurrentComparison`
-as a hypothesis. The deduction of the comparison data from conditions 1–2 of §1 remains
-unformalised. [Recurrent-prime hypotheses, §1](docs/gl-sieve/report.md#sec-1) ·
+Lean's `QuadraticColumns` requires trivial infinite type. Its finite ray character
+is trivial on every principal ideal with a generator congruent to 1 modulo the conductor,
+regardless of the generator’s real signs. The paper allows arbitrary real signs for the
+target characters. `Comparison.NarrowFamily.recurrentComparison` derives the prime support,
+transpose values and finite sign rows used by the transfer. Full GL Definition 1 supplies
+the colouring and signs through `Comparison.narrowFamily_of_quadratic`, giving
+`General.numberFieldFamilySieve_linear` as a corollary.
+[Recurrent-prime hypotheses, §1](docs/gl-sieve/report.md#sec-1) ·
 [Uniform estimate, §1, (L1)–(L2)](docs/gl-sieve/linear.md#eq-l1) ·
 [Twisted row identity, §5, (L5)](docs/gl-sieve/linear.md#eq-l5)
 

@@ -278,12 +278,16 @@ nonzero modulus and applies the previously proved transfer. It additionally uses
 from the ray class results of Milne cited above. The Lean constant depends on the family
 through the representatives and their conductors in `familySieve_acrossModuli`.
 
-`General.numberFieldFamilySieve_linear` assumes full GL Definition 1 for primitive quadratic
-ray characters of trivial infinite type. It derives `Comparison.RecurrentComparison` from
-that family hypothesis and applies `General.numberFieldFamilySieve_recurrent` to obtain the
-factor $C_{k,c,\varepsilon}L$. Here $L$ counts distinct sign rows on recurrent colours.
-On paper, §3 obtains the comparison data using the two recurrent-prime conditions of §1.
-That deduction from conditions 1–2 remains unformalised.
+Under the named inputs above, `General.numberFieldFamilySieve_narrow` proves the bound
+with factor $C_{k,c,\varepsilon}L$ from the two recurrent-prime conditions of §1.
+For a recurrent prime $q$ and a test prime $p$ outside $c$, the proof chooses a prime
+of the colour of $q$ avoiding $p$, $q$ and the conductor of $\chi_p$. Reciprocity makes
+its column unramified at $p$. The prescribed product conductor and
+`Comparison.UnramifiedTwistEvaluation` then give $\chi_q(p)=0$ exactly when $p=q$.
+`Comparison.NarrowFamily.signRowCount_eq` identifies $L$ with the number of distinct
+reciprocity sign rows on recurrent colours. Full GL Definition 1 gives the special case
+`General.numberFieldFamilySieve_linear`. The paper allows real sign characters at infinity.
+Lean’s `QuadraticColumns` uses a finite ray modulus and requires trivial infinite type.
 [Recurrent-prime hypotheses, §1](docs/gl-sieve/report.md#sec-1) ·
 [Uniform estimate, §1, (L1)–(L2)](docs/gl-sieve/linear.md#eq-l1) ·
 [Prime columns, §3, (L3)](docs/gl-sieve/linear.md#eq-l3)
