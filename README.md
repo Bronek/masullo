@@ -315,9 +315,10 @@ Let n = 2h and take coprime starred indices a and b of the same colour. Their
 primitive half-power quotient has conductor ab exactly when the inertia order of
 the original quotient has the full 2-part of n at every prime dividing ab. To get the sieve it
 suffices to test the inertia of each recurrent prime column at its own prime.
-Under this weaker test, `HalfPower.correctedCorollary` gives the quadratic large-sieve bound
-with one C for all target families and with L counting the powered sign rows
-on the recurrent colours. Under the quotient test, the powered characters
+Under this weaker test, `HalfPower.correctedCorollary` gives the quadratic
+large-sieve bound for primitive half-powers only. One C works for all target
+families, and L counts the powered sign rows on the recurrent colours.
+Under the quotient test, the powered characters
 satisfy quadratic Definition 1 when reciprocity also holds at entries restored
 by primitive induction.
 [Quotient conductor](Masullo/QRH/MeanSquare/HalfPowerLocal.lean) ·
@@ -329,8 +330,9 @@ and ray-class inputs. The bound in `Residue.residueSieve` also assumes the
 quadratic Hecke and square-weight summation formulas, the Kummer tame conductor
 formula, ray realisation and reciprocity for the comparison family, primes in
 short intervals, finiteness of the quadratic twists, and unramified twist
-evaluation. The primitive and pointwise half-powers agree on every starred
-row, and L is at most the ray class number.
+evaluation. For this family, `Residue.primitive_eq_pointwise` gives equality
+on every starred row, so `Residue.residueSieve` also bounds the pointwise
+half-powers with the same C and L. Here L is at most the ray class number.
 [Residue symbols](Masullo/QRH/MeanSquare/ResidueHalfPower.lean) ·
 [Inputs and sources](CREDITS.md#even-order-hecke-families)
 

@@ -158,8 +158,10 @@ theorem signRowCount_halfPower [Finite G] (ray : RayRealisation A) (ag : Unramif
     signRowCount c ψ = poweredRowCount c cl sign h :=
   signRowCount_eq_of_germs («χ» := ψ) hc cl (fun i j => sign i j ^ h) fun _ hb => poweredSignRow ray ag det hc law hb
 
-/-- The corrected Corollary 1.2 under (R). The comparison data and ε determine
-C before the order, class group, characters, and sign rows of the target. -/
+/-- The corrected Corollary 1.2 under (R) bounds the primitive half-powers.
+The comparison data and ε determine C before the order, class group, characters,
+and sign rows of the target. For the residue family, `Residue.residueSieve`
+also bounds the pointwise half-powers by their agreement on starred rows. -/
 theorem correctedCorollary (hc : c ≠ 0) (B : SquarePairings K)
     (π : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ)
     {H : ℝ → ℂ} {J : Bool → ℝ → ℂ}
