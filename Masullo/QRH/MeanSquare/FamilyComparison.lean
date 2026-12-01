@@ -89,12 +89,31 @@ theorem split_squarefree (P : I) {b : I} (hb : Squarefree b) :
   have hdt := coprime_of_relPrime (squarefree_mul_iff.mp (ht ▸ hb)).1
   exact ⟨d, t, ht, gcd_dvd_right _ _, hu ▸ hdt.symm.mul_right htu⟩
 
-lemma values_sq {χ : I → Char} {c : I} {f : I → I} (h : IsQuadraticHeckeFamily c χ f)
+theorem dvd_of_prime_support {r t : I} (hr : Squarefree r)
+    (h : ∀ p : I, Prime p → p ∣ r → p ∣ t) : r ∣ t := by
+  obtain ⟨e,w,he,het,hwt⟩ := split_squarefree t hr
+  have hw : IsUnit w := by
+    by_contra hu
+    obtain ⟨p,hp,hpw⟩ := WfDvdMonoid.exists_irreducible_factor hu (right_ne_zero_of_mul (he ▸ hr.ne_zero))
+    have hpt := h p hp.prime (hpw.trans ⟨e,he.trans (mul_comm ..)⟩)
+    exact hp.not_isUnit (isCoprime_self.mp ((hwt.of_isCoprime_of_dvd_left hpw).of_isCoprime_of_dvd_right hpt))
+  simpa [he,Ideal.isUnit_iff.mp hw] using het
+
+/-- Single-column primitivity and order, common to both transfer theorems. -/
+def QuadraticColumns (c : I) (χ : I → Char) (f : I → I) : Prop :=
+  ∀ a, Squarefree a → IsCoprime a c → IsPrimitiveRayCharacter (f a) (χ a) ∧
+    ∀ b, b ≠ 0 → IsCoprime b (f a) → χ a b ^ 2 = 1
+
+lemma QuadraticColumns.values_sq {χ : I → Char} {c : I} {f : I → I} (h : QuadraticColumns c χ f)
     {a : I} (ha : Good c a) : values (χ a)^2 = 1 := by
-  obtain ⟨hp, hs⟩ := h.1 a ha.1 ha.2
+  obtain ⟨hp, hs⟩ := h a ha.1 ha.2
   apply (Germ.coe_eq (f := fun p : PrimeIndex K => χ a p.val ^ 2) (g := fun _ => 1)).mpr
   filter_upwards [PrimeIndex.eventually_isCoprime hp.1.1] with p hpc
   exact hs _ p.property.ne_zero hpc
+
+lemma values_sq {χ : I → Char} {c : I} {f : I → I} (h : IsQuadraticHeckeFamily c χ f)
+    {a : I} (ha : Good c a) : values (χ a)^2 = 1 :=
+  QuadraticColumns.values_sq h.1 ha
 
 lemma values_primitive_product {χ : I → Char} {c : I} {f : I → I}
     (h : IsQuadraticHeckeFamily c χ f) {a b : I} (ha : Good c a) (hb : Good c b)

@@ -65,11 +65,10 @@ theorem mem_recurrentColours_iff {G : Type} {c : I} (hc : c ≠ 0) (cl : I → G
   rw [← frequently_cofinite_iff_infinite]
   exact ⟨fun h => h.mono fun _ hq => hq.1, fun h => h.and_eventually (PrimeIndex.eventually_isCoprime hc)⟩
 
-/-- Count the distinct rows of any witnessing reciprocity law on the recurrent colours. -/
-theorem signRowCount_eq_recurrentRows {c : I} {χ : I → Char} {f : I → I} (hc : c ≠ 0)
-    (hχ : IsQuadraticHeckeFamily c χ f) {G : Type} [Finite G] (cl : I → G) (sg : G → G → ℂ)
-    (hs : ∀ i j, sg i j ^ 2 = 1)
-    (hr : ∀ b q, Good c b → Good c q → IsCoprime b q → χ b q = χ q b * sg (cl b) (cl q)) :
+/-- Counting sign germs only requires the colour formula at almost every prime. -/
+theorem signRowCount_eq_of_germs {c : I} {χ : I → Char} (hc : c ≠ 0)
+    {G : Type} [Finite G] (cl : I → G) (sg : G → G → ℂ)
+    (row : ∀ b, Good c b → signRow χ b = Germ.ofFun (fun q : PrimeIndex K => sg (cl b) (cl q.val))) :
     signRowCount c χ =
       ((fun b (i : recurrentColours c cl) => sg (cl b) i.val) '' {b | Good c b}).ncard := by
   simp only [signRowCount, Set.image_eq_range]
@@ -77,10 +76,19 @@ theorem signRowCount_eq_recurrentRows {c : I} {χ : I → Char} {f : I → I} (h
     ((Quotient.congrRight ?_).trans (Setoid.quotientKerEquivRange _)))
   intro a b
   change signRow χ a.val = signRow χ b.val ↔ _
-  rw [signRow_eq hc hχ cl sg hs hr a.property, signRow_eq hc hχ cl sg hs hr b.property,
+  rw [row a a.property, row b b.property,
     signGerms_eq_iff (fun q => cl q.val)]
   exact ⟨fun h => funext fun i => h i.val ((mem_recurrentColours_iff hc cl i.val).mp i.property),
     fun h i hi => congrFun h ⟨i, (mem_recurrentColours_iff hc cl i).mpr hi⟩⟩
+
+/-- Count the distinct rows of any witnessing reciprocity law on the recurrent colours. -/
+theorem signRowCount_eq_recurrentRows {c : I} {χ : I → Char} {f : I → I} (hc : c ≠ 0)
+    (hχ : IsQuadraticHeckeFamily c χ f) {G : Type} [Finite G] (cl : I → G) (sg : G → G → ℂ)
+    (hs : ∀ i j, sg i j ^ 2 = 1)
+    (hr : ∀ b q, Good c b → Good c q → IsCoprime b q → χ b q = χ q b * sg (cl b) (cl q)) :
+    signRowCount c χ =
+      ((fun b (i : recurrentColours c cl) => sg (cl b) i.val) '' {b | Good c b}).ncard :=
+  signRowCount_eq_of_germs hc cl sg fun _ => signRow_eq hc hχ cl sg hs hr
 
 theorem signRowCount_le_classImage {c : I} {χ : I → Char} {f : I → I} (hc : c ≠ 0)
     (hχ : IsQuadraticHeckeFamily c χ f) {G : Type} [Finite G] (cl : I → G) (sg : G → G → ℂ)

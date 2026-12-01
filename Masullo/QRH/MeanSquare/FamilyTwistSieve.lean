@@ -47,16 +47,6 @@ private theorem bound_supported_fibres {α γ ι : Type*} {rows : Finset α} {co
           rw [mul_sum]
           exact sum_le_sum fun b hb => mul_le_mul_of_nonneg_right (hD b hb) (sq_nonneg _)
 
-private theorem dvd_of_prime_support {r t : I} (hr : Squarefree r)
-    (h : ∀ p : I, Prime p → p ∣ r → p ∣ t) : r ∣ t := by
-  obtain ⟨e,w,he,het,hwt⟩ := split_squarefree t hr
-  have hw : IsUnit w := by
-    by_contra hu
-    obtain ⟨p,hp,hpw⟩ := WfDvdMonoid.exists_irreducible_factor hu (right_ne_zero_of_mul (he ▸ hr.ne_zero))
-    have hpt := h p hp.prime (hpw.trans ⟨e,he.trans (mul_comm ..)⟩)
-    exact hp.not_isUnit (isCoprime_self.mp ((hwt.of_isCoprime_of_dvd_left hpw).of_isCoprime_of_dvd_right hpt))
-  simpa [he,Ideal.isUnit_iff.mp hw] using het
-
 private lemma factor_dvd_index {s b : I} (hb : Squarefree b) :
     (indexParts s b).2 ∣ b := ⟨_,(indexParts_spec hb).1.trans (mul_comm ..)⟩
 
@@ -66,8 +56,8 @@ private lemma norm_le_of_dvd {u a : I} (ha : a ≠ 0) (hd : u ∣ a) : (absNorm 
 /-- Fix the S-part of the column and its quotient character. Splitting the rows
 at the conductor of the quotient costs at most the largest divisor count of a
 column. The conductor itself can be arbitrarily large. -/
-theorem bound_twist_block {c s : I} (hs : s ≠ 0) {χ β : I → Char} {f g : I → I}
-    (hχ : IsQuadraticHeckeFamily c χ f) (hβ : IsQuadraticHeckeFamily s β g)
+theorem bound_twist_block_of_columns {c s : I} (hs : s ≠ 0) {χ β : I → Char} {f g : I → I}
+    (hχ : QuadraticColumns c χ f) (hβ : IsQuadraticHeckeFamily s β g)
     (eval : UnramifiedTwistEvaluation K)
     (prime : ∀ t, Good s t → ∀ p : I, Prime p → IsCoprime p s → ¬p ∣ t → β t p ≠ 0)
     (mul : ∀ r v a, Good s (r*v) → IsCoprime a s → β (r*v) a = β r a * β v a)
@@ -132,7 +122,7 @@ theorem bound_twist_block {c s : I} (hs : s ≠ 0) {χ β : I → Char} {f g : I
       have eq : values (χ b) = values (β (t b)) * values δ := by
         rw [ratio hb']
         linear_combination -(values (χ b)) * (values_sq hβ (tg hb'))
-      rw [eval_product eval (hχ.1 _ (col hb').1 (col hb').2).1 (hβ.1 _ (tg hb').1 (tg hb').2).1
+      rw [eval_product eval (hχ _ (col hb').1 (col hb').2).1 (hβ.1 _ (tg hb').1 (tg hb').2).1
         hδ eq jg.1.ne_zero (goodrow ha).2.2,tv hb,mul _ _ _ (es hb) jg.2]
       dsimp only [phase]
       ring
@@ -145,7 +135,7 @@ theorem bound_twist_block {c s : I} (hs : s ≠ 0) {χ β : I → Char} {f g : I
       exact (mul_le_of_le_one_right (norm_nonneg _)
         (norm_family_eval_le_one hβ ⟨hg.1.of_mul_left,hg.2.of_mul_left_left⟩ _)).trans
         (norm_le_of_germ_sq eval hδ sqδ _)
-    · exact fun b hb => norm_family_eval_le_one hχ (col (mem_filter.mp hb).1) _
+    · exact fun b hb => hχ.norm_le (col (mem_filter.mp hb).1) _
     · apply SieveBound.reindex_columns sieve v (fun j => b₀ * (e*j))
       · intro b hb
         have hb' := (mem_filter.mp hb).1
@@ -178,25 +168,39 @@ theorem bound_twist_block {c s : I} (hs : s ≠ 0) {χ β : I → Char} {f g : I
     have hpd : p ∣ a := hpr.trans ((dvd_mul_right _ _).trans hua)
     obtain ⟨w,hw⟩ := hpd
     rw [hw,map_mul] at hn
-    have ev := eval_product eval hδ (hχ.1 _ (col hb).1 (col hb).2).1 (hβ.1 _ (tg hb).1 (tg hb).2).1
+    have ev := eval_product eval hδ (hχ _ (col hb).1 (col hb).2).1 (hβ.1 _ (tg hb).1 (tg hb).2).1
       (ratio hb) hp.ne_zero (((hβ.1 _ (tg hb).1 (tg hb).2).1.1.2.1 p).mp hpβ).2
     exact (mul_ne_zero (left_ne_zero_of_mul hn) hpβ) (ev.symm.trans hpδ)
 
+theorem bound_twist_block {c s : I} (hs : s ≠ 0) {χ β : I → Char} {f g : I → I}
+    (hχ : IsQuadraticHeckeFamily c χ f) (hβ : IsQuadraticHeckeFamily s β g)
+    (eval : UnramifiedTwistEvaluation K)
+    (prime : ∀ t, Good s t → ∀ p : I, Prime p → IsCoprime p s → ¬p ∣ t → β t p ≠ 0)
+    (mul : ∀ r v a, Good s (r*v) → IsCoprime a s → β (r*v) a = β r a * β v a)
+    {M N B D : ℝ} (hM : 0 ≤ M) (hN : 0 ≤ N) (hB : 0 ≤ B)
+    (sieve : SieveBound (sieveIdeals s M) (sieveIdeals s N) (fun a b => β b a) B)
+    {cols : Finset I} (hcols : cols ⊆ sieveIdeals c N)
+    (divs : ∀ b ∈ cols, ((idealDivisors b).card : ℝ) ≤ D)
+    (b₀ : I) {δ : Char} {d : I} (hδ : IsPrimitiveRayCharacter d δ) (sqδ : values δ ^ 2 = 1)
+    (hk : ∀ b ∈ cols, twistKey s χ β b = (b₀,values δ)) :
+    SieveBound (sieveIdeals c M) cols (fun a b => χ b a) ((divisors s).card * (B * D)) :=
+  bound_twist_block_of_columns hs hχ.1 hβ eval prime mul hM hN hB sieve hcols divs b₀ hδ sqδ hk
+
 /-- Linear transfer from a fixed comparison with multiplicative entries and
 exact prime support off its modulus. -/
-theorem familySieve_linear {c s : I} (hc : c ≠ 0) (hs : s ≠ 0)
+theorem familySieve_recurrent {c s : I} (hc : c ≠ 0) (hs : s ≠ 0)
     (twists : FiniteQuadraticTwists (c*s)) (eval : UnramifiedTwistEvaluation K)
     {β : I → Char} {g : I → I} (hβ : IsQuadraticHeckeFamily s β g)
     (prime : ∀ t, Good s t → ∀ p : I, Prime p → IsCoprime p s → ¬p ∣ t → β t p ≠ 0)
     (mul : ∀ r v a, Good s (r*v) → IsCoprime a s → β (r*v) a = β r a * β v a)
     (sieve : FamilySieve s β) {ε : ℝ} (hε : 0 < ε) :
-    ∃ C ≥ (0 : ℝ), ∀ (χ : I → Char) (f : I → I), IsQuadraticHeckeFamily c χ f →
+    ∃ C ≥ (0 : ℝ), ∀ (χ : I → Char) (f : I → I), RecurrentComparison c χ f →
       ∀ M N : ℝ, 1 ≤ M → 1 ≤ N →
         SieveBound (sieveIdeals c M) (sieveIdeals c N) (fun a b => χ b a)
           (C * signRowCount c χ * (M*N)^ε * (M+N)) := by
   let η := ε / 2
   have hη : 0 < η := half_pos hε
-  obtain ⟨A,hA⟩ := card_twistKeys_linear hc hs twists eval hβ
+  obtain ⟨A,hA⟩ := card_twistKeys_recurrent hc hs twists eval hβ
   obtain ⟨T,hT,hdiv⟩ := card_idealDivisors_le (k := K) hη
   obtain ⟨C,hC,hbound⟩ := sieve η hη
   refine ⟨A * ((divisors s).card : ℝ) * C * T, by positivity, ?_⟩
@@ -214,11 +218,11 @@ theorem familySieve_linear {c s : I} (hc : c ≠ 0) (hs : s ≠ 0)
     obtain ⟨b,hb,rfl⟩ := mem_image.mp hj
     have ht := reduced_good (s := s) (hg hb)
     have ht' : Good s (indexParts s b).2 := ⟨ht.1,ht.2.of_mul_right_right⟩
-    obtain ⟨d,δ,hδ,he⟩ := exists_primitive_product (hχ.1 _ (hg hb).1 (hg hb).2).1.1
+    obtain ⟨d,δ,hδ,he⟩ := exists_primitive_product (hχ.columns _ (hg hb).1 (hg hb).2).1.1
       (hβ.1 _ ht'.1 ht'.2).1.1
-    apply bound_twist_block hs hχ hβ eval prime mul hM₀ hN₀ hB (hbound M N hM hN)
+    apply bound_twist_block_of_columns hs hχ.columns hβ eval prime mul hM₀ hN₀ hB (hbound M N hM hN)
       (filter_subset ..) _ (indexParts s b).1 hδ
-    · rw [he,mul_pow,values_sq hχ (hg hb),values_sq hβ ht',one_mul]
+    · rw [he,mul_pow,hχ.columns.values_sq (hg hb),values_sq hβ ht',one_mul]
     · intro a ha
       exact (mem_filter.mp ha).2.trans (Prod.ext rfl he.symm)
     · intro a ha
@@ -238,5 +242,18 @@ theorem familySieve_linear {c s : I} (hc : c ≠ 0) (hs : s ≠ 0)
          dsimp only [B]
          linear_combination (A : ℝ) * (signRowCount c χ : ℝ) * ((divisors s).card : ℝ) *
            C * T * (M+N) * hadd
+
+theorem familySieve_linear {c s : I} (hc : c ≠ 0) (hs : s ≠ 0)
+    (twists : FiniteQuadraticTwists (c*s)) (eval : UnramifiedTwistEvaluation K)
+    {β : I → Char} {g : I → I} (hβ : IsQuadraticHeckeFamily s β g)
+    (prime : ∀ t, Good s t → ∀ p : I, Prime p → IsCoprime p s → ¬p ∣ t → β t p ≠ 0)
+    (mul : ∀ r v a, Good s (r*v) → IsCoprime a s → β (r*v) a = β r a * β v a)
+    (sieve : FamilySieve s β) {ε : ℝ} (hε : 0 < ε) :
+    ∃ C ≥ (0 : ℝ), ∀ (χ : I → Char) (f : I → I), IsQuadraticHeckeFamily c χ f →
+      ∀ M N : ℝ, 1 ≤ M → 1 ≤ N →
+        SieveBound (sieveIdeals c M) (sieveIdeals c N) (fun a b => χ b a)
+          (C * signRowCount c χ * (M*N)^ε * (M+N)) :=
+  (familySieve_recurrent hc hs twists eval hβ prime mul sieve hε).imp fun _ h =>
+    ⟨h.1, fun χ f family => h.2 χ f (recurrentComparison_of_quadratic eval hc family)⟩
 
 end Masullo.QRH.MeanSquare.Comparison
