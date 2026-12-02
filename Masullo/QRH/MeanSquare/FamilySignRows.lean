@@ -264,33 +264,6 @@ theorem exists_primitive_product {x y : Char} {f g : I} (hx : IsRayCharacter f x
     apply Germ.coe_eq.mpr
     filter_upwards [PrimeIndex.eventually_isCoprime hδ.1] with p hp using hag p.val p.property.ne_zero hp
 
-private theorem prime_support_of_partners (eval : UnramifiedTwistEvaluation K) {c : I} (hc : c ≠ 0)
-    {χ : I → Char} {f : I → I} (columns : QuadraticColumns c χ f)
-    {G : Type} {cl : I → G} {q p : PrimeIndex K} (hq : Good c q.val) (hp : Good c p.val)
-    (hrec : ∃ᶠ l : PrimeIndex K in cofinite, cl l.val = cl q.val)
-    (partner : ∀ l : PrimeIndex K, cl l.val = cl q.val → Good c l.val →
-      IsCoprime q.val l.val → IsCoprime p.val l.val →
-      (χ p.val l.val ≠ 0 → χ l.val p.val ≠ 0) ∧
-      ∃ ψ : Char, IsPrimitiveRayCharacter (q.val * l.val) ψ ∧
-        values ψ = values (χ q.val) * values (χ l.val)) :
-    χ q.val p.val = 0 ↔ ¬ IsCoprime p.val q.val := by
-  have hav := (PrimeIndex.eventually_isCoprime hc).and
-    ((PrimeIndex.eventually_isCoprime q.property.ne_zero).and
-    ((PrimeIndex.eventually_isCoprime p.property.ne_zero).and
-     (PrimeIndex.eventually_isCoprime (columns _ hp.1 hp.2).1.1.1)))
-  obtain ⟨l, hcl, hlc, hlq, hlp, hlf⟩ := (hrec.and_eventually hav).exists
-  have hl : Good c l.val := ⟨l.property.irreducible.squarefree,hlc⟩
-  have hχp := ((columns _ hp.1 hp.2).1.1.2.1 l.val).mpr ⟨l.property.ne_zero,hlf⟩
-  obtain ⟨unram, ψ, hψ, he⟩ := partner l hcl hl hlq.symm hlp.symm
-  have hχl := unram hχp
-  have ev := eval_product eval hψ (columns _ hq.1 hq.2).1 (columns _ hl.1 hl.2).1 he
-    p.property.ne_zero (((columns _ hl.1 hl.2).1.1.2.1 _).mp hχl).2
-  have hn := hψ.1.2.1 p.val
-  rw [ev,mul_ne_zero_iff, IsCoprime.mul_right_iff] at hn
-  have := hlp.symm
-  have := p.property.ne_zero
-  tauto
-
 /-- Ramification support of each recurrent prime column away from the modulus,
 including its value at the indexing prime, as in [§3, (L3)](../../../docs/gl-sieve/linear.md#eq-l3). -/
 theorem NarrowFamily.prime_support (eval : UnramifiedTwistEvaluation K) {c : I} (hc : c ≠ 0)
@@ -298,33 +271,27 @@ theorem NarrowFamily.prime_support (eval : UnramifiedTwistEvaluation K) {c : I} 
     (h : NarrowFamily c χ f cl sign) {q p : PrimeIndex K} (hq : Good c q.val)
     (hr : cl q.val ∈ recurrentColours c cl) (hp : Good c p.val) :
     χ q.val p.val = 0 ↔ ¬ IsCoprime p.val q.val := by
-  apply prime_support_of_partners eval hc h.columns hq hp ((mem_recurrentColours_iff hc cl _).mp hr)
-  intro l hcl hl hql hpl
+  have hprimP := (h.columns _ hp.1 hp.2).1
+  have hrec := (mem_recurrentColours_iff hc cl _).mp hr
+  have havoid := PrimeIndex.eventually_isCoprime
+    (mul_ne_zero hc (mul_ne_zero q.property.ne_zero (mul_ne_zero p.property.ne_zero hprimP.1.1)))
+  simp only [IsCoprime.mul_right_iff] at havoid
+  obtain ⟨l, hcl, hlc, hlq, hlp, hlf⟩ := (hrec.and_eventually havoid).exists
+  have hl : Good c l.val := ⟨l.property.irreducible.squarefree, hlc⟩
   have hne : q ≠ l := by
     rintro rfl
-    exact q.property.not_isUnit (isCoprime_self.mp hql)
-  refine ⟨?_, h.product_conductor q l hq hl hne hr hcl.symm⟩
-  intro hn hz
-  exact hn (by rw [h.reciprocity _ hp l hl (hcl ▸ hr) hpl, hz, zero_mul])
-
-/-- A recurrent prime column has exactly its own ramification support away from
-the target modulus. Only products of two distinct primes of the same colour enter. -/
-theorem recurrent_prime_support (eval : UnramifiedTwistEvaluation K) {c : I} (hc : c ≠ 0)
-    {χ : I → Char} {f : I → I} (hχ : IsQuadraticHeckeFamily c χ f)
-    {G : Type} (cl : I → G) (sg : G → G → ℂ)
-    (law : ∀ a b, Good c a → Good c b → IsCoprime a b →
-      χ a b = χ b a * sg (cl a) (cl b) ∧
-      (cl a = cl b → ∃ ψ : Char, IsPrimitiveRayCharacter (a*b) ψ ∧
-        ∀ d, d ≠ 0 → IsCoprime d (a*b) → IsCoprime d (f a) → IsCoprime d (f b) →
-          ψ d = χ a d * star (χ b d)))
-    (q : PrimeIndex K) (hq : Good c q.val)
-    (hrec : ∃ᶠ l : PrimeIndex K in cofinite, cl l.val = cl q.val)
-    (p : PrimeIndex K) (hp : Good c p.val) :
-    χ q.val p.val = 0 ↔ ¬ IsCoprime p.val q.val := by
-  apply prime_support_of_partners eval hc hχ.1 hq hp hrec
-  intro l hcl hl hql hpl
-  obtain ⟨ψ, hψ, he⟩ := (law _ _ hq hl hql).2 hcl.symm
-  refine ⟨?_, ψ, hψ, values_primitive_product hχ hq hl he⟩
-  exact fun hn hz => hn (by rw [(law _ _ hp hl hpl).1, hz, zero_mul])
+    exact q.property.not_isUnit (isCoprime_self.mp hlq)
+  have hχp := (hprimP.1.2.1 l.val).mpr ⟨l.property.ne_zero, hlf⟩
+  have hχl : χ l.val p.val ≠ 0 := by
+    intro hz
+    exact hχp (by rw [h.reciprocity _ hp l hl (hcl ▸ hr) hlp.symm, hz, zero_mul])
+  obtain ⟨ψ, hψ, he⟩ := h.product_conductor q l hq hl hne hr hcl.symm
+  have hprimL := (h.columns _ hl.1 hl.2).1
+  have ev := eval_product eval hψ (h.columns _ hq.1 hq.2).1 hprimL he
+    p.property.ne_zero ((hprimL.1.2.1 _).mp hχl).2
+  have hn := hψ.1.2.1 p.val
+  rw [ev, mul_ne_zero_iff, and_iff_left hχl, and_iff_right p.property.ne_zero,
+    IsCoprime.mul_right_iff, and_iff_left hlp.symm] at hn
+  simpa only [not_not] using hn.not
 
 end Masullo.QRH.MeanSquare.Comparison
