@@ -195,7 +195,7 @@ from one Definition 1 family to any other over the same number field. The two no
 differ. The proof assumes that only finitely many character quotients occur at equal squarefree
 conductor and that twists satisfy the ideal evaluation rule away from their conductors.
 The Lean constant depends on the families through the chosen representatives and their
-conductors. The linear bound $C_{k,c,\varepsilon}L$ is proved below. [Sieve, §1, (1) and §3, (4)–(6)](docs/gl-sieve/report.md#eq-1)
+conductors. The linear bound $`C_{k,c,\varepsilon}L`$ is proved below. [Sieve, §1, (1) and §3, (4)–(6)](docs/gl-sieve/report.md#eq-1)
 [Arithmetic hypotheses](Masullo/QRH/MeanSquare/FamilyComparison.lean) ·
 [Transfer theorem](Masullo/QRH/MeanSquare/FamilySieveTransfer.lean)
 
@@ -213,11 +213,11 @@ gives one constant C for all families satisfying `Comparison.NarrowFamily`, unde
 analytic and arithmetic inputs in CREDITS. Their deductions from the cited printed results
 remain unformalised.
 
-For each squarefree ideal b prime to c, let $\chi_b$ be a primitive quadratic character
+For each squarefree ideal b prime to c, let $`\chi_b`$ be a primitive quadratic character
 of order dividing two, extended by zero on ideals meeting its conductor. Fix a colouring
 of these indices by a finite set. A colour is recurrent if infinitely many primes outside
 c have that colour. For each prime q coprime to bc whose colour is recurrent, reciprocity
-gives $\chi_b(q)=s\chi_q(b)$, where the sign $s=\pm1$ depends only on the colours of b
+gives $`\chi_b(q)=s\chi_q(b)`$, where the sign $`s=\pm1`$ depends only on the colours of b
 and q. This equality includes zeros. For distinct primes q and q′ outside c of
 the same recurrent colour, the primitive product character has conductor qq′.
 
@@ -225,10 +225,10 @@ the same recurrent colour, the primitive product character has conductor qq′.
 of reciprocity signs restricted to recurrent colours. For all real M, N ≥ 1 and all complex
 coefficients z,
 
-$$
-\sum_{\mathrm N a\le M}^{*}\left|\sum_{\mathrm N b\le N}^{*}z_b\chi_b(a)\right|^2
-\le C L (MN)^\varepsilon(M+N)\sum_{\mathrm N b\le N}^{*}|z_b|^2 .
-$$
+```math
+\sum_{\mathrm N a\le M}^{\ast}\left|\sum_{\mathrm N b\le N}^{\ast}z_b\chi_b(a)\right|^2
+\le C L (MN)^\varepsilon(M+N)\sum_{\mathrm N b\le N}^{\ast}|z_b|^2 .
+```
 
 Both sums run over squarefree integral ideals prime to c. `General.kummerFamilySieve`
 gives the comparison estimate from the two summation formulas with their bounds,

@@ -199,16 +199,16 @@ and the transfer of the sieve inequality. Its bound allows the constant to depen
 representatives. [Milne, ray classes](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=159) ·
 [Milne, idèles](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=182)
 
-For every nonzero modulus $s$, `Comparison.FiniteQuadraticTwists s` follows
+For every nonzero modulus $`s`$, `Comparison.FiniteQuadraticTwists s` follows
 from Milne's local unit calculation and ray class exact sequence. At an odd place
 the principal units are squares and the residue-field unit group is cyclic.
-Two quadratic characters with the same ramification support outside $s$ therefore
-have unramified quotient outside $2s$. At each $v\mid 2s$, the units congruent
-to 1 modulo $\mathfrak p_v^{2v(2)+1}$ are squares, so all quotients factor
+Two quadratic characters with the same ramification support outside $`s`$ therefore
+have unramified quotient outside $`2s`$. At each $`v\mid 2s`$, the units congruent
+to 1 modulo $`\mathfrak p_v^{2v(2)+1}`$ are squares, so all quotients factor
 through one finite ray class group. Evaluating each quotient on fixed uniformisers
-gives a sign function on ideals prime to $s$ by multiplicativity. If the quotient
-ramifies at a dyadic prime outside $s$, both original ideal characters vanish there.
-The linear sieve takes $s$ to be `c * badRadical (comparisonBadPlaces hc)`, which
+gives a sign function on ideals prime to $`s`$ by multiplicativity. If the quotient
+ramifies at a dyadic prime outside $`s`$, both original ideal characters vanish there.
+The linear sieve takes $`s`$ to be `c * badRadical (comparisonBadPlaces hc)`, which
 contains every dyadic prime in its support. Its partition bound counts all sign
 vectors on the finite list.
 [Milne, I §§1.7–1.9, pp. 22–23](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=31) ·
@@ -241,11 +241,11 @@ two ray-character hypotheses described above.
 | `SquareWeightSummation` | The unpublished archimedean appendix derives the full replacement for Goldmakher and Louvel's Lemma 3.1, including the square-weight identity [(8)](docs/gl-sieve/report.md#eq-8 "Report, §4"), its residues and the bounds [(A1)](docs/gl-sieve/archimedean.md#eq-a1 "Archimedean, §1"), [(A4)](docs/gl-sieve/archimedean.md#eq-a4 "Archimedean, §1")–[(A6)](docs/gl-sieve/archimedean.md#eq-a6 "Archimedean, §1"). It uses the zeta functional equation in Goldmakher and Louvel, §3, (3.6)–(3.7), p. 6, and Stirling's formula in R. Askey and R. Roy, “Gamma Function”, *NIST Handbook of Mathematical Functions*, §5.11(i), (5.11.3), (5.11.9), pp. 140–141. [Zeta functional equation](https://arxiv.org/pdf/1112.1642v2#page=6) · [Stirling estimates](https://dlmf.nist.gov/5.11) |
 
 Goldmakher and Louvel's Lemma 3.1 (p. 6) assumes a smooth, compactly supported
-test function $h$. Its $\delta_{d=2}$ term occurs only in degree two. The dual square
-weight $H(x^2)$ has noncompact support. For this weight the contour shift in [(A4)](docs/gl-sieve/archimedean.md#eq-a4 "Archimedean, §1")
-gives the residue $-2^{r_1+r_2-1}(\operatorname{Res}_{s=1}\zeta_k(s))\widetilde W[(1)](docs/gl-sieve/report.md#eq-1 "Report, §1")$
-at $s=0$. It is nonzero in every signature since the zeta residue and the sieve
-weight's Mellin moment $\widetilde W[(1)](docs/gl-sieve/report.md#eq-1 "Report, §1")$ are both positive.
+test function $`h`$. Its $`\delta_{d=2}`$ term occurs only in degree two. The dual square
+weight $`H(x^2)`$ has noncompact support. For this weight the contour shift in [(A4)](docs/gl-sieve/archimedean.md#eq-a4 "Archimedean, §1")
+gives the residue $`-2^{r_1+r_2-1}(\mathop{\mathrm{Res}}_{s=1}\zeta_k(s))\widetilde W[(1)](docs/gl-sieve/report.md#eq-1 "Report, §1")`$
+at $`s=0`$. It is nonzero in every signature since the zeta residue and the sieve
+weight's Mellin moment $`\widetilde W[(1)](docs/gl-sieve/report.md#eq-1 "Report, §1")`$ are both positive.
 [Goldmakher and Louvel, Lemma 3.1 and (3.6)–(3.7)](https://arxiv.org/pdf/1112.1642v2#page=6)
 
 The analytic hypotheses give the summation identities and absolute convergence that the
@@ -279,12 +279,12 @@ from the ray class results of Milne cited above. The Lean constant depends on th
 through the representatives and their conductors in `familySieve_acrossModuli`.
 
 Under the named inputs above, `General.numberFieldFamilySieve_narrow` proves the bound
-with factor $C_{k,c,\varepsilon}L$ from the two recurrent-prime conditions of §1.
-For a recurrent prime $q$ and a test prime $p$ outside $c$, the proof chooses a prime
-of the colour of $q$ avoiding $p$, $q$ and the conductor of $\chi_p$. Reciprocity makes
-its column unramified at $p$. The prescribed product conductor and
-`Comparison.UnramifiedTwistEvaluation` then give $\chi_q(p)=0$ exactly when $p=q$.
-`Comparison.NarrowFamily.signRowCount_eq` identifies $L$ with the number of distinct
+with factor $`C_{k,c,\varepsilon}L`$ from the two recurrent-prime conditions of §1.
+For a recurrent prime $`q`$ and a test prime $`p`$ outside $`c`$, the proof chooses a prime
+of the colour of $`q`$ avoiding $`p`$, $`q`$ and the conductor of $`\chi_p`$. Reciprocity makes
+its column unramified at $`p`$. The prescribed product conductor and
+`Comparison.UnramifiedTwistEvaluation` then give $`\chi_q(p)=0`$ exactly when $`p=q`$.
+`Comparison.NarrowFamily.signRowCount_eq` identifies $`L`$ with the number of distinct
 reciprocity sign rows on recurrent colours. Full GL Definition 1 gives the special case
 `General.numberFieldFamilySieve_linear`. The paper allows real sign characters at infinity.
 Lean’s `QuadraticColumns` uses a finite ray modulus and requires trivial infinite type.
